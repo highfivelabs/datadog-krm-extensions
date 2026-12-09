@@ -27,21 +27,21 @@
       "body": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"custom_framework\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"custom_framework\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"custom_framework\"}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/cloud_security_management/custom_frameworks/sec2/2",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"custom_framework\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"custom_framework\"}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/cloud_security_management/custom_frameworks/sec2/2",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"custom_framework\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"custom_framework\"}}\n"
     },
     {
       "method": "PUT",
@@ -49,14 +49,14 @@
       "body": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/cloud_security_management/custom_frameworks/sec2/2",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "PUT",
@@ -64,14 +64,14 @@
       "body": "{\"data\":{\"attributes\":{\"handle\":\"sec2\"},\"type\":\"hfl-live-drift\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/cloud_security_management/custom_frameworks/sec2/2",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "PUT",
@@ -79,14 +79,14 @@
       "body": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/cloud_security_management/custom_frameworks/sec2/2",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"handle\":\"sec2\",\"name\":\"security-framework\",\"requirements\":[],\"version\":\"2\"},\"id\":\"handle-version\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "DELETE",
