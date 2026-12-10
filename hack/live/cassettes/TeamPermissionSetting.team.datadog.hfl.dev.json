@@ -1,0 +1,70 @@
+{
+  "recorded": "2026-12-10T00:53:01Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-manage_membership\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"manage_membership\",\"editable\":true,\"options\":[\"user_access_manage\",\"admins\",\"members\",\"organization\"],\"title\":\"Add and Remove Members\",\"value\":\"organization\"}},{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-manage_membership\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"manage_membership\",\"editable\":true,\"options\":[\"user_access_manage\",\"admins\",\"members\",\"organization\"],\"title\":\"Add and Remove Members\",\"value\":\"organization\"}},{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"}}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings/edit",
+      "body": "{\"data\":{\"attributes\":{\"value\":\"admins\"},\"type\":\"team_permission_settings\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":false,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"admins\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-manage_membership\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"manage_membership\",\"editable\":true,\"options\":[\"user_access_manage\",\"admins\",\"members\",\"organization\"],\"title\":\"Add and Remove Members\",\"value\":\"organization\"}},{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"admins\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-manage_membership\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"manage_membership\",\"editable\":true,\"options\":[\"user_access_manage\",\"admins\",\"members\",\"organization\"],\"title\":\"Add and Remove Members\",\"value\":\"organization\"}},{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"admins\"}}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings/edit",
+      "body": "{\"data\":{\"attributes\":{\"value\":\"members\"},\"type\":\"team_permission_settings\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":false,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-manage_membership\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"manage_membership\",\"editable\":true,\"options\":[\"user_access_manage\",\"admins\",\"members\",\"organization\"],\"title\":\"Add and Remove Members\",\"value\":\"organization\"}},{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"}}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings/edit",
+      "body": "{\"data\":{\"attributes\":{\"action\":\"edit\",\"editable\":true,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"},\"type\":\"team_permission_settings\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"TeamPermission-fd195cd1-d172-4509-abe0-e114b7117f99-edit\",\"type\":\"team_permission_settings\",\"attributes\":{\"action\":\"edit\",\"editable\":false,\"options\":[\"teams_manage\",\"admins\",\"members\"],\"title\":\"Edit Team Details\",\"value\":\"members\"}}}"
+    }
+  ]
+}

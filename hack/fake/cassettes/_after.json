@@ -4,6 +4,7 @@
   "vars": {
     "component": "rehearsal-component",
     "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
     "itype": "rehearsal-itype",
     "member": "rehearsal-member",
     "org": "rehearsal-org",

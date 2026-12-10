@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_security_findings_inbox_rules_order
     hfl.dev/api-path: /api/v2/security/findings/automation/inbox_rules/reorder
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: security.datadog.hfl.dev
   scope: Namespaced

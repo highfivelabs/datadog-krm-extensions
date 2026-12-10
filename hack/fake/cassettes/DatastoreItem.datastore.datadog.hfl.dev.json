@@ -4,6 +4,7 @@
   "vars": {
     "component": "rehearsal-component",
     "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
     "itype": "rehearsal-itype",
     "member": "rehearsal-member",
     "org": "rehearsal-org",
@@ -22,39 +23,74 @@
   },
   "interactions": [
     {
+      "method": "POST",
+      "path": "/api/v2/actions-datastores",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}-store\",\"primary_column_name\":\"id\"},\"type\":\"datastores\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"data\":{\"attributes\":{\"name\":\"{{name}}-store\",\"primary_column_name\":\"id\"},\"type\":\"datastores\"},\"id\":280000036}\n"
+    },
+    {
       "method": "GET",
-      "path": "/api/v2/actions-datastores/example-datastore-id/items?item_key={{redacted}}",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items?item_key={{redacted}}",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
     },
     {
       "method": "POST",
-      "path": "/api/v2/actions-datastores/example-datastore-id/items/bulk",
-      "body": "{\"data\":{\"attributes\":{\"conflict_mode\":\"fail_on_conflict\",\"values\":[{\"id\":\"example-key\",\"name\":\"example-name\"}]},\"type\":\"items\"}}",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items/bulk",
+      "body": "{\"data\":{\"attributes\":{\"conflict_mode\":\"fail_on_conflict\",\"values\":[{\"id\":\"{{name}}\",\"note\":\"first\"}]},\"type\":\"items\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"example-key\",\"name\":\"example-name\"}}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"{{name}}\",\"note\":\"first\"}}}}"
     },
     {
       "method": "GET",
-      "path": "/api/v2/actions-datastores/example-datastore-id/items?item_key={{redacted}}",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items?item_key={{redacted}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"example-key\",\"name\":\"example-name\"}}}]}"
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"{{name}}\",\"note\":\"first\"}}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items?item_key={{redacted}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"{{name}}\",\"note\":\"first\"}}}]}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items",
+      "body": "{\"data\":{\"attributes\":{\"item_changes\":{\"ops_set\":{\"id\":\"{{name}}\",\"note\":\"second\"}},\"item_key\":\"{{name}}\"},\"type\":\"items\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"{{name}}\",\"note\":\"second\"}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items?item_key={{redacted}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-01-01T00:00:00Z\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"org_id\":1,\"primary_column_name\":\"id\",\"signature\":\"{{redacted}}\",\"store_id\":\"example-datastore-id\",\"value\":{\"id\":\"{{name}}\",\"note\":\"second\"}}}]}"
     },
     {
       "method": "DELETE",
-      "path": "/api/v2/actions-datastores/example-datastore-id/items",
-      "body": "{\"data\":{\"attributes\":{\"item_key\":\"example-key\"},\"type\":\"items\"}}",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items",
+      "body": "{\"data\":{\"attributes\":{\"item_key\":\"{{name}}\"},\"type\":\"items\"}}",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/api/v2/actions-datastores/example-datastore-id/items?item_key={{redacted}}",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore/items?item_key={{redacted}}",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/actions-datastores/rehearsal-itemStore",
+      "status": 204
     }
   ]
 }

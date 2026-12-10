@@ -1,0 +1,113 @@
+{
+  "recorded": "2026-12-10T00:54:10Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "page": "71d05416-3f45-4b82-8003-63dcf595fbcd",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}-page\",\"name\":\"{{name}}-page\",\"type\":\"internal\",\"visualization_type\":\"bars_and_uptime_percentage\"},\"type\":\"status_pages\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:11.008254Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}-page\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:11.008254Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}-page\",\"page_url\":\"https://{{cred:site}}/status-pages/71d05416-3f45-4b82-8003-63dcf595fbcd/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_and_uptime_percentage\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}\",\"position\":0,\"type\":\"component\"},\"type\":\"components\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.18361Z\",\"name\":\"{{name}}\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.18361Z\",\"name\":\"{{name}}\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.18361Z\",\"name\":\"{{name}}\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}-changed\",\"position\":0,\"type\":\"component\"},\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.29164Z\",\"name\":\"{{name}}-changed\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.29164Z\",\"name\":\"{{name}}-changed\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.29164Z\",\"name\":\"{{name}}-changed\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}-drift\",\"position\":0,\"type\":\"component\"},\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}},\"type\":\"components\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.400073Z\",\"name\":\"{{name}}-drift\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.400073Z\",\"name\":\"{{name}}-drift\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}-changed\",\"position\":0,\"type\":\"component\"},\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.476514Z\",\"name\":\"{{name}}-changed\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"4bfa9e2c-f717-47fb-9913-d4547c9f2e96\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:12.18361Z\",\"modified_at\":\"2026-12-10T00:54:12.476514Z\",\"name\":\"{{name}}-changed\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"71d05416-3f45-4b82-8003-63dcf595fbcd\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd/components/4bfa9e2c-f717-47fb-9913-d4547c9f2e96",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"title\":\"Not Found\",\"detail\":\"Component not found\"}]}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/statuspages/71d05416-3f45-4b82-8003-63dcf595fbcd",
+      "status": 204
+    }
+  ]
+}

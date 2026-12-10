@@ -1,0 +1,113 @@
+{
+  "recorded": "2026-12-10T00:53:02Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "{{id:1}}",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/service_accounts",
+      "body": "{\"data\":{\"attributes\":{\"email\":\"{{name}}@example.com\",\"name\":\"{{name}}\",\"service_account\":true},\"type\":\"users\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"allowed_login_methods\":[],\"created_at\":\"2026-12-10T00:53:02.198164+00:00\",\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{id:1}}\",\"icon\":\"{{redacted}}\",\"last_login_time\":null,\"modified_at\":\"2026-12-10T00:53:02.198164+00:00\",\"name\":\"{{name}}\",\"service_account\":true,\"status\":\"Active\",\"title\":null,\"uuid\":\"{{id:1}}\",\"verified\":true},\"id\":\"{{id:1}}\",\"relationships\":{\"org\":{\"data\":{\"id\":\"9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"type\":\"orgs\"}},\"roles\":{\"data\":[]}},\"type\":\"users\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "body": "{\"data\":{\"attributes\":{\"bindings\":[{\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"],\"relation\":\"editor\"}]},\"id\":\"dashboard:yyh-y8g-9r9\",\"type\":\"restriction_policy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "body": "{\"data\":{\"attributes\":{\"bindings\":[{\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"],\"relation\":\"editor\"}]},\"id\":\"dashboard:yyh-y8g-9r9\",\"type\":\"restriction_policy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "body": "{\"data\":{\"attributes\":{\"bindings\":[{\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"],\"relation\":\"editor\"}]},\"id\":\"dashboard:yyh-y8g-9r9\",\"type\":\"restriction_policy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\"]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "body": "{\"data\":{\"attributes\":{\"bindings\":[{\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"],\"relation\":\"editor\"}]},\"id\":\"dashboard:yyh-y8g-9r9\",\"type\":\"restriction_policy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"]}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"type\":\"restriction_policy\",\"id\":\"dashboard:yyh-y8g-9r9\",\"attributes\":{\"bindings\":[{\"relation\":\"editor\",\"principals\":[\"org:9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"team:fd195cd1-d172-4509-abe0-e114b7117f99\"]}]}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/restriction_policy/dashboard:yyh-y8g-9r9",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/users/{{id:1}}",
+      "status": 204
+    }
+  ]
+}

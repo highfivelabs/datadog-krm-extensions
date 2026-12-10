@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_user_role
     hfl.dev/api-path: /api/v2/roles/{role_id}/users
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: user.datadog.hfl.dev
   scope: Namespaced

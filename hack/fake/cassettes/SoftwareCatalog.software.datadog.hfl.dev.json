@@ -24,85 +24,48 @@
     {
       "method": "POST",
       "path": "/api/v2/catalog/entity",
-      "body": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}",
+      "body": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"first\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}\n"
+      "response": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"first\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"first\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"first\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
     },
     {
       "method": "POST",
       "path": "/api/v2/catalog/entity",
-      "body": "{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}",
+      "body": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}\n"
+      "response": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/catalog/entity",
-      "body": "{\"apiVersion\":\"hfl-live-drift\",\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}],\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}",
-      "status": 201,
-      "contentType": "application/json",
-      "response": "{\"apiVersion\":\"hfl-live-drift\",\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}],\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"hfl-live-drift\",\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}],\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/catalog/entity",
-      "body": "{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}",
-      "status": 201,
-      "contentType": "application/json",
-      "response": "{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"changed-apiVersion\",\"kind\":\"service\",\"metadata\":{\"displayName\":\"Example service\",\"name\":\"example-service\",\"namespace\":\"default\"}}}}]}\n"
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
     },
     {
       "method": "DELETE",
-      "path": "/api/v2/catalog/entity/service:default/example-service",
+      "path": "/api/v2/catalog/entity/service:default/{{name}}",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2Fexample-service\u0026include=schema",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

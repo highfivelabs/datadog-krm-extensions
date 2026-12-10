@@ -44,6 +44,21 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:28Z"
   },
+  "ApplicationKey.application.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:00Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:53:00Z"
+  },
   "DashboardList.dashboard.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -103,6 +118,18 @@
     "date": "2026-11-20T23:57:27Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:27Z"
+  },
+  "DatastoreItem.datastore.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read",
+      "update"
+    ],
+    "reason": "delete: still readable after 1m0s (err \u003cnil\u003e)",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:56:21Z",
+    "target": "Datadog trial"
   },
   "DeploymentGate.deployment.datadog.hfl.dev": {
     "result": "pass",
@@ -296,6 +323,19 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:59Z"
   },
+  "LogsCustomPipeline.logs.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift"
+    ],
+    "reason": "delete: still readable after 1m0s (err HTTP 400: {\"error\":{\"code\":\"InvalidArgument\",\"message\":\"Non existing pipeline\"}}\n)",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:54:07Z",
+    "target": "Datadog trial"
+  },
   "LogsMetric.logs.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -310,6 +350,21 @@
     "date": "2026-11-20T23:57:39Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:39Z"
+  },
+  "Monitor.monitor.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:04Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:53:04Z"
   },
   "MonitorConfigPolicy.monitor.datadog.hfl.dev": {
     "result": "pass",
@@ -383,6 +438,20 @@
     "date": "2026-11-20T23:56:56Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:56:56Z"
+  },
+  "RestrictionPolicy.restriction.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:02Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:53:02Z"
   },
   "Role.role.datadog.hfl.dev": {
     "result": "pass",
@@ -473,6 +542,20 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:52Z"
   },
+  "SecurityFindingsDueDateRulesOrder.security.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:11Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:11Z"
+  },
   "SecurityFindingsInboxRule.security.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -487,6 +570,20 @@
     "date": "2026-11-20T23:57:50Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:50Z"
+  },
+  "SecurityFindingsInboxRulesOrder.security.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:08Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:08Z"
   },
   "SecurityFindingsMuteRule.security.datadog.hfl.dev": {
     "result": "pass",
@@ -503,6 +600,20 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:47Z"
   },
+  "SecurityFindingsMuteRulesOrder.security.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:05Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:05Z"
+  },
   "SecurityFindingsSeverityModifierRule.security.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -517,6 +628,20 @@
     "date": "2026-11-20T23:57:55Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:55Z"
+  },
+  "SecurityFindingsSeverityModifierRulesOrder.security.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:13Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:13Z"
   },
   "ServiceAccessToken.service.datadog.hfl.dev": {
     "result": "pass",
@@ -533,6 +658,17 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:06Z"
   },
+  "ServiceAccount.service.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read"
+    ],
+    "reason": "update: not Ready: SyncFailed: update: HTTP 400: {\"errors\":[\"Additional properties are not allowed ('service_account' was unexpected)\"]}",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:52:44Z",
+    "target": "Datadog trial"
+  },
   "ServiceAccountApplicationKey.service.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -547,6 +683,16 @@
     "date": "2026-11-20T23:57:04Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:04Z"
+  },
+  "ServiceDefinitionYaml.service.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create"
+    ],
+    "reason": "read (right after create: the API should answer what was sent): Ready reason Created, want [Unchanged] (reading it: not found)",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:17Z",
+    "target": "Datadog trial"
   },
   "SloCorrection.slo.datadog.hfl.dev": {
     "result": "pass",
@@ -563,6 +709,89 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:00Z"
   },
+  "SoftwareCatalog.software.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read"
+    ],
+    "reason": "read after update: Ready reason Updated, want [Unchanged]: the API answers kind = null, sent \"service\"",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:20Z",
+    "target": "Datadog trial"
+  },
+  "StatusPage.status.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:54:10Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:54:10Z"
+  },
+  "StatusPageComponent.status.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:54:12Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:54:12Z"
+  },
+  "StatusPageDegradationTemplate.status.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:54:15Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:54:15Z"
+  },
+  "StatusPageMaintenanceTemplate.status.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:01Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:01Z"
+  },
+  "SyntheticsGlobalVariable.synthetics.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read",
+      "update"
+    ],
+    "reason": "drift: changing description behind the controller's back: HTTP 400: {\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"Additional properties are not allowed ('created_at', 'creator', 'editor', 'id', 'last_error', 'modified_at' were unexpected)\"}]}",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:05Z",
+    "target": "Datadog trial"
+  },
   "SyntheticsPrivateLocation.synthetics.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -578,6 +807,18 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:13Z"
   },
+  "SyntheticsSuite.synthetics.datadog.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create",
+      "read",
+      "update"
+    ],
+    "reason": "drift: changing attributes behind the controller's back: HTTP 400: {\"errors\":[\"Additional properties are not allowed ('public_id' was unexpected)\"]}",
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:18Z",
+    "target": "Datadog trial"
+  },
   "TagIndexingRule.tag.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -592,6 +833,20 @@
     "date": "2026-11-20T23:57:37Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:37Z"
+  },
+  "TagIndexingRuleOrder.tag.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:15Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:15Z"
   },
   "TagRule.tag.datadog.hfl.dev": {
     "result": "pass",
@@ -651,6 +906,20 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:56:45Z"
   },
+  "TeamMembership.team.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:01Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:53:01Z"
+  },
   "TeamNotificationRule.team.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -666,6 +935,19 @@
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:56:46Z"
   },
+  "TeamPermissionSetting.team.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:53:02Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:53:02Z"
+  },
   "User.user.datadog.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -678,6 +960,18 @@
     "date": "2026-11-20T23:57:02Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:02Z"
+  },
+  "UserRole.user.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:55:16Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:55:16Z"
   },
   "Webhook.webhook.datadog.hfl.dev": {
     "result": "pass",
@@ -723,5 +1017,20 @@
     "date": "2026-11-20T23:57:11Z",
     "target": "Datadog trial",
     "lastPass": "2026-11-20T23:57:11Z"
+  },
+  "WorkflowAutomation.workflow.datadog.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100052-993c",
+    "date": "2026-12-10T00:54:08Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T00:54:08Z"
   }
 }

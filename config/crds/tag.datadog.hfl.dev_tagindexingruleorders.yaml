@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_tag_indexing_rule_order
     hfl.dev/api-path: /api/v2/metrics/tag-indexing-rules/order
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: tag.datadog.hfl.dev
   scope: Namespaced

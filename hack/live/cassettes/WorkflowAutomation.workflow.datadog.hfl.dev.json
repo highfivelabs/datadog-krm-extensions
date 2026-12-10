@@ -1,0 +1,99 @@
+{
+  "recorded": "2026-12-10T00:54:07Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/workflows",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"first\",\"name\":\"{{name}}\",\"published\":false,\"spec\":{\"steps\":[],\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}]},\"tags\":[\"service:hfl-live\"]},\"type\":\"workflows\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"first\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.449537Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"first\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.449537Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"first\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.449537Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"spec\":{\"steps\":[],\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}]},\"tags\":[\"service:hfl-live\"]},\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.679029Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.679029Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.679029Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"drift\",\"name\":\"{{name}}\",\"published\":false,\"spec\":{\"steps\":[],\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}]},\"tags\":[\"service:hfl-live\"]},\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}},\"type\":\"workflows\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"drift\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.915165Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"drift\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:07.915165Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"spec\":{\"steps\":[],\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}]},\"tags\":[\"service:hfl-live\"]},\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:08.048673Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"50078a9f-28dc-4732-a18c-f1691f1d0aff\",\"type\":\"workflows\",\"attributes\":{\"createdAt\":\"2026-12-10T00:54:07.449537Z\",\"description\":\"second\",\"name\":\"{{name}}\",\"published\":false,\"runAsUserMode\":\"owner\",\"sensitivePrivileges\":false,\"spec\":{\"triggers\":[{\"startStepNames\":[],\"workflowTrigger\":{}}],\"steps\":[]},\"tags\":[\"service:hfl-live\"],\"updatedAt\":\"2026-12-10T00:54:08.048673Z\"},\"relationships\":{\"creator\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"owner\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows/50078a9f-28dc-4732-a18c-f1691f1d0aff",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"detail\":\"workflow not found\"}]}"
+    }
+  ]
+}

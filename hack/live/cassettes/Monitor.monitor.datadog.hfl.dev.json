@@ -1,0 +1,94 @@
+{
+  "recorded": "2026-12-10T00:53:03Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v1/monitor",
+      "body": "{\"message\":\"{{name}} first\",\"name\":\"{{name}}\",\"query\":\"avg(last_5m):avg:hfl.live.none{*} \\u003e 100\",\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"assets\":[],\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"{{name}} first\",\"modified\":\"2026-12-10T00:53:03.301898+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"restriction_policy\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"{{name}} first\",\"modified\":\"2026-12-10T00:53:03.301898+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"{{name}} first\",\"modified\":\"2026-12-10T00:53:03.301898+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/monitor/24404075",
+      "body": "{\"message\":\"{{name}} second\",\"name\":\"{{name}}\",\"query\":\"avg(last_5m):avg:hfl.live.none{*} \\u003e 100\",\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":24404075,\"org_id\":1301160531,\"type\":\"query alert\",\"name\":\"{{name}}\",\"message\":\"{{name}} second\",\"tags\":[\"hfl-live\"],\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"options\":{\"notify_no_data\":false,\"notify_audit\":false,\"new_host_delay\":300,\"include_tags\":true,\"silenced\":{}},\"multi\":false,\"created_at\":1796863983000,\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"modified\":\"2026-12-10T00:53:03.615319+00:00\",\"deleted\":null,\"priority\":null,\"restricted_roles\":null,\"restriction_policy\":null,\"draft_status\":\"published\",\"assets\":[],\"overall_state_modified\":null,\"overall_state\":\"No Data\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"{{name}} second\",\"modified\":\"2026-12-10T00:53:03.615319+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/monitor/24404075",
+      "body": "{\"message\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":24404075,\"org_id\":1301160531,\"type\":\"query alert\",\"name\":\"{{name}}\",\"message\":\"hfl-live-drift\",\"tags\":[\"hfl-live\"],\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"options\":{\"notify_no_data\":false,\"notify_audit\":false,\"new_host_delay\":300,\"include_tags\":true,\"silenced\":{}},\"multi\":false,\"created_at\":1796863983000,\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"modified\":\"2026-12-10T00:53:03.889172+00:00\",\"deleted\":null,\"priority\":null,\"restricted_roles\":null,\"restriction_policy\":null,\"draft_status\":\"published\",\"assets\":[],\"overall_state_modified\":null,\"overall_state\":\"No Data\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"hfl-live-drift\",\"modified\":\"2026-12-10T00:53:03.889172+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/monitor/24404075",
+      "body": "{\"message\":\"{{name}} second\",\"name\":\"{{name}}\",\"query\":\"avg(last_5m):avg:hfl.live.none{*} \\u003e 100\",\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":24404075,\"org_id\":1301160531,\"type\":\"query alert\",\"name\":\"{{name}}\",\"message\":\"{{name}} second\",\"tags\":[\"hfl-live\"],\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"options\":{\"notify_no_data\":false,\"notify_audit\":false,\"new_host_delay\":300,\"include_tags\":true,\"silenced\":{}},\"multi\":false,\"created_at\":1796863983000,\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"modified\":\"2026-12-10T00:53:04.156049+00:00\",\"deleted\":null,\"priority\":null,\"restricted_roles\":null,\"restriction_policy\":null,\"draft_status\":\"published\",\"assets\":[],\"overall_state_modified\":null,\"overall_state\":\"No Data\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created\":\"2026-12-10T00:53:03.301898+00:00\",\"created_at\":1796863983000,\"creator\":{\"email\":\"{{redacted}}\",\"handle\":\"{{redacted}}\",\"id\":11329284,\"name\":\"{{redacted}}\"},\"deleted\":null,\"draft_status\":\"published\",\"id\":24404075,\"message\":\"{{name}} second\",\"modified\":\"2026-12-10T00:53:04.156049+00:00\",\"multi\":false,\"name\":\"{{name}}\",\"options\":{\"include_tags\":true,\"new_host_delay\":300,\"notify_audit\":false,\"notify_no_data\":false,\"silenced\":{}},\"org_id\":1301160531,\"overall_state\":\"No Data\",\"overall_state_modified\":null,\"priority\":null,\"query\":\"avg(last_5m):avg:hfl.live.none{*} \u003e 100\",\"restricted_roles\":null,\"tags\":[\"hfl-live\"],\"type\":\"query alert\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/monitor/24404075",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"deleted_monitor_id\":24404075}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/24404075",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[\"Monitor not found\"]}"
+    }
+  ]
+}

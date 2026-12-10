@@ -1,0 +1,99 @@
+{
+  "recorded": "2026-12-10T00:54:08Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}\",\"name\":\"{{name}}\",\"type\":\"internal\",\"visualization_type\":\"bars_and_uptime_percentage\"},\"type\":\"status_pages\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:08.349999Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_and_uptime_percentage\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:08.349999Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_and_uptime_percentage\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:08.349999Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_and_uptime_percentage\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}\",\"name\":\"{{name}}\",\"type\":\"internal\",\"visualization_type\":\"bars_only\"},\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.569085Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.569085Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.569085Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}\",\"name\":\"{{name}}\",\"type\":\"internal\",\"visualization_type\":\"component_name_only\"},\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}},\"type\":\"status_pages\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.673132Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"component_name_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.673132Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"component_name_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}\",\"name\":\"{{name}}\",\"type\":\"internal\",\"visualization_type\":\"bars_only\"},\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.757857Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"cd4dba08-53da-4e21-8996-168844c4bb48\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:08.349999Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:09.757857Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}\",\"page_url\":\"https://{{cred:site}}/status-pages/cd4dba08-53da-4e21-8996-168844c4bb48/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_only\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/cd4dba08-53da-4e21-8996-168844c4bb48",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"status page not found\"}]}"
+    }
+  ]
+}

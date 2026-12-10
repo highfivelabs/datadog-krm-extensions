@@ -28,7 +28,7 @@
       "body": "{\"data\":{\"relationships\":{\"user\":{\"data\":{\"id\":\"rehearsal-member\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"relationships\":{\"user\":{\"data\":{\"id\":\"rehearsal-member\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}\n"
+      "response": "{\"data\":{\"id\":\"TeamMembership-aeadc05e-98a8-11ec-ac2c-da7ad0900001-38835\",\"relationships\":{\"user\":{\"data\":{\"id\":\"rehearsal-member\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}\n"
     },
     {
       "method": "GET",
@@ -50,7 +50,7 @@
       "body": "{\"data\":{\"attributes\":{\"role\":\"admin\"},\"type\":\"team_memberships\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"role\":\"admin\"},\"relationships\":{\"user\":{\"data\":{\"id\":\"rehearsal-member\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"role\":\"admin\"},\"id\":\"TeamMembership-aeadc05e-98a8-11ec-ac2c-da7ad0900001-38835\",\"relationships\":{\"user\":{\"data\":{\"id\":\"rehearsal-member\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}\n"
     },
     {
       "method": "GET",

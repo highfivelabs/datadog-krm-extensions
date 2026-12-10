@@ -913,9 +913,10 @@ kinds:
 - kind: FleetSchedule
   skip: 'not yet tried: the API reads rule.start_maintenance_window back as "0300" when sent "03:00", and the kind has no update to put it back; whether a create takes "0300" is unknown (the create is on /api/unstable)'
 - kind: SoftwareCatalog
-  # An upsert names the entity by its body: the drift step sends it whole.
+  replaceSample: true
+  spec: {apiVersion: v3, kind: service, metadata: {name: "{{name}}", namespace: default, description: first}}
+  change: {metadata: {name: "{{name}}", namespace: default, description: second}}
   driftFull: true
-  skip: 'not yet run live: a hand-written kind (hack/gen/kinds/software_catalog.yaml)'
 - kind: SecurityFindingsTicketCreationRulesOrder
   skip: needs ticket creation rules, which need a Jira or ServiceNow integration project to file tickets in (SecurityFindingsTicketCreationRule is skipped)
 - kind: SecurityFindingsDefaultInboxRule
@@ -959,4 +960,16 @@ kinds:
 - kind: TeamSync
   skip: syncs teams from a GitHub organization through the GitHub integration; needs it installed for a real GitHub organization
 - {kind: ChildOrganization, skip: "off limits: makes a child organization of the trial org, which the API cannot delete (deleting the object forgets it)"}
-- {kind: DatastoreItem, skip: "not yet tried: needs a datastore made in a before call"}
+# One item in a datastore made for the run.
+- kind: DatastoreItem
+  replaceSample: true
+  before:
+  - method: POST
+    path: /api/v2/actions-datastores
+    body: {data: {type: datastores, attributes: {name: "{{name}}-store", primary_column_name: id}}}
+    save: {itemStore: data/id}
+  after:
+  - {method: DELETE, path: "/api/v2/actions-datastores/{{var:itemStore}}", ok: [404]}
+  spec: {datastore_id: "{{var:itemStore}}", item_key: "{{name}}", value: {id: "{{name}}", note: first}}
+  change: {value: {id: "{{name}}", note: second}}
+  noDrift: the value is a free-form object; the update step covers it

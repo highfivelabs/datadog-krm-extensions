@@ -27,7 +27,7 @@
       "body": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"type\":\"strong_links\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"type\":\"strong_links\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"id\":\"abc12345-1234-5678-abcd-ef1234567890:journey-123\",\"type\":\"strong_links\"}}\n"
     },
     {
       "method": "GET",
@@ -49,7 +49,7 @@
       "body": "{\"data\":{\"attributes\":{},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"id\":\"abc12345-1234-5678-abcd-ef1234567890:journey-123\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",
@@ -64,7 +64,7 @@
       "body": "{\"data\":{\"attributes\":{},\"type\":\"hfl-live-drift\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"id\":\"abc12345-1234-5678-abcd-ef1234567890:journey-123\",\"type\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "GET",
@@ -79,7 +79,7 @@
       "body": "{\"data\":{\"attributes\":{},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"feature_id\":\"journey-123\",\"operation_id\":\"example-rum-operation-id\"},\"id\":\"abc12345-1234-5678-abcd-ef1234567890:journey-123\",\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",

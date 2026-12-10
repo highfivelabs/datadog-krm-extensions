@@ -1,0 +1,137 @@
+{
+  "recorded": "2026-12-10T00:55:14Z",
+  "target": "Datadog trial",
+  "vars": {
+    "component": "a856511d-f3f5-4c8a-a852-36d9c0a2085f",
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "page": "85b0b729-76cf-48ee-81a5-319a472a4998",
+    "ruleA": "163f9d4b-ede5-4bdd-b717-a91fa1fcae8f",
+    "ruleB": "819b8e21-c734-4417-b5ff-116c77475f91",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "body": "{\"data\":{\"attributes\":{\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"name\":\"{{name}}-a\"},\"type\":\"tag_indexing_rules\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:14.959362Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "body": "{\"data\":{\"attributes\":{\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"name\":\"{{name}}-b\"},\"type\":\"tag_indexing_rules\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:14.999342Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:14.959362Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:14.999342Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:14.959362Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:14.999342Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:14.959362Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:14.999342Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:14.959362Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:14.999342Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules/order",
+      "body": "{\"data\":{\"attributes\":{\"rule_ids\":[\"819b8e21-c734-4417-b5ff-116c77475f91\",\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\"]},\"type\":\"tag_indexing_rules\"}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.318404Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.318404Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.318404Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.318404Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules/order",
+      "body": "{\"data\":{\"attributes\":{\"rule_ids\":[\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"819b8e21-c734-4417-b5ff-116c77475f91\"]},\"type\":\"tag_indexing_rules\"}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.398926Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.398926Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules/order",
+      "body": "{\"data\":{\"attributes\":{\"rule_ids\":[\"819b8e21-c734-4417-b5ff-116c77475f91\",\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\"]},\"type\":\"tag_indexing_rules\"}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/metrics/tag-indexing-rules",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.999342Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_b\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-b\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":1,\"tags\":[]},\"id\":\"819b8e21-c734-4417-b5ff-116c77475f91\",\"type\":\"tag_indexing_rules\"},{\"attributes\":{\"created_at\":\"2026-12-10T00:55:14.959362Z\",\"created_by_handle\":\"{{email}}\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"hfl.live.{{name_}}_a\"],\"modified_at\":\"2026-12-10T00:55:15.444707Z\",\"modified_by_handle\":\"{{email}}\",\"name\":\"{{name}}-a\",\"options\":{\"data\":{\"manage_preexisting_metrics\":true,\"override_previous_rules\":false},\"version\":1},\"rule_order\":2,\"tags\":[]},\"id\":\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"type\":\"tag_indexing_rules\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"last\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules?page%5Blimit%5D=100\u0026page%5Boffset%5D=0\",\"self\":\"https://api.{{cred:site}}/api/v2/metrics/tag-indexing-rules\"},\"meta\":{\"total\":2}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/metrics/tag-indexing-rules/order",
+      "body": "{\"data\":{\"attributes\":{\"rule_ids\":[\"163f9d4b-ede5-4bdd-b717-a91fa1fcae8f\",\"819b8e21-c734-4417-b5ff-116c77475f91\"]},\"type\":\"tag_indexing_rules\"}}",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/metrics/tag-indexing-rules/163f9d4b-ede5-4bdd-b717-a91fa1fcae8f",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/metrics/tag-indexing-rules/819b8e21-c734-4417-b5ff-116c77475f91",
+      "status": 204
+    }
+  ]
+}

@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_application_key
     hfl.dev/api-path: /api/v2/current_user/application_keys/{app_key_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: application.datadog.hfl.dev
   scope: Namespaced
