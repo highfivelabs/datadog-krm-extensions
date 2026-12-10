@@ -921,6 +921,7 @@ kinds:
   spec: {apiVersion: v3, kind: service, metadata: {name: "{{name}}", namespace: default, description: first}}
   change: {metadata: {name: "{{name}}", namespace: default, description: second}}
   driftFull: true
+  drift: {name: "{{name}}", namespace: default, description: drift}
   lag: 10s                       # the catalog answers a write a few seconds late
 - kind: SecurityFindingsTicketCreationRulesOrder
   skip: needs ticket creation rules, which need a Jira or ServiceNow integration project to file tickets in (SecurityFindingsTicketCreationRule is skipped)
