@@ -49,35 +49,26 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for Google Cloud Usage Cost config post request.
                 type: object
                 properties:
                   billing_account_id:
-                    description: The Google Cloud account ID.
                     type: string
                   bucket_name:
-                    description: The Google Cloud bucket name used to store the Usage Cost export.
                     type: string
                   export_dataset_name:
-                    description: The export dataset name used for the Google Cloud Usage Cost report.
                     type: string
                   export_prefix:
-                    description: The export prefix used for the Google Cloud Usage Cost report.
                     type: string
                   export_project_name:
-                    description: The name of the Google Cloud Usage Cost report.
                     type: string
                   service_account:
-                    description: The unique Google Cloud service account email.
                     type: string
                 required:
-                - billing_account_id
                 - bucket_name
                 - export_dataset_name
                 - export_project_name
                 - service_account
               type:
-                description: Type of Google Cloud Usage Cost config post request.
                 type: string
                 enum:
                 - gcp_uc_config_post_request
@@ -121,6 +112,9 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+            x-kubernetes-validations:
+            - rule: "!has(self.attributes) || has(self.attributes.billing_account_id) || (has(self.fieldRefs) && 'attributes.billing_account_id' in self.fieldRefs)"
+              message: spec.attributes.billing_account_id is required (or set it from spec.fieldRefs.attributes.billing_account_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

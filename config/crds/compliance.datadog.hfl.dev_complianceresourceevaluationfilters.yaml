@@ -49,29 +49,23 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of a resource filter.
                 type: object
                 properties:
                   cloud_provider:
-                    description: A map of cloud provider names (e.g., "aws", "gcp", "azure") to a map of account/resource IDs and their associated tag filters.
                     type: object
                     additionalProperties:
                       type: object
                       additionalProperties:
                         type: array
                         items:
-                          description: Tag filter in format "key:value"
                           type: string
                   uuid:
-                    description: The UUID of the resource filter.
                     type: string
                 required:
                 - cloud_provider
               id:
-                description: The `UpdateResourceEvaluationFiltersRequestData` `id`.
                 type: string
               type:
-                description: Constant string to identify the request type.
                 type: string
                 enum:
                 - csm_resource_filter

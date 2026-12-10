@@ -49,35 +49,26 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes object for creating a Cloudflare account.
                 type: object
                 properties:
                   api_key:
-                    description: The API key (or token) for the Cloudflare account.
                     type: string
                   email:
-                    description: The email associated with the Cloudflare account. If an API key is provided (and not a token), this field is also required.
                     type: string
                   name:
-                    description: The name of the Cloudflare account.
                     type: string
                   resources:
-                    description: An allowlist of resources to restrict pulling metrics for including `'web', 'dns', 'lb' (load balancer), 'worker'`.
                     type: array
                     items:
-                      description: A Cloudflare resource type (for example, `web`, `dns`, `lb`, `worker`).
                       type: string
                   zones:
-                    description: An allowlist of zones to restrict pulling metrics for.
                     type: array
                     items:
-                      description: A Cloudflare zone ID to restrict pulling metrics for.
                       type: string
                 required:
                 - api_key
                 - name
               type:
-                description: The JSON:API type for this API. Should always be `cloudflare-accounts`.
                 type: string
                 enum:
                 - cloudflare-accounts

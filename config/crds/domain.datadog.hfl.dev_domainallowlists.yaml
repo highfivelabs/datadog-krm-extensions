@@ -49,24 +49,18 @@ spec:
             type: object
             properties:
               attributes:
-                description: The details of the email domain allowlist.
                 type: object
                 properties:
                   domains:
-                    description: The list of domains in the email domain allowlist.
                     type: array
                     items:
-                      description: An email domain in the allowlist.
                       type: string
                   enabled:
-                    description: Whether the email domain allowlist is enabled for the org.
                     type: boolean
               id:
-                description: The unique identifier of the org.
                 nullable: true
                 type: string
               type:
-                description: Email domain allowlist allowlist type.
                 type: string
                 enum:
                 - domain_allowlist

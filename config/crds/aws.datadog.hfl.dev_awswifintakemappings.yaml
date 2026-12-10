@@ -49,16 +49,13 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an AWS cloud authentication intake mapping.
                 type: object
                 properties:
                   arn_pattern:
-                    description: AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
                     type: string
                 required:
                 - arn_pattern
               type:
-                description: Type identifier for AWS cloud authentication intake mapping.
                 type: string
                 enum:
                 - aws_cloud_auth_intake_mapping

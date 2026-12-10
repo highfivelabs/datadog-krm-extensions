@@ -49,34 +49,21 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating a ticket creation rule.
                 type: object
                 properties:
                   action:
-                    description: The action to take when the ticket creation rule matches a finding.
                     type: object
                     properties:
                       assignee_id:
-                        description: The UUID of the default assignee for created tickets.
                         type: string
                       fields:
-                        description: 'Target-specific fields of the ticket to create.
-
-
-                          For `target: jira`, the custom fields of the Jira issue. For the list of available fields, see [Jira documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issues/#api-rest-api-2-issue-createmeta-projectidorkey-issuetypes-issuetypeid-get).
-
-
-                          For `target: linear`, the optional keys `linear_project_id` (string, the identif'
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       max_tickets_per_day:
-                        description: The maximum number of tickets the rule may create per day. If exceeded, one final ticket will be created, explaining the limit was hit and link back to the responsible rule.
                         type: integer
                       project_id:
-                        description: The UUID of the case management project.
                         type: string
                       target:
-                        description: The ticketing system to create tickets in.
                         type: string
                         enum:
                         - jira
@@ -87,20 +74,15 @@ spec:
                     - project_id
                     - target
                   enabled:
-                    description: Whether the ticket creation rule is enabled.
                     type: boolean
                   name:
-                    description: The name of the ticket creation rule.
                     type: string
                   rule:
-                    description: Defines the scope of findings to which the automation rule applies.
                     type: object
                     properties:
                       finding_types:
-                        description: The list of security finding types that the automation rule applies to.
                         type: array
                         items:
-                          description: The type of security finding that the automation rule applies to.
                           type: string
                           enum:
                           - api_security
@@ -115,7 +97,6 @@ spec:
                           - static_code_vulnerability
                           - workload_activity
                       query:
-                        description: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
                         type: string
                     required:
                     - finding_types
@@ -124,7 +105,6 @@ spec:
                 - name
                 - rule
               type:
-                description: The JSON:API type for ticket creation rules.
                 type: string
                 enum:
                 - ticket_creation_rules

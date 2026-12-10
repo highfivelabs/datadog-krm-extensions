@@ -52,35 +52,25 @@ spec:
                 type: string
                 description: Fills {public_id} in /api/v1/org/{public_id}.
               billing:
-                description: A JSON array of billing type.
                 type: object
                 properties:
                   type:
-                    description: The type of billing. Only `parent_billing` is supported.
                     type: string
               description:
                 type: string
               name:
-                description: The name of the child organization, limited to 32 characters.
                 type: string
               settings:
-                description: A JSON array of settings.
                 type: object
                 properties:
                   private_widget_share:
-                    description: Whether or not the organization users can share widgets outside of Datadog.
                     type: boolean
                   saml:
-                    description: 'Set the boolean property enabled to enable or disable single sign on with SAML.
-
-                      See the SAML documentation for more information about all SAML settings.'
                     type: object
                     properties:
                       enabled:
-                        description: Whether or not SAML is enabled for this organization.
                         type: boolean
                   saml_autocreate_access_role:
-                    description: The access role of the user. Options are **st** (standard user), **adm** (admin user), or **ro** (read-only user).
                     nullable: true
                     type: string
                     enum:
@@ -89,57 +79,38 @@ spec:
                     - ro
                     - ERROR
                   saml_autocreate_users_domains:
-                    description: Has two properties, `enabled` (boolean) and `domains`, which is a list of domains without the @ symbol.
                     type: object
                     properties:
                       domains:
-                        description: List of domains where the SAML automated user creation is enabled.
                         type: array
                         items:
-                          description: Domain to automate user creation from.
                           type: string
                       enabled:
-                        description: Whether or not the automated user creation based on SAML domain is enabled.
                         type: boolean
                   saml_can_be_enabled:
-                    description: Whether or not SAML can be enabled for this organization.
                     type: boolean
                   saml_idp_endpoint:
-                    description: Identity provider endpoint for SAML authentication.
                     type: string
                   saml_idp_initiated_login:
-                    description: Has one property enabled (boolean).
                     type: object
                     properties:
                       enabled:
-                        description: 'Whether SAML IdP initiated login is enabled, learn more
-
-                          in the [SAML documentation](https://docs.datadoghq.com/account_management/saml/#idp-initiated-login).'
                         type: boolean
                   saml_idp_metadata_uploaded:
-                    description: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
                     type: boolean
                   saml_login_url:
-                    description: URL for SAML logging.
                     type: string
                   saml_strict_mode:
-                    description: Has one property enabled (boolean).
                     type: object
                     properties:
                       enabled:
-                        description: 'Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-
-                          Learn more on the [SAML Strict documentation](https://docs.datadoghq.com/account_management/saml/#saml-strict).'
                         type: boolean
               subscription:
-                description: Subscription definition.
                 type: object
                 properties:
                   type:
-                    description: The subscription type. Types available are `trial`, `free`, and `pro`.
                     type: string
               trial:
-                description: Only available for MSP customers. Allows child organizations to be created on a trial plan.
                 type: boolean
               connectionRef:
                 type: object

@@ -49,197 +49,137 @@ spec:
             type: object
             properties:
               attributes:
-                description: Create a new Cloud Workload Security Agent rule.
                 type: object
                 properties:
                   actions:
-                    description: The array of actions the rule can perform if triggered
                     nullable: true
                     type: array
                     items:
-                      description: The action the rule can perform if triggered
                       type: object
                       properties:
                         coredump:
-                          description: The core dump action applied on the process matching the rule.
                           type: object
                           properties:
                             dentry:
-                              description: Whether the directory entry information is included in the core dump.
                               type: boolean
                             mount:
-                              description: Whether the mount information is included in the core dump.
                               type: boolean
                             no_compression:
-                              description: Whether the core dump is left uncompressed.
                               type: boolean
                             process:
-                              description: Whether the process memory is included in the core dump.
                               type: boolean
                         disabled:
-                          description: Whether the action is disabled
                           type: boolean
                         filter:
-                          description: SECL expression used to target the container to apply the action on
                           type: string
                         hash:
-                          description: Hash file specified by the field attribute
                           type: object
                           properties:
                             field:
-                              description: The field of the hash action
                               type: string
                             max_file_size:
-                              description: The maximum size of the files to hash, in bytes.
                               type: integer
                         kill:
-                          description: Kill system call applied on the container matching the rule
                           type: object
                           properties:
                             disable_container_disarmer:
-                              description: Whether the automatic container safeguard of the kill action is disabled.
                               type: boolean
                             disable_executable_disarmer:
-                              description: Whether the automatic executable safeguard of the kill action is disabled.
                               type: boolean
                             scope:
-                              description: The scope of the kill action.
                               type: string
                             signal:
-                              description: Supported signals for the kill system call
                               type: string
                         log:
-                          description: The log action applied when the rule is triggered.
                           type: object
                           properties:
                             level:
-                              description: The level of the log action.
                               type: string
                             message:
-                              description: The message of the log action.
                               type: string
                         metadata:
-                          description: The metadata action applied on the scope matching the rule
                           type: object
                           properties:
                             image_tag:
-                              description: The image tag of the metadata action
                               type: string
                             service:
-                              description: The service of the metadata action
                               type: string
                             short_image:
-                              description: The short image of the metadata action
                               type: string
                         network_filter:
-                          description: The network filter action applied on the network traffic matching the rule.
                           type: object
                           properties:
                             filter:
-                              description: The filter expression of the network filter action.
                               type: string
                             policy:
-                              description: The policy of the network filter action.
                               type: string
                             scope:
-                              description: The scope of the network filter action.
                               type: string
                         set:
-                          description: The set action applied on the scope matching the rule
                           type: object
                           properties:
                             append:
-                              description: Whether the value should be appended to the field.
                               type: boolean
                             default_value:
-                              description: The default value of the set action
                               type: string
                             expression:
-                              description: The expression of the set action.
                               type: string
                             field:
-                              description: The field of the set action
                               type: string
                             inherited:
-                              description: Whether the value should be inherited.
                               type: boolean
                             name:
-                              description: The name of the set action
                               type: string
                             private:
-                              description: Whether the value of the set action is private.
                               type: boolean
                             scope:
-                              description: The scope of the set action.
                               type: string
                             scope_field:
-                              description: The scope field of the set action.
                               type: string
                             size:
-                              description: The size of the set action.
                               type: integer
                             ttl:
-                              description: The time to live of the set action.
                               type: integer
                             value:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: The value of the set action
                   agent_version:
-                    description: Constrain the rule to specific versions of the Datadog Agent.
                     type: string
                   blocking:
-                    description: The blocking policies that the rule belongs to.
                     type: array
                     items:
-                      description: The ID of a blocking policy that this rule belongs to.
                       type: string
                   description:
-                    description: The description of the Agent rule.
                     type: string
                   disabled:
-                    description: The disabled policies that the rule belongs to.
                     type: array
                     items:
-                      description: The ID of a disabled policy that this rule belongs to.
                       type: string
                   enabled:
-                    description: Whether the Agent rule is enabled.
                     type: boolean
                   expression:
-                    description: The SECL expression of the Agent rule.
                     type: string
                   filters:
-                    description: The platforms the Agent rule is supported on.
                     type: array
                     items:
-                      description: A platform filter that the Agent rule is supported on.
                       type: string
                   monitoring:
-                    description: The monitoring policies that the rule belongs to.
                     type: array
                     items:
-                      description: The ID of a monitoring policy that this rule belongs to.
                       type: string
                   name:
-                    description: The name of the Agent rule.
                     type: string
                   policy_id:
-                    description: The ID of the policy where the Agent rule is saved.
                     type: string
                   product_tags:
-                    description: The list of product tags associated with the rule.
                     type: array
                     items:
-                      description: A product tag associated with the rule.
                       type: string
                   silent:
-                    description: Whether the rule is silent.
                     type: boolean
                 required:
                 - expression
                 - name
               type:
-                description: The type of the resource, must always be `agent_rule`
                 type: string
                 enum:
                 - agent_rule

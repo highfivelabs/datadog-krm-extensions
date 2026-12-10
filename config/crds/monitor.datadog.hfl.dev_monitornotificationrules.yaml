@@ -49,94 +49,63 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the monitor notification rule.
                 type: object
                 properties:
                   bundle_config:
-                    description: 'Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change.
-
-                      If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).'
                     type: object
                     properties:
                       duration:
-                        description: Duration of the bundling period.
                         type: integer
                     required:
                     - duration
                   conditional_recipients:
-                    description: Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
                     type: object
                     properties:
                       conditions:
-                        description: Conditions of the notification rule.
                         type: array
                         items:
-                          description: 'A conditional recipient rule composed of a `scope` (the matching condition) and
-
-                            `recipients` (who to notify when it matches).'
                           type: object
                           properties:
                             recipients:
-                              description: A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
                               type: array
                               items:
-                                description: individual recipient.
                                 type: string
                             scope:
-                              description: 'Defines the condition under which the recipients are notified. Supported formats:
-
-                                - Monitor status condition using `transition_type:<status>`, for example `transition_type:is_alert`.
-
-                                - A single tag key:value pair, for example `env:prod`.'
                               type: string
                           required:
                           - recipients
                           - scope
                       fallback_recipients:
-                        description: A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
                         type: array
                         items:
-                          description: individual recipient.
                           type: string
                     required:
                     - conditions
                   filter:
-                    description: Specifies the matching criteria for monitor notifications.
                     type: object
                     properties:
                       tags:
-                        description: A list of tag key:value pairs (e.g. `team:product`). All tags must match (AND semantics).
                         type: array
                         items:
-                          description: A tag key:value pair to match against monitor notifications.
                           type: string
                       scope:
-                        description: A scope expression composed by key:value pairs (e.g. `service:foo`) with boolean operators (AND, OR, NOT) and parentheses for grouping.
                         type: string
                   name:
-                    description: The name of the monitor notification rule.
                     type: string
                   recipients:
-                    description: A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
                     type: array
                     items:
-                      description: individual recipient.
                       type: string
                   rule_options:
-                    description: Additional options for the monitor notification rule.
                     type: object
                     properties:
                       is_threaded:
-                        description: 'Whether notifications from this rule are threaded. When `true`, follow-up notifications for the same monitor alert are posted in Slack as replies to the first notification.
-
-                          Cannot be `true` when `bundle_config` is set.'
                         type: boolean
                     required:
                     - is_threaded
                 required:
                 - name
               type:
-                description: Monitor notification rule resource type.
                 type: string
                 enum:
                 - monitor-notification-rule

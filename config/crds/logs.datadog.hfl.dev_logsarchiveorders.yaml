@@ -49,21 +49,15 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes associated with the archive order.
                 type: object
                 properties:
                   archive_ids:
-                    description: 'An ordered array of `<ARCHIVE_ID>` strings, the order of archive IDs in the array
-
-                      define the overall archives order for Datadog.'
                     type: array
                     items:
-                      description: A given archive ID.
                       type: string
                 required:
                 - archive_ids
               type:
-                description: Type of the archive order definition.
                 type: string
                 enum:
                 - archive_order

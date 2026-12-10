@@ -49,30 +49,22 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the Sensitive Data Scanner group.
                 type: object
                 properties:
                   description:
-                    description: Description of the group.
                     type: string
                   filter:
-                    description: Filter for the Scanning Group.
                     type: object
                     properties:
                       query:
-                        description: Query to filter the events.
                         type: string
                   is_enabled:
-                    description: Whether or not the group is enabled.
                     type: boolean
                   name:
-                    description: Name of the group.
                     type: string
                   product_list:
-                    description: List of products the scanning group applies.
                     type: array
                     items:
-                      description: Datadog product onto which Sensitive Data Scanner can be activated.
                       type: string
                       enum:
                       - logs
@@ -80,14 +72,11 @@ spec:
                       - events
                       - apm
                   samplings:
-                    description: List of sampling rates per product type.
                     type: array
                     items:
-                      description: Sampling configurations for the Scanning Group.
                       type: object
                       properties:
                         product:
-                          description: Datadog product onto which Sensitive Data Scanner can be activated.
                           type: string
                           enum:
                           - logs
@@ -95,49 +84,37 @@ spec:
                           - events
                           - apm
                         rate:
-                          description: Rate at which data in product type will be scanned, as a percentage.
                           type: number
               relationships:
-                description: Relationships of the group.
                 type: object
                 properties:
                   configuration:
-                    description: A Sensitive Data Scanner configuration data.
                     type: object
                     properties:
                       data:
-                        description: A Sensitive Data Scanner configuration.
                         type: object
                         properties:
                           id:
-                            description: ID of the configuration.
                             type: string
                           type:
-                            description: Sensitive Data Scanner configuration type.
                             type: string
                             enum:
                             - sensitive_data_scanner_configuration
                   rules:
-                    description: Rules included in the group.
                     type: object
                     properties:
                       data:
-                        description: Rules included in the group. The order is important.
                         type: array
                         items:
-                          description: Rule item included in the group.
                           type: object
                           properties:
                             id:
-                              description: ID of the rule.
                               type: string
                             type:
-                              description: Sensitive Data Scanner rule type.
                               type: string
                               enum:
                               - sensitive_data_scanner_rule
               type:
-                description: Sensitive Data Scanner group type.
                 type: string
                 enum:
                 - sensitive_data_scanner_group

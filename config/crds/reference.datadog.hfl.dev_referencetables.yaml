@@ -49,55 +49,41 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes that define the reference table's configuration and properties.
                 type: object
                 properties:
                   description:
-                    description: Optional text describing the purpose or contents of this reference table.
                     type: string
                   file_metadata:
-                    description: Metadata specifying where and how to access the reference table's data file.
                     type: object
                     properties:
                       access_details:
-                        description: Cloud storage access configuration for the reference table data file.
                         type: object
                         properties:
                           aws_detail:
-                            description: Amazon Web Services S3 storage access configuration.
                             type: object
                             properties:
                               aws_account_id:
-                                description: AWS account ID where the S3 bucket is located.
                                 type: string
                               aws_bucket_name:
-                                description: S3 bucket containing the CSV file.
                                 type: string
                               file_path:
-                                description: The relative file path from the S3 bucket root to the CSV file.
                                 type: string
                             required:
                             - aws_account_id
                             - aws_bucket_name
                             - file_path
                           azure_detail:
-                            description: Azure Blob Storage access configuration.
                             type: object
                             properties:
                               azure_client_id:
-                                description: Azure service principal (application) client ID with permissions to read from the container.
                                 type: string
                               azure_container_name:
-                                description: Azure Blob Storage container containing the CSV file.
                                 type: string
                               azure_storage_account_name:
-                                description: Azure storage account where the container is located.
                                 type: string
                               azure_tenant_id:
-                                description: Azure Active Directory tenant ID.
                                 type: string
                               file_path:
-                                description: The relative file path from the Azure container root to the CSV file.
                                 type: string
                             required:
                             - azure_client_id
@@ -106,20 +92,15 @@ spec:
                             - azure_tenant_id
                             - file_path
                           gcp_detail:
-                            description: Google Cloud Platform storage access configuration.
                             type: object
                             properties:
                               file_path:
-                                description: The relative file path from the GCS bucket root to the CSV file.
                                 type: string
                               gcp_bucket_name:
-                                description: GCP bucket containing the CSV file.
                                 type: string
                               gcp_project_id:
-                                description: GCP project ID where the bucket is located.
                                 type: string
                               gcp_service_account_email:
-                                description: Service account email with read permissions for the GCS bucket.
                                 type: string
                             required:
                             - file_path
@@ -127,27 +108,20 @@ spec:
                             - gcp_project_id
                             - gcp_service_account_email
                       sync_enabled:
-                        description: Whether this table is synced automatically.
                         type: boolean
                       upload_id:
-                        description: The upload ID.
                         type: string
                   schema:
-                    description: Schema defining the structure and columns of the reference table.
                     type: object
                     properties:
                       fields:
-                        description: The schema fields. Maximum of 200 columns.
                         type: array
                         items:
-                          description: A single field (column) in the reference table schema to be created.
                           type: object
                           properties:
                             name:
-                              description: The field name.
                               type: string
                             type:
-                              description: The field type for reference table schema fields.
                               type: string
                               enum:
                               - STRING
@@ -156,16 +130,13 @@ spec:
                           - name
                           - type
                       primary_keys:
-                        description: List of field names that serve as primary keys for the table. Only one primary key is supported, and it is used as an ID to retrieve rows.
                         type: array
                         items:
-                          description: A field name used as a primary key.
                           type: string
                     required:
                     - fields
                     - primary_keys
                   source:
-                    description: The source type for creating reference table data. Only these source types can be created through this API.
                     type: string
                     enum:
                     - LOCAL_FILE
@@ -173,20 +144,16 @@ spec:
                     - GCS
                     - AZURE
                   table_name:
-                    description: Name to identify this reference table.
                     type: string
                   tags:
-                    description: Tags for organizing and filtering reference tables.
                     type: array
                     items:
-                      description: A tag associated with the reference table.
                       type: string
                 required:
                 - schema
                 - source
                 - table_name
               type:
-                description: Reference table resource type.
                 type: string
                 enum:
                 - reference_table

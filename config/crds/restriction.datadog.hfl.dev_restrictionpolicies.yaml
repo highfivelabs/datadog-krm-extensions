@@ -52,36 +52,18 @@ spec:
                 type: string
                 description: Fills {resource_id} in /api/v2/restriction_policy/{resource_id}.
               attributes:
-                description: Restriction policy attributes.
                 type: object
                 properties:
                   bindings:
-                    description: An array of bindings.
                     type: array
                     items:
-                      description: Specifies which principals are associated with a relation.
                       type: object
                       properties:
                         principals:
-                          description: 'An array of principals. A principal is a subject or group of subjects.
-
-                            Each principal is formatted as `type:id`. Supported types: `role`, `team`, `user`, and `org`.
-
-                            The org ID can be obtained through the api/v2/current_user API.
-
-                            The user principal type accepts service account IDs.'
                           type: array
                           items:
-                            description: 'Subject or group of subjects. Each principal is formatted as `type:id`.
-
-                              Supported types: `role`, `team`, `user`, and `org`.
-
-                              The org ID can be obtained through the api/v2/current_user API.
-
-                              The user principal type accepts service account IDs.'
                             type: string
                         relation:
-                          description: The role/level of access.
                           type: string
                       required:
                       - principals
@@ -89,10 +71,8 @@ spec:
                 required:
                 - bindings
               id:
-                description: The identifier, always equivalent to the value specified in the `resource_id` path parameter.
                 type: string
               type:
-                description: Restriction policy type.
                 type: string
                 enum:
                 - restriction_policy

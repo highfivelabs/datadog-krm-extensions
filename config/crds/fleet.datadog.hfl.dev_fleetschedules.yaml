@@ -49,39 +49,24 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a new schedule.
                 type: object
                 properties:
                   name:
-                    description: Human-readable name for the schedule.
                     type: string
                   query:
-                    description: Query used to filter and select target hosts for scheduled deployments. Uses the Datadog query syntax.
                     type: string
                   rule:
-                    description: 'Defines the recurrence pattern for the schedule. Specifies when deployments should be
-
-                      automatically triggered based on maintenance windows.'
                     type: object
                     properties:
                       days_of_week:
-                        description: 'List of days of the week when the schedule should trigger. Valid values are:
-
-                          "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun".'
                         type: array
                         items:
-                          description: A day of the week (for example, "Mon", "Tue").
                           type: string
                       maintenance_window_duration:
-                        description: Duration of the maintenance window in minutes.
                         type: integer
                       start_maintenance_window:
-                        description: 'Start time of the maintenance window in 24-hour clock format (HH:MM).
-
-                          Deployments will be triggered at this time on the specified days.'
                         type: string
                       timezone:
-                        description: Timezone for the schedule in IANA Time Zone Database format (e.g., "America/New_York", "UTC").
                         type: string
                     required:
                     - days_of_week
@@ -89,32 +74,17 @@ spec:
                     - start_maintenance_window
                     - timezone
                   status:
-                    description: 'The status of the schedule.
-
-                      - `active`: The schedule is active and will create deployments according to its recurrence rule.
-
-                      - `inactive`: The schedule is inactive and will not create any deployments.'
                     type: string
                     enum:
                     - active
                     - inactive
                   version_to_latest:
-                    description: 'Number of major versions behind the latest to target for upgrades.
-
-                      - 0: Always upgrade to the latest version (default)
-
-                      - 1: Upgrade to latest minus 1 major version
-
-                      - 2: Upgrade to latest minus 2 major versions
-
-                      Maximum value is 2.'
                     type: integer
                 required:
                 - name
                 - query
                 - rule
               type:
-                description: The type of schedule resource.
                 type: string
                 enum:
                 - schedule

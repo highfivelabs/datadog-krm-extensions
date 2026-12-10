@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               service_key:
-                description: Your service key in PagerDuty.
                 type: string
               service_name:
-                description: Your service name associated with a service key in PagerDuty.
                 type: string
               connectionRef:
                 type: object

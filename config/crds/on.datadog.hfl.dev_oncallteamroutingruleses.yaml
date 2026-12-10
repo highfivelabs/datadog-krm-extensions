@@ -52,28 +52,21 @@ spec:
                 type: string
                 description: Fills {team_id} in /api/v2/on-call/teams/{team_id}/routing-rules.
               attributes:
-                description: Represents the attributes of a request to update or create team routing rules.
                 type: object
                 properties:
                   rules:
-                    description: A list of routing rule items that define how incoming Pages should be handled.
                     type: array
                     items:
-                      description: Defines an individual routing rule item that contains the rule data for the request.
                       type: object
                       properties:
                         actions:
-                          description: Specifies the list of actions to perform when the routing rule is matched.
                           type: array
                           items:
-                            description: Defines an action that is executed when a routing rule matches certain criteria.
                             type: object
                             properties:
                               channel:
-                                description: The channel ID.
                                 type: string
                               type:
-                                description: Indicates that the action is a send Slack message action.
                                 type: string
                                 enum:
                                 - send_slack_message
@@ -83,25 +76,18 @@ spec:
                                 - reroute_to_team
                                 default: send_slack_message
                               workspace:
-                                description: The workspace ID.
                                 type: string
                               team:
-                                description: The team ID.
                                 type: string
                               tenant:
-                                description: The tenant ID.
                                 type: string
                               handle:
-                                description: The handle of the Workflow Automation to trigger.
                                 type: string
                               ack_timeout_minutes:
-                                description: The number of minutes before an acknowledged Page is re-triggered.
                                 type: integer
                               policy_id:
-                                description: The ID of the escalation policy to route to.
                                 type: string
                               support_hours:
-                                description: Support hours during which the escalation policy will be executed. Outside of these hours, the escalation policy will be on hold and triggered once the next support hours window starts. This is mutually exclusive with the top-level `time_restriction` field on the routing rule.
                                 type: object
                                 properties:
                                   restrictions:
@@ -111,35 +97,25 @@ spec:
                                 required:
                                 - time_zone
                               urgency:
-                                description: Specifies the level of urgency for a routing rule (low, high, or dynamic).
                                 type: string
                                 enum:
                                 - low
                                 - high
                                 - dynamic
                               destination_team_id:
-                                description: The ID of the team to reroute the Page to.
                                 type: string
                         id:
-                          description: 'Specifies the unique identifier of an existing routing rule to update.
-
-                            If omitted, a new routing rule is created.'
                           type: string
                         policy_id:
-                          description: Identifies the policy to be applied when this routing rule matches.
                           type: string
                         query:
-                          description: Defines the query or condition that triggers this routing rule.
                           type: string
                         time_restriction:
-                          description: Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
                           type: object
                           properties:
                             restrictions:
-                              description: Defines the list of time-based restrictions.
                               type: array
                               items:
-                                description: Defines a single time restriction rule with start and end times and the applicable weekdays.
                                 type: object
                                 properties:
                                   end_day:
@@ -151,23 +127,19 @@ spec:
                                   start_time:
                                     x-kubernetes-preserve-unknown-fields: true
                             time_zone:
-                              description: Specifies the time zone applicable to the restrictions.
                               type: string
                           required:
                           - restrictions
                           - time_zone
                         urgency:
-                          description: Specifies the level of urgency for a routing rule (low, high, or dynamic).
                           type: string
                           enum:
                           - low
                           - high
                           - dynamic
               id:
-                description: Specifies the unique identifier for this set of team routing rules.
                 type: string
               type:
-                description: Team routing rules resource type.
                 type: string
                 enum:
                 - team_routing_rules

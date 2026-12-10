@@ -49,94 +49,69 @@ spec:
             type: object
             properties:
               attributes:
-                description: The supported attributes for creating a status page.
                 type: object
                 properties:
                   company_logo:
-                    description: The base64-encoded image data displayed on the status page.
                     type: string
                   components:
-                    description: The components displayed on the status page.
                     type: array
                     items:
-                      description: A component to be created on a status page.
                       type: object
                       properties:
                         components:
-                          description: If creating a component of type `group`, the components to create within the group.
                           type: array
                           items:
-                            description: A grouped component to be created within a status page component group.
                             type: object
                             properties:
                               name:
-                                description: The name of the grouped component.
                                 type: string
                               position:
-                                description: The zero-indexed position of the grouped component. Relative to the other components in the group.
                                 type: integer
                               type:
-                                description: The type of the component.
                                 type: string
                                 enum:
                                 - component
                         name:
-                          description: The name of the component.
                           type: string
                         position:
-                          description: The zero-indexed position of the component.
                           type: integer
                         type:
-                          description: The type of the component.
                           type: string
                           enum:
                           - component
                           - group
                   domain_prefix:
-                    description: The subdomain of the status page URL. Public pages use `https://{domain_prefix}.statuspage.datadoghq.com`, while private pages use `https://{domain_prefix}.private.statuspage.datadoghq.com`. Globally unique across Datadog Status Pages.
                     type: string
                   email_header_image:
-                    description: Base64-encoded image data included in email notifications sent to status page subscribers.
                     type: string
                   email_notifications_enabled:
-                    description: Whether email notifications are enabled for the status page. Must be enabled when `subscriptions_enabled` is `true`.
                     type: boolean
                   favicon:
-                    description: Base64-encoded image data displayed in the browser tab.
                     type: string
                   ms_teams_subscriptions_enabled:
-                    description: Whether Microsoft Teams subscriptions are enabled for the status page.
                     type: boolean
                   name:
-                    description: The name of the status page.
                     type: string
                   rss_feed_enabled:
-                    description: Whether the RSS feed is enabled for the status page.
                     type: boolean
                   slack_app_icon:
-                    description: The base64-encoded image data used as the Slack app icon.
                     type: string
                   slack_subscriptions_enabled:
-                    description: Whether Slack subscriptions are enabled for the status page.
                     type: boolean
                   subscriptions_enabled:
-                    description: Whether users can subscribe to the status page.
                     type: boolean
                   type:
-                    description: The type of the status page controlling how the status page is accessed. Public pages are accessible to anyone, internal pages are accessible to authenticated users in the Datadog organization, and private pages are accessible only to users matching an allow email access policy and no deny email access policy.
                     type: string
                     enum:
                     - public
                     - internal
                     - private
                   visualization_layout:
-                    description: The layout of components on the status page. Defaults to `list`. `grid` requires `visualization_type` to be `component_name_only`; changing `visualization_type` to any other value resets the layout to `list`.
                     type: string
                     enum:
                     - list
                     - grid
                   visualization_type:
-                    description: The visualization type of the status page.
                     type: string
                     enum:
                     - bars_and_uptime_percentage
@@ -148,7 +123,6 @@ spec:
                 - type
                 - visualization_type
               type:
-                description: Status pages resource type.
                 type: string
                 enum:
                 - status_pages

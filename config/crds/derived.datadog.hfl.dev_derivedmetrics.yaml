@@ -49,31 +49,23 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of a derived metric.
                 type: object
                 properties:
                   definition:
-                    description: The definition of a derived metric as a formula over one or more queries.
                     type: object
                     properties:
                       formula:
-                        description: The formula that combines the queries into the value of the derived metric.
                         type: string
                       queries:
-                        description: The list of queries referenced by the formula.
                         type: array
                         items:
-                          description: A single query used in the definition of a derived metric.
                           type: object
                           properties:
                             data_source:
-                              description: The data source that the query is run against.
                               type: string
                             name:
-                              description: The name used to reference this query from the formula.
                               type: string
                             query:
-                              description: The query string executed against the data source.
                               type: string
                           required:
                           - data_source
@@ -85,10 +77,8 @@ spec:
                 required:
                 - definition
               id:
-                description: The derived metric name used as the resource ID.
                 type: string
               type:
-                description: The derived metric resource type.
                 type: string
                 enum:
                 - derived_metrics

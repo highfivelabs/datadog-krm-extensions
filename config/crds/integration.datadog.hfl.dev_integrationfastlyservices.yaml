@@ -52,20 +52,15 @@ spec:
                 type: string
                 description: Fills {account_id} in /api/v2/integrations/fastly/accounts/{account_id}/services/{service_id}.
               attributes:
-                description: Attributes object for Fastly service requests.
                 type: object
                 properties:
                   tags:
-                    description: A list of tags for the Fastly service.
                     type: array
                     items:
-                      description: A tag for the Fastly service.
                       type: string
               id:
-                description: The ID of the Fastly service.
                 type: string
               type:
-                description: The JSON:API type for this API. Should always be `fastly-services`.
                 type: string
                 enum:
                 - fastly-services

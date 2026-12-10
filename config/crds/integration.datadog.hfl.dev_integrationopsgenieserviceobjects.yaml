@@ -49,20 +49,15 @@ spec:
             type: object
             properties:
               attributes:
-                description: The Opsgenie service attributes for a create request.
                 type: object
                 properties:
                   custom_url:
-                    description: The custom URL for a custom region.
                     type: string
                   name:
-                    description: The name for the Opsgenie service.
                     type: string
                   opsgenie_api_key:
-                    description: The Opsgenie API key for your Opsgenie service.
                     type: string
                   region:
-                    description: The region for the Opsgenie service.
                     type: string
                     enum:
                     - us
@@ -73,7 +68,6 @@ spec:
                 - opsgenie_api_key
                 - region
               type:
-                description: Opsgenie service resource type.
                 type: string
                 enum:
                 - opsgenie-service

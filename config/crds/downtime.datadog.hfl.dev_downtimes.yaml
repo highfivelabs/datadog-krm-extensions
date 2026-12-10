@@ -49,131 +49,68 @@ spec:
             type: object
             properties:
               disabled:
-                description: If a downtime has been disabled.
                 type: boolean
               end:
-                description: 'POSIX timestamp to end the downtime. If not provided,
-
-                  the downtime is in effect indefinitely until you cancel it.'
                 nullable: true
                 type: integer
               message:
-                description: 'A message to include with notifications for this downtime.
-
-                  Email notifications can be sent to specific users by using the same `@username` notation as events.'
                 nullable: true
                 type: string
               monitor_id:
-                description: 'A single monitor to which the downtime applies.
-
-                  If not provided, the downtime applies to all monitors.'
                 nullable: true
                 type: integer
               monitor_tags:
-                description: 'A comma-separated list of monitor tags. For example, tags that are applied directly to monitors,
-
-                  not tags that are used in monitor queries (which are filtered by the scope parameter), to which the downtime applies.
-
-                  The resulting downtime applies to monitors that match ALL provided monitor tags.
-
-                  For example, `service:postgres` **AND** `team:frontend`.'
                 type: array
                 items:
-                  description: A monitor tag.
                   type: string
               mute_first_recovery_notification:
-                description: If the first recovery notification during a downtime should be muted.
                 type: boolean
               notify_end_states:
-                description: States for which `notify_end_types` sends out notifications for.
                 type: array
                 items:
-                  description: A notification end state.
                   type: string
                   enum:
                   - alert
                   - no data
                   - warn
               notify_end_types:
-                description: 'If set, notifies if a monitor is in an alert-worthy state (`ALERT`, `WARNING`, or `NO DATA`)
-
-                  when this downtime expires or is canceled. Applied to monitors that change states during
-
-                  the downtime (such as from `OK` to `ALERT`, `WARNING`, or `NO DATA`), and to monitors that
-
-                  already have an alert-worthy state when downtime begins.'
                 type: array
                 items:
-                  description: A notification end type.
                   type: string
                   enum:
                   - canceled
                   - expired
               parent_id:
-                description: ID of the parent Downtime.
                 nullable: true
                 type: integer
               recurrence:
-                description: An object defining the recurrence of the downtime.
                 nullable: true
                 type: object
                 properties:
                   period:
-                    description: 'How often to repeat as an integer.
-
-                      For example, to repeat every 3 days, select a type of `days` and a period of `3`.'
                     type: integer
                   rrule:
-                    description: 'The `RRULE` standard for defining recurring events (**requires to set "type" to rrule**)
-
-                      For example, to have a recurring event on the first day of each month, set the type to `rrule` and set the `FREQ` to `MONTHLY` and `BYMONTHDAY` to `1`.
-
-                      Most common `rrule` options from the [iCalendar Spec](https://tools.ietf.org/html/rfc5545) are supported.
-
-
-                      **Note**: Attributes specifying the duration in `RRU'
                     type: string
                   type:
-                    description: The type of recurrence. Choose from `days`, `weeks`, `months`, `years`, `rrule`.
                     type: string
                   until_date:
-                    description: 'The date at which the recurrence should end as a POSIX timestamp.
-
-                      `until_occurences` and `until_date` are mutually exclusive.'
                     nullable: true
                     type: integer
                   until_occurrences:
-                    description: 'How many times the downtime is rescheduled.
-
-                      `until_occurences` and `until_date` are mutually exclusive.'
                     nullable: true
                     type: integer
                   week_days:
-                    description: 'A list of week days to repeat on. Choose from `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`.
-
-                      Only applicable when type is weeks. First letter must be capitalized.'
                     nullable: true
                     type: array
                     items:
-                      description: A day of the week, formatted as `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`.
                       type: string
               scope:
-                description: 'The scope(s) to which the downtime applies and must be in `key:value` format. For example, `host:app2`.
-
-                  Provide multiple scopes as a comma-separated list like `env:dev,env:prod`.
-
-                  The resulting downtime applies to sources that matches ALL provided scopes (`env:dev` **AND** `env:prod`).'
                 type: array
                 items:
-                  description: A scope. For example, `"env:staging"`.
                   type: string
               start:
-                description: 'POSIX timestamp to start the downtime.
-
-                  If not provided, the downtime starts the moment it is created.'
                 type: integer
               timezone:
-                description: The timezone in which to display the downtime's start and end times in Datadog applications.
                 type: string
               connectionRef:
                 type: object

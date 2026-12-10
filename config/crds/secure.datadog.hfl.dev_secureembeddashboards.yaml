@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {dashboard_id} in /api/v2/dashboard/{dashboard_id}/shared/secure-embed/{token}.
               attributes:
-                description: Attributes for creating a secure embed shared dashboard.
                 type: object
                 properties:
                   global_time:
-                    description: Default time range configuration for the secure embed.
                     type: object
                     properties:
                       live_span:
-                        description: Dashboard global time live_span selection.
                         type: string
                         enum:
                         - 15m
@@ -72,51 +69,37 @@ spec:
                         - 1mo
                         - 3mo
                   global_time_selectable:
-                    description: Whether viewers can change the time range.
                     type: boolean
                   selectable_template_vars:
-                    description: Template variables viewers can modify.
                     type: array
                     items:
-                      description: A template variable that viewers can modify on the secure embed shared dashboard.
                       type: object
                       properties:
                         default_values:
-                          description: Default selected values for the variable.
                           type: array
                           items:
-                            description: A default value for the template variable.
                             type: string
                         name:
-                          description: Name of the template variable. Usually matches the prefix unless you want a different display name.
                           type: string
                         prefix:
-                          description: Tag prefix for the variable (e.g., `environment`, `service`).
                           type: string
                         visible_tags:
-                          description: Restrict which tag values are visible to the viewer.
                           type: array
                           items:
-                            description: A visible tag value for the template variable.
                             type: string
                   status:
-                    description: The status of the secure embed share. Active means the shared dashboard is available. Paused means it is not.
                     type: string
                     enum:
                     - active
                     - paused
                   title:
-                    description: Display title for the shared dashboard.
                     type: string
                   viewing_preferences:
-                    description: Display settings for the secure embed shared dashboard.
                     type: object
                     properties:
                       high_density:
-                        description: Whether widgets are displayed in high density mode.
                         type: boolean
                       theme:
-                        description: The theme of the shared dashboard view. `system` follows the viewer's system default.
                         type: string
                         enum:
                         - system
@@ -130,7 +113,6 @@ spec:
                 - title
                 - viewing_preferences
               type:
-                description: Resource type for secure embed create requests.
                 type: string
                 enum:
                 - secure_embed_request

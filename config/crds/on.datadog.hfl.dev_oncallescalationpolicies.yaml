@@ -49,52 +49,39 @@ spec:
             type: object
             properties:
               attributes:
-                description: Defines the attributes for creating an escalation policy, including its description, name, resolution behavior, retries, and steps.
                 type: object
                 properties:
                   name:
-                    description: Specifies the name for the new escalation policy.
                     type: string
                   resolve_page_on_policy_end:
-                    description: Indicates whether the Page is automatically resolved when the policy ends.
                     type: boolean
                   retries:
-                    description: Specifies how many times the escalation sequence is retried if there is no response.
                     type: integer
                   steps:
-                    description: A list of escalation steps, each defining assignment, escalation timeout, and targets for the new policy.
                     type: array
                     items:
-                      description: Defines a single escalation step within an escalation policy creation request. Contains assignment strategy, escalation timeout, and a list of targets.
                       type: object
                       properties:
                         assignment:
-                          description: Specifies how this escalation step will assign targets (example `default` or `round-robin`).
                           type: string
                           enum:
                           - default
                           - round-robin
                         escalate_after_seconds:
-                          description: Defines how many seconds to wait before escalating to the next step.
                           type: integer
                         targets:
-                          description: Specifies the collection of escalation targets for this step.
                           type: array
                           items:
-                            description: Defines a single escalation target within a step for an escalation policy creation request. Contains `id`, `type`, and optional `config`.
                             type: object
                             properties:
                               config:
-                                description: Configuration for an escalation target, such as schedule position.
                                 type: object
                                 properties:
                                   schedule:
                                     x-kubernetes-preserve-unknown-fields: true
                               id:
-                                description: Specifies the unique identifier for this target.
                                 type: string
                               type:
-                                description: Specifies the type of escalation target (example `users`, `schedules`, or `teams`).
                                 type: string
                                 enum:
                                 - users
@@ -106,25 +93,19 @@ spec:
                 - name
                 - steps
               relationships:
-                description: Represents relationships in an escalation policy creation request, including references to teams.
                 type: object
                 properties:
                   teams:
-                    description: Associates teams with this schedule in a data structure.
                     type: object
                     properties:
                       data:
-                        description: An array of team references for this schedule.
                         type: array
                         items:
-                          description: Relates a team to this schedule, identified by `id` and `type` (must be `teams`).
                           type: object
                           properties:
                             id:
-                              description: The unique identifier of the team in this relationship.
                               type: string
                             type:
-                              description: Teams resource type.
                               type: string
                               enum:
                               - teams
@@ -132,7 +113,6 @@ spec:
                           required:
                           - id
               type:
-                description: Indicates that the resource is of type `policies`.
                 type: string
                 enum:
                 - policies

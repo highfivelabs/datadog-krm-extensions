@@ -52,34 +52,25 @@ spec:
                 type: string
                 description: Fills {aws_account_config_id} in /api/v2/integration/aws/accounts/{aws_account_config_id}/ccm_config.
               attributes:
-                description: AWS CCM Config attributes for Create/Update requests.
                 type: object
                 properties:
                   ccm_config:
-                    description: AWS Cloud Cost Management config.
                     type: object
                     properties:
                       data_export_configs:
-                        description: List of data export configurations for Cost and Usage Reports.
                         type: array
                         items:
-                          description: AWS Cost and Usage Report data export configuration.
                           type: object
                           properties:
                             bucket_name:
-                              description: Name of the S3 bucket where the Cost and Usage Report is stored.
                               type: string
                             bucket_region:
-                              description: AWS region of the S3 bucket.
                               type: string
                             report_name:
-                              description: Name of the Cost and Usage Report.
                               type: string
                             report_prefix:
-                              description: S3 prefix where the Cost and Usage Report is stored.
                               type: string
                             report_type:
-                              description: Type of the Cost and Usage Report. Currently only `CUR2.0` is supported.
                               type: string
                           required:
                           - bucket_name
@@ -92,7 +83,6 @@ spec:
                 required:
                 - ccm_config
               type:
-                description: AWS CCM Config resource type.
                 type: string
                 enum:
                 - ccm_config

@@ -49,45 +49,33 @@ spec:
             type: object
             properties:
               attributes:
-                description: Powerpack attribute object.
                 type: object
                 properties:
                   description:
-                    description: Description of this powerpack.
                     type: string
                   group_widget:
-                    description: Powerpack group widget definition object.
                     type: object
                     properties:
                       definition:
-                        description: Powerpack group widget object.
                         type: object
                         properties:
                           layout_type:
-                            description: Layout type of widgets.
                             type: string
                           show_title:
-                            description: Boolean indicating whether powerpack group title should be visible or not.
                             type: boolean
                           title:
-                            description: Name for the group widget.
                             type: string
                           type:
-                            description: Type of widget, must be group.
                             type: string
                           widgets:
-                            description: Widgets inside the powerpack.
                             type: array
                             items:
-                              description: Powerpack group widget definition of individual widgets.
                               type: object
                               properties:
                                 definition:
-                                  description: Information about widget.
                                   type: object
                                   x-kubernetes-preserve-unknown-fields: true
                                 layout:
-                                  description: Powerpack inner widget layout.
                                   type: object
                                   properties:
                                     height:
@@ -110,20 +98,15 @@ spec:
                         - type
                         - widgets
                       layout:
-                        description: Powerpack group widget layout.
                         type: object
                         properties:
                           height:
-                            description: The height of the widget. Should be a non-negative integer.
                             type: integer
                           width:
-                            description: The width of the widget. Should be a non-negative integer.
                             type: integer
                           x:
-                            description: The position of the widget on the x (horizontal) axis. Should be a non-negative integer.
                             type: integer
                           "y":
-                            description: The position of the widget on the y (vertical) axis. Should be a non-negative integer.
                             type: integer
                         required:
                         - height
@@ -131,7 +114,6 @@ spec:
                         - x
                         - "y"
                       live_span:
-                        description: The available timeframes depend on the widget you are using.
                         type: string
                         enum:
                         - 1m
@@ -152,39 +134,28 @@ spec:
                     required:
                     - definition
                   name:
-                    description: Name of the powerpack.
                     type: string
                   tags:
-                    description: List of tags to identify this powerpack.
                     type: array
                     items:
-                      description: A tag to identify this powerpack.
                       type: string
                   template_variables:
-                    description: List of template variables for this powerpack.
                     type: array
                     items:
-                      description: Powerpack template variables.
                       type: object
                       properties:
                         available_values:
-                          description: The list of values that the template variable drop-down is limited to.
                           nullable: true
                           type: array
                           items:
-                            description: Template variable value.
                             type: string
                         defaults:
-                          description: One or many template variable default values within the saved view, which are unioned together using `OR` if more than one is specified.
                           type: array
                           items:
-                            description: One or many default values of the template variable.
                             type: string
                         name:
-                          description: The name of the variable.
                           type: string
                         prefix:
-                          description: The tag prefix associated with the variable. Only tags with this prefix appear in the variable drop-down.
                           nullable: true
                           type: string
                       required:
@@ -193,25 +164,19 @@ spec:
                 - group_widget
                 - name
               id:
-                description: ID of the powerpack.
                 type: string
               relationships:
-                description: Powerpack relationship object.
                 type: object
                 properties:
                   author:
-                    description: Relationship to user.
                     type: object
                     properties:
                       data:
-                        description: Relationship to user object.
                         type: object
                         properties:
                           id:
-                            description: A unique identifier that represents the user.
                             type: string
                           type:
-                            description: Users resource type.
                             type: string
                             enum:
                             - users
@@ -221,7 +186,6 @@ spec:
                     required:
                     - data
               type:
-                description: Type of widget, must be powerpack.
                 type: string
               connectionRef:
                 type: object

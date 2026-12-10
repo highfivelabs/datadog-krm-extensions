@@ -55,21 +55,16 @@ spec:
                 - v2.1
                 - v2
               dd-service:
-                description: Unique identifier of the service. Must be unique across all services and is used to match with a service in Datadog.
                 type: string
               team:
-                description: Team that owns the service. It is used to locate a team defined in Datadog Teams if it exists.
                 type: string
               application:
-                description: Identifier for a group of related services serving a product feature
                 type: string
               description:
-                description: A short description of the service.
                 type: string
               tier:
                 type: string
               lifecycle:
-                description: The current life cycle phase of the service.
                 type: string
               type:
                 type: string
@@ -78,21 +73,17 @@ spec:
                 items:
                   type: string
               tags:
-                description: A set of custom tags.
                 type: array
                 items:
                   type: string
               contacts:
-                description: A list of contacts related to the services.
                 type: array
                 items:
                   type: object
                   properties:
                     contact:
-                      description: Contact value.
                       type: string
                     name:
-                      description: Contact Name.
                       type: string
                     type:
                       type: string
@@ -100,28 +91,23 @@ spec:
                   - contact
                   - type
               links:
-                description: A list of links related to the services.
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: Link name.
                       type: string
                     provider:
-                      description: Link provider.
                       type: string
                     type:
                       type: string
                     url:
-                      description: Link URL.
                       type: string
                   required:
                   - name
                   - type
                   - url
               ci-pipeline-fingerprints:
-                description: A set of CI fingerprints.
                 type: array
                 items:
                   type: string
@@ -129,7 +115,6 @@ spec:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               extensions:
-                description: Extensions to v2.2 schema.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:
