@@ -10,7 +10,7 @@ fields:
   dd-service:
     type: string
   team: {type: string}
-  application: {type: string, which the service is a part of.}
+  application: {type: string}
   description: {type: string}
   tier: {type: string}
   lifecycle: {type: string}

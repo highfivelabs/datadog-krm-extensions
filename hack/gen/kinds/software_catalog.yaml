@@ -15,7 +15,7 @@ fields:
       namespace: {type: string}
       displayName: {type: string}
       description: {type: string}
-      owner: {type: string, usually a team.}
+      owner: {type: string}
       tags:
         type: array
         items: {type: string}
