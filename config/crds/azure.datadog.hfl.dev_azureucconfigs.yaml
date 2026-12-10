@@ -104,10 +104,8 @@ spec:
                     description: The scope of your observed subscription.
                     type: string
                 required:
-                - account_id
                 - actual_bill_config
                 - amortized_bill_config
-                - client_id
                 - scope
               type:
                 description: Type of Azure config Post Request.
@@ -154,6 +152,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+            x-kubernetes-validations:
+            - rule: "!has(self.attributes) || has(self.attributes.account_id) || (has(self.fieldRefs) && 'attributes.account_id' in self.fieldRefs)"
+              message: spec.attributes.account_id is required (or set it from spec.fieldRefs.attributes.account_id)
+            - rule: "!has(self.attributes) || has(self.attributes.client_id) || (has(self.fieldRefs) && 'attributes.client_id' in self.fieldRefs)"
+              message: spec.attributes.client_id is required (or set it from spec.fieldRefs.attributes.client_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

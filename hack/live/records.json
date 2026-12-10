@@ -120,16 +120,18 @@
     "lastPass": "2026-11-20T23:57:27Z"
   },
   "DatastoreItem.datastore.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
       "read",
-      "update"
+      "update",
+      "delete",
+      "gone"
     ],
-    "reason": "delete: still readable after 1m0s (err \u003cnil\u003e)",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:56:21Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:29:21Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:29:21Z"
   },
   "DeploymentGate.deployment.datadog.hfl.dev": {
     "result": "pass",
@@ -324,17 +326,19 @@
     "lastPass": "2026-11-20T23:57:59Z"
   },
   "LogsCustomPipeline.logs.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
       "read",
       "update",
-      "drift"
+      "drift",
+      "delete",
+      "gone"
     ],
-    "reason": "delete: still readable after 1m0s (err HTTP 400: {\"error\":{\"code\":\"InvalidArgument\",\"message\":\"Non existing pipeline\"}}\n)",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:54:07Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:28:12Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:28:12Z"
   },
   "LogsMetric.logs.datadog.hfl.dev": {
     "result": "pass",
@@ -659,15 +663,17 @@
     "lastPass": "2026-11-20T23:57:06Z"
   },
   "ServiceAccount.service.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
-      "read"
+      "read",
+      "update",
+      "delete"
     ],
-    "reason": "update: not Ready: SyncFailed: update: HTTP 400: {\"errors\":[\"Additional properties are not allowed ('service_account' was unexpected)\"]}",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:52:44Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:28:10Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:28:10Z"
   },
   "ServiceAccountApplicationKey.service.datadog.hfl.dev": {
     "result": "pass",
@@ -685,14 +691,19 @@
     "lastPass": "2026-11-20T23:57:04Z"
   },
   "ServiceDefinitionYaml.service.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
-      "create"
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
     ],
-    "reason": "read (right after create: the API should answer what was sent): Ready reason Created, want [Unchanged] (reading it: not found)",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:55:17Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:28:54Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:28:54Z"
   },
   "SloCorrection.slo.datadog.hfl.dev": {
     "result": "pass",
@@ -710,15 +721,18 @@
     "lastPass": "2026-11-20T23:57:00Z"
   },
   "SoftwareCatalog.software.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
-      "read"
+      "read",
+      "update",
+      "delete",
+      "gone"
     ],
-    "reason": "read after update: Ready reason Updated, want [Unchanged]: the API answers kind = null, sent \"service\"",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:55:20Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:29:20Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:29:20Z"
   },
   "StatusPage.status.datadog.hfl.dev": {
     "result": "pass",
@@ -781,16 +795,19 @@
     "lastPass": "2026-12-10T00:55:01Z"
   },
   "SyntheticsGlobalVariable.synthetics.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
       "read",
-      "update"
+      "update",
+      "drift",
+      "delete",
+      "gone"
     ],
-    "reason": "drift: changing description behind the controller's back: HTTP 400: {\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"Additional properties are not allowed ('created_at', 'creator', 'editor', 'id', 'last_error', 'modified_at' were unexpected)\"}]}",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:53:05Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:28:11Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:28:11Z"
   },
   "SyntheticsPrivateLocation.synthetics.datadog.hfl.dev": {
     "result": "pass",
@@ -808,16 +825,19 @@
     "lastPass": "2026-11-20T23:57:13Z"
   },
   "SyntheticsSuite.synthetics.datadog.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
       "create",
       "read",
-      "update"
+      "update",
+      "drift",
+      "delete",
+      "gone"
     ],
-    "reason": "drift: changing attributes behind the controller's back: HTTP 400: {\"errors\":[\"Additional properties are not allowed ('public_id' was unexpected)\"]}",
-    "run": "hfl-live-2612100052-993c",
-    "date": "2026-12-10T00:55:18Z",
-    "target": "Datadog trial"
+    "run": "hfl-live-2612100128-9970",
+    "date": "2026-12-10T01:28:58Z",
+    "target": "Datadog trial",
+    "lastPass": "2026-12-10T01:28:58Z"
   },
   "TagIndexingRule.tag.datadog.hfl.dev": {
     "result": "pass",

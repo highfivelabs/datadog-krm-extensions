@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_software_catalog
     hfl.dev/api-path: POST /api/v2/catalog/entity; GET /api/v2/catalog/entity; POST /api/v2/catalog/entity; DELETE /api/v2/catalog/entity/{+id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: software.datadog.hfl.dev
   scope: Namespaced

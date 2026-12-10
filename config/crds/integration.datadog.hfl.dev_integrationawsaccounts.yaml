@@ -324,7 +324,6 @@ spec:
                               type: string
                 required:
                 - auth_config
-                - aws_account_id
                 - aws_partition
               type:
                 description: AWS Account resource type.
@@ -374,6 +373,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.attributes) || (has(self.fieldRefs) && 'attributes' in self.fieldRefs) || (has(self.secretRefs) && 'attributes' in self.secretRefs)
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
+            - rule: "!has(self.attributes) || has(self.attributes.aws_account_id) || (has(self.fieldRefs) && 'attributes.aws_account_id' in self.fieldRefs)"
+              message: spec.attributes.aws_account_id is required (or set it from spec.fieldRefs.attributes.aws_account_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

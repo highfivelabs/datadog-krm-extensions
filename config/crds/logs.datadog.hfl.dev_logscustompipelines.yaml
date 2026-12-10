@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_logs_custom_pipeline
     hfl.dev/api-path: /api/v1/logs/config/pipelines/{pipeline_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: logs.datadog.hfl.dev
   scope: Namespaced

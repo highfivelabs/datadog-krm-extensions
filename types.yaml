@@ -2127,7 +2127,7 @@ kinds:
   serverFields:
     is_read_only: true
     type: pipeline
-  readiness: fake
+  readiness: live
 - kind: LogsIndex
   group: logs.datadog.hfl.dev
   version: v1alpha1
@@ -3693,6 +3693,7 @@ kinds:
     from: id
   updateID: id
   createOnly:
+  - attributes.service_account
   - relationships
   envelope: data
   bodyEnvelope: data
@@ -3703,7 +3704,7 @@ kinds:
       email: jane.doe@example.com
       service_account: true
     type: users
-  readiness: fake
+  readiness: live
 - kind: ServiceAccountApplicationKey
   group: service.datadog.hfl.dev
   version: v1alpha1
@@ -3984,7 +3985,7 @@ kinds:
     description: Example description
     name: MY_VARIABLE
     tags: []
-  readiness: fake
+  readiness: live
 - kind: SyntheticsPrivateLocation
   group: synthetics.datadog.hfl.dev
   version: v1alpha1
@@ -4051,7 +4052,7 @@ kinds:
       tests: []
       options: {}
     type: suites
-  readiness: fake
+  readiness: live
 - kind: TagIndexingRule
   group: tag.datadog.hfl.dev
   version: v1alpha1
@@ -5040,7 +5041,7 @@ kinds:
     created_at: '2026-01-01T00:00:00Z'
     modified_at: '2026-01-01T00:00:00Z'
     signature: example-signature
-  readiness: fake
+  readiness: live
 - kind: IntegrationAwsEventBridge
   group: integration.datadog.hfl.dev
   version: v1alpha1
@@ -5163,7 +5164,7 @@ kinds:
     schema-version: v2.2
     dd-service: example-service
     team: example-team
-  readiness: fake
+  readiness: live
 - kind: SoftwareCatalog
   group: software.datadog.hfl.dev
   version: v1alpha1
@@ -5197,7 +5198,7 @@ kinds:
       name: example-service
       namespace: default
       displayName: Example service
-  readiness: fake
+  readiness: live
 - kind: TeamConnection
   group: team.datadog.hfl.dev
   version: v1alpha1

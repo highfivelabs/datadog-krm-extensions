@@ -1,0 +1,110 @@
+{
+  "recorded": "2026-12-10T01:28:12Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "m4i-jux-k5r",
+    "team": "56057340-7055-482c-92c3-01a06d820dfd"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"service definition with service [{{name}}] not found\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/services/definitions",
+      "body": "{\"dd-service\":\"{{name}}\",\"description\":\"first\",\"schema-version\":\"v2.2\",\"team\":\"{{run}}\"}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:12.584430274Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"first\",\"integrations\":{}}}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:12.584430274Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"first\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:12.584430274Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"first\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/services/definitions",
+      "body": "{\"dd-service\":\"{{name}}\",\"description\":\"second\",\"schema-version\":\"v2.2\",\"team\":\"{{run}}\"}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:22.646795873Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:22.646795873Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:22.646795873Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/services/definitions",
+      "body": "{\"dd-service\":\"{{name}}\",\"description\":\"hfl-live-drift\",\"integrations\":{},\"schema-version\":\"v2.2\",\"team\":\"{{run}}\"}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:32.703905082Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"hfl-live-drift\",\"integrations\":{}}}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:32.703905082Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"hfl-live-drift\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/services/definitions",
+      "body": "{\"dd-service\":\"{{name}}\",\"description\":\"second\",\"schema-version\":\"v2.2\",\"team\":\"{{run}}\"}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:42.756267861Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:42.756267861Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"6f965e82-9124-4a06-948e-8b5a4d29cfa8\",\"type\":\"service-definition\",\"attributes\":{\"meta\":{\"last-modified-time\":\"2026-12-10T01:28:42.756267861Z\",\"github-html-url\":\"\",\"gitlab-html-url\":\"\",\"ingestion-source\":\"api\",\"origin\":\"unknown\",\"origin-detail\":\"\",\"warnings\":[],\"ingested-schema-version\":\"v2.2\"},\"schema\":{\"schema-version\":\"v2.2\",\"dd-service\":\"{{name}}\",\"team\":\"{{run}}\",\"description\":\"second\",\"integrations\":{}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/services/definitions/{{name}}",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"service definition with service [{{name}}] not found\"}]}"
+    }
+  ]
+}

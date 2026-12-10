@@ -68,7 +68,6 @@ spec:
                     description: Set to true if Datadog should create the event bus in addition to the event source. Requires the `events:CreateEventBus` permission.
                     type: boolean
                 required:
-                - account_id
                 - event_generator_name
                 - region
               connectionRef:
@@ -115,6 +114,8 @@ spec:
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
+            - rule: "!has(self.attributes) || has(self.attributes.account_id) || (has(self.fieldRefs) && 'attributes.account_id' in self.fieldRefs)"
+              message: spec.attributes.account_id is required (or set it from spec.fieldRefs.attributes.account_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

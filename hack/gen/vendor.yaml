@@ -216,8 +216,9 @@ overrides:
     # UpdateOrgConnections and UpdateTeamMembership take no relationships.
     /api/v2/org_connections/{connection_id}: [relationships]
     /api/v2/team/{team_id}/memberships/{user_id}: [relationships]
-    # Roles are given on create; UpdateUser takes no relationships.
-    /api/v2/users/{service_account_id}: [relationships]
+    # Roles are given on create; UpdateUser takes no relationships and no
+    # service_account, which only a create names.
+    /api/v2/users/{service_account_id}: [relationships, attributes.service_account]
     /api/v2/integrations/fastly/accounts/{account_id}: [attributes.name, attributes.services]
     /api/v2/integrations/cloudflare/accounts/{account_id}: [attributes.name]
   # The order of other objects: a settings kind whose spec lists their IDs,

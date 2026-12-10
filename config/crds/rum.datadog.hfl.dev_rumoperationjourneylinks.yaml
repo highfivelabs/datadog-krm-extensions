@@ -84,8 +84,6 @@ spec:
                     type: array
                     items:
                       type: string
-                required:
-                - feature_id
               type:
                 description: The JSON:API type for RUM operation link resources.
                 type: string
@@ -135,6 +133,8 @@ spec:
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
+            - rule: "!has(self.attributes) || has(self.attributes.feature_id) || (has(self.fieldRefs) && 'attributes.feature_id' in self.fieldRefs)"
+              message: spec.attributes.feature_id is required (or set it from spec.fieldRefs.attributes.feature_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

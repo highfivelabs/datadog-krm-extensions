@@ -23,14 +23,14 @@
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"first\",\"modified_at\":\"2026-11-20T23:57:25.928977Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"first\",\"modified_at\":\"2026-11-20T23:57:25.928977Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "GET",
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"first\",\"modified_at\":\"2026-11-20T23:57:25.928977Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"first\",\"modified_at\":\"2026-11-20T23:57:25.928977Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "PATCH",
@@ -38,21 +38,21 @@
       "body": "{\"data\":{\"attributes\":{\"description\":\"second\",\"name\":\"{{name}}\",\"primary_column_name\":\"id\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "GET",
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "GET",
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.282795Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "PATCH",
@@ -60,14 +60,14 @@
       "body": "{\"data\":{\"attributes\":{\"description\":\"drift\",\"name\":\"{{name}}\",\"primary_column_name\":\"id\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"drift\",\"modified_at\":\"2026-11-20T23:57:26.601857Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"drift\",\"modified_at\":\"2026-11-20T23:57:26.601857Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "GET",
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"drift\",\"modified_at\":\"2026-11-20T23:57:26.601857Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"drift\",\"modified_at\":\"2026-11-20T23:57:26.601857Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "PATCH",
@@ -75,14 +75,14 @@
       "body": "{\"data\":{\"attributes\":{\"description\":\"second\",\"name\":\"{{name}}\",\"primary_column_name\":\"id\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.808232Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.808232Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "GET",
       "path": "/api/v2/actions-datastores/763b5c26-4aab-41f1-8ebb-938d7ae64fd3",
       "status": 200,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\",\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.808232Z\",\"name\":\"{{name}}\",\"org_id\":1000000000,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"}}}"
+      "response": "{\"data\":{\"attributes\":{\"created_at\":\"2026-11-20T23:57:25.928977Z\",\"creator_user_id\":11329284,\"creator_user_uuid\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"description\":\"second\",\"modified_at\":\"2026-11-20T23:57:26.808232Z\",\"name\":\"{{name}}\",\"org_id\":0,\"primary_column_name\":\"id\",\"primary_key_generation_strategy\":\"none\"},\"id\":\"763b5c26-4aab-41f1-8ebb-938d7ae64fd3\",\"type\":\"datastores\"}}"
     },
     {
       "method": "DELETE",

@@ -63,7 +63,7 @@
     {
       "method": "PUT",
       "path": "/api/v1/synthetics/variables/270000052",
-      "body": "{\"description\":\"hfl-live-drift\",\"id\":270000052,\"name\":\"{{NAME_}}\",\"tags\":[\"hfl-live\"],\"value\":{\"secure\":false,\"value\":\"hfl-live-not-a-secret\"}}",
+      "body": "{\"description\":\"hfl-live-drift\",\"name\":\"{{NAME_}}\",\"tags\":[\"hfl-live\"],\"value\":{\"secure\":false,\"value\":\"hfl-live-not-a-secret\"}}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"description\":\"hfl-live-drift\",\"id\":270000052,\"name\":\"{{NAME_}}\",\"tags\":[\"hfl-live\"],\"value\":{\"secure\":false,\"value\":\"hfl-live-not-a-secret\"}}\n"

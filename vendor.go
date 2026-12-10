@@ -4,7 +4,9 @@
 package extensions
 
 import (
+	"bytes"
 	"net/http"
+	"strings"
 
 	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
@@ -29,5 +31,12 @@ var Vendor = &rest.Vendor{
 			return "https://api." + s
 		}
 		return ""
+	},
+	// A deleted log pipeline answers a read with 400 "Non existing
+	// pipeline", not 404.
+	NotFoundReq: func(method, path string, status int, body []byte) bool {
+		return method == http.MethodGet && status == http.StatusBadRequest &&
+			strings.HasPrefix(path, "/api/v1/logs/config/pipelines/") &&
+			bytes.Contains(body, []byte("Non existing pipeline"))
 	},
 }

@@ -1,31 +1,22 @@
 {
-  "recorded": "2026-12-10T00:56:21Z",
+  "recorded": "2026-12-10T01:29:21Z",
   "target": "Datadog trial",
   "vars": {
-    "component": "a856511d-f3f5-4c8a-a852-36d9c0a2085f",
-    "dashboard": "yyh-y8g-9r9",
-    "itemStore": "2a2ac3cc-dc19-4c4c-9061-3f8f884ea843",
-    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
-    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
-    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
-    "page": "85b0b729-76cf-48ee-81a5-319a472a4998",
-    "role": "5cc8e22c-f434-11f1-9155-da7ad0900005",
-    "roleUser": "4a84d225-d088-481d-8841-73d9db01aade",
-    "ruleA": "163f9d4b-ede5-4bdd-b717-a91fa1fcae8f",
-    "ruleB": "819b8e21-c734-4417-b5ff-116c77475f91",
-    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+    "dashboard": "m4i-jux-k5r",
+    "itemStore": "25062801-c260-4ae7-b5a1-a5a208d55b0e",
+    "team": "56057340-7055-482c-92c3-01a06d820dfd"
   },
   "interactions": [
     {
       "method": "DELETE",
-      "path": "/api/v1/dashboard/yyh-y8g-9r9",
+      "path": "/api/v1/dashboard/m4i-jux-k5r",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"deleted_dashboard_id\":\"yyh-y8g-9r9\"}"
+      "response": "{\"deleted_dashboard_id\":\"m4i-jux-k5r\"}"
     },
     {
       "method": "DELETE",
-      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99",
+      "path": "/api/v2/team/56057340-7055-482c-92c3-01a06d820dfd",
       "status": 204
     }
   ]
