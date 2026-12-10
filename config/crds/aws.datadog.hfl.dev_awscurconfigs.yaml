@@ -91,6 +91,7 @@ spec:
                     description: The report prefix used for the Cost and Usage Report.
                     type: string
                 required:
+                - account_id
                 - bucket_name
                 - report_name
                 - report_prefix
@@ -139,9 +140,6 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            x-kubernetes-validations:
-            - rule: "!has(self.attributes) || has(self.attributes.account_id) || (has(self.fieldRefs) && 'attributes.account_id' in self.fieldRefs)"
-              message: spec.attributes.account_id is required (or set it from spec.fieldRefs.attributes.account_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
