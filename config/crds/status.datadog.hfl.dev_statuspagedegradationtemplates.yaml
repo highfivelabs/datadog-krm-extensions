@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_status_page_degradation_template
     hfl.dev/api-path: /api/v2/statuspages/{page_id}/degradation_templates/{template_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: status.datadog.hfl.dev
   scope: Namespaced

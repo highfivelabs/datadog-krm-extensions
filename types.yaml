@@ -312,7 +312,7 @@ kinds:
     type: application_keys
   serverFields:
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: AppsecWafCustomRule
   group: appsec.datadog.hfl.dev
   version: v1alpha1
@@ -2364,7 +2364,7 @@ kinds:
     multi: true
     overall_state: Alert
     state: {}
-  readiness: fake
+  readiness: live
 - kind: MonitorNotificationRule
   group: monitor.datadog.hfl.dev
   version: v1alpha1
@@ -2884,7 +2884,7 @@ kinds:
     id: dashboard:abc-def-ghi
     attributes:
       bindings: []
-  readiness: fake
+  readiness: live
 - kind: Role
   group: role.datadog.hfl.dev
   version: v1alpha1
@@ -3832,7 +3832,7 @@ kinds:
     type: status_pages
   serverFields:
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: StatusPageComponent
   group: status.datadog.hfl.dev
   version: v1alpha1
@@ -3868,7 +3868,7 @@ kinds:
       position: 0
       type: component
     type: components
-  readiness: fake
+  readiness: live
 - kind: StatusPageDegradationTemplate
   group: status.datadog.hfl.dev
   version: v1alpha1
@@ -3902,7 +3902,7 @@ kinds:
     type: degradation_templates
   serverFields:
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: StatusPageMaintenanceTemplate
   group: status.datadog.hfl.dev
   version: v1alpha1
@@ -3936,7 +3936,7 @@ kinds:
     type: maintenance_templates
   serverFields:
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: SyntheticsConcurrencyCap
   group: synthetics.datadog.hfl.dev
   version: v1alpha1
@@ -4318,7 +4318,7 @@ kinds:
     type: team_memberships
   serverFields:
     id: TeamMembership-aeadc05e-98a8-11ec-ac2c-da7ad0900001-38835
-  readiness: fake
+  readiness: live
 - kind: TeamNotificationRule
   group: team.datadog.hfl.dev
   version: v1alpha1
@@ -4380,7 +4380,7 @@ kinds:
     teamID: example-team-id
     action: example-action
     type: team_permission_settings
-  readiness: fake
+  readiness: live
 - kind: User
   group: user.datadog.hfl.dev
   version: v1alpha1
@@ -4443,7 +4443,7 @@ kinds:
   serverFields:
     attributes: {}
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: Webhook
   group: webhook.datadog.hfl.dev
   version: v1alpha1
@@ -4563,7 +4563,7 @@ kinds:
       spec: {}
   serverFields:
     relationships: {}
-  readiness: fake
+  readiness: live
 - kind: ApmRetentionFilterOrder
   group: apm.datadog.hfl.dev
   version: v1alpha1
@@ -4680,7 +4680,7 @@ kinds:
     meta:
       page:
         total_filtered_count: 42
-  readiness: fake
+  readiness: live
 - kind: SecurityFindingsInboxRulesOrder
   group: security.datadog.hfl.dev
   version: v1alpha1
@@ -4712,7 +4712,7 @@ kinds:
     meta:
       page:
         total_filtered_count: 42
-  readiness: fake
+  readiness: live
 - kind: SecurityFindingsMuteRulesOrder
   group: security.datadog.hfl.dev
   version: v1alpha1
@@ -4744,7 +4744,7 @@ kinds:
     meta:
       page:
         total_filtered_count: 42
-  readiness: fake
+  readiness: live
 - kind: SecurityFindingsSeverityModifierRulesOrder
   group: security.datadog.hfl.dev
   version: v1alpha1
@@ -4776,7 +4776,7 @@ kinds:
     meta:
       page:
         total_filtered_count: 42
-  readiness: fake
+  readiness: live
 - kind: SecurityFindingsTicketCreationRulesOrder
   group: security.datadog.hfl.dev
   version: v1alpha1
@@ -4873,7 +4873,7 @@ kinds:
     data: []
     links: {}
     meta: {}
-  readiness: fake
+  readiness: live
 - kind: TagPipelineRulesetOrder
   group: tag.datadog.hfl.dev
   version: v1alpha1

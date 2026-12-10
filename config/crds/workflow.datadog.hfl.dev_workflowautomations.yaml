@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_workflow_automation
     hfl.dev/api-path: /api/v2/workflows/{workflow_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: workflow.datadog.hfl.dev
   scope: Namespaced

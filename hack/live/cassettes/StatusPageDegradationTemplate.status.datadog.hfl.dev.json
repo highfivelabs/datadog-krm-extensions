@@ -1,0 +1,122 @@
+{
+  "recorded": "2026-12-10T00:54:13Z",
+  "target": "Datadog trial",
+  "vars": {
+    "component": "48fd8be5-9763-4687-9fe8-09b74f241a37",
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "org": "9ad015a7-e189-11f1-b5a4-c2e2e3362876",
+    "orgsa": "0d30e4e7-f434-11f1-99af-6a38c87f1753",
+    "page": "2f5fe90b-4216-4488-a246-0895f05beb88",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages",
+      "body": "{\"data\":{\"attributes\":{\"domain_prefix\":\"{{name}}-page\",\"name\":\"{{name}}-page\",\"type\":\"internal\",\"visualization_type\":\"bars_and_uptime_percentage\"},\"type\":\"status_pages\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\",\"attributes\":{\"company_logo\":null,\"components\":[],\"created_at\":\"2026-12-10T00:54:13.661344Z\",\"custom_domain\":null,\"custom_domain_enabled\":false,\"domain_prefix\":\"{{name}}-page\",\"email_header_image\":null,\"email_notifications_enabled\":true,\"enabled\":false,\"favicon\":null,\"modified_at\":\"2026-12-10T00:54:13.661344Z\",\"ms_teams_subscriptions_enabled\":false,\"name\":\"{{name}}-page\",\"page_url\":\"https://{{cred:site}}/status-pages/2f5fe90b-4216-4488-a246-0895f05beb88/view\",\"rss_feed_enabled\":false,\"slack_app_icon\":null,\"slack_subscriptions_enabled\":false,\"subscriptions_enabled\":false,\"type\":\"internal\",\"visualization_layout\":\"list\",\"visualization_type\":\"bars_and_uptime_percentage\",\"webhooks_subscriptions_enabled\":false},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/components",
+      "body": "{\"data\":{\"attributes\":{\"name\":\"{{name}}\",\"position\":0,\"type\":\"component\"},\"type\":\"components\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"type\":\"components\",\"attributes\":{\"created_at\":\"2026-12-10T00:54:14.667188Z\",\"modified_at\":\"2026-12-10T00:54:14.667188Z\",\"name\":\"{{name}}\",\"position\":0,\"status\":\"operational\",\"type\":\"component\"},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"group\":{\"data\":null},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates",
+      "body": "{\"data\":{\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"degradation_title\":\"first\",\"name\":\"{{name}}\",\"updates\":[{\"message\":\"hfl live test\",\"status\":\"investigating\"}]},\"type\":\"degradation_templates\"}}",
+      "status": 201,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"first\",\"modified_at\":\"2026-12-10T00:54:14.713272Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"first\",\"modified_at\":\"2026-12-10T00:54:14.713272Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"first\",\"modified_at\":\"2026-12-10T00:54:14.713272Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "body": "{\"data\":{\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"degradation_title\":\"second\",\"name\":\"{{name}}\",\"updates\":[{\"message\":\"hfl live test\",\"status\":\"investigating\"}]},\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"second\",\"modified_at\":\"2026-12-10T00:54:14.839963Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"second\",\"modified_at\":\"2026-12-10T00:54:14.839963Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"second\",\"modified_at\":\"2026-12-10T00:54:14.839963Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "body": "{\"data\":{\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"degradation_title\":\"drift\",\"name\":\"{{name}}\",\"updates\":[{\"message\":\"hfl live test\",\"status\":\"investigating\"}]},\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}},\"type\":\"degradation_templates\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"drift\",\"modified_at\":\"2026-12-10T00:54:14.965082Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"drift\",\"modified_at\":\"2026-12-10T00:54:14.965082Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "body": "{\"data\":{\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"degradation_title\":\"second\",\"name\":\"{{name}}\",\"updates\":[{\"message\":\"hfl live test\",\"status\":\"investigating\"}]},\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"second\",\"modified_at\":\"2026-12-10T00:54:15.049682Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"id\":\"72376641-dce1-4a71-8db2-83c8aca6756d\",\"type\":\"degradation_templates\",\"attributes\":{\"components_affected\":[{\"id\":\"48fd8be5-9763-4687-9fe8-09b74f241a37\",\"status\":\"degraded\"}],\"created_at\":\"2026-12-10T00:54:14.713272Z\",\"degradation_title\":\"second\",\"modified_at\":\"2026-12-10T00:54:15.049682Z\",\"name\":\"{{name}}\",\"updates\":[{\"status\":\"investigating\",\"message\":\"hfl live test\"}]},\"relationships\":{\"created_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"last_modified_by_user\":{\"data\":{\"id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"type\":\"users\"}},\"status_page\":{\"data\":{\"id\":\"2f5fe90b-4216-4488-a246-0895f05beb88\",\"type\":\"status_pages\"}}}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88/degradation_templates/72376641-dce1-4a71-8db2-83c8aca6756d",
+      "status": 404,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"errors\":[{\"title\":\"Not Found\",\"detail\":\"Degradation template not found\"}]}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/statuspages/2f5fe90b-4216-4488-a246-0895f05beb88",
+      "status": 204
+    }
+  ]
+}

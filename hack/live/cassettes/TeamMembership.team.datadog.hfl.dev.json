@@ -1,0 +1,73 @@
+{
+  "recorded": "2026-12-10T00:53:00Z",
+  "target": "Datadog trial",
+  "vars": {
+    "dashboard": "yyh-y8g-9r9",
+    "member": "ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+    "team": "fd195cd1-d172-4509-abe0-e114b7117f99"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/users",
+      "body": "{\"data\":{\"attributes\":{\"email\":\"{{name}}@example.com\",\"name\":\"{{name}}\"},\"type\":\"users\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"allowed_login_methods\":[],\"created_at\":\"2026-12-10T00:53:01.158006+00:00\",\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"last_login_time\":null,\"modified_at\":\"2026-12-10T00:53:01.158006+00:00\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\",\"title\":null,\"uuid\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"verified\":false},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"relationships\":{\"org\":{\"data\":{\"id\":\"9ad015a7-e189-11f1-b5a4-c2e2e3362876\",\"type\":\"orgs\"}},\"roles\":{\"data\":[]}},\"type\":\"users\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships",
+      "body": "{\"data\":{\"relationships\":{\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"attributes\":{\"provisioned_by\":null,\"provisioned_by_id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"role\":null},\"id\":\"TeamMembership-fd195cd1-d172-4509-abe0-e114b7117f99-11467196\",\"relationships\":{\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"},\"included\":[{\"attributes\":{\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\"},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"provisioned_by\":null,\"provisioned_by_id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"role\":null},\"id\":\"TeamMembership-fd195cd1-d172-4509-abe0-e114b7117f99-11467196\",\"relationships\":{\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}],\"included\":[{\"attributes\":{\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\"},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"last\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"self\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100\"},\"meta\":{\"pagination\":{\"first_number\":0,\"last_number\":0,\"next_number\":null,\"number\":0,\"prev_number\":null,\"size\":100,\"total\":1,\"type\":\"number_size\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"provisioned_by\":null,\"provisioned_by_id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"role\":null},\"id\":\"TeamMembership-fd195cd1-d172-4509-abe0-e114b7117f99-11467196\",\"relationships\":{\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}],\"included\":[{\"attributes\":{\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\"},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"last\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"self\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100\"},\"meta\":{\"pagination\":{\"first_number\":0,\"last_number\":0,\"next_number\":null,\"number\":0,\"prev_number\":null,\"size\":100,\"total\":1,\"type\":\"number_size\"}}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships/ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+      "body": "{\"data\":{\"attributes\":{\"role\":\"admin\"},\"type\":\"team_memberships\"}}",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":{\"attributes\":{\"provisioned_by\":null,\"provisioned_by_id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"role\":\"admin\"},\"id\":\"TeamMembership-fd195cd1-d172-4509-abe0-e114b7117f99-11467196\",\"relationships\":{\"team\":{\"data\":{\"id\":\"fd195cd1-d172-4509-abe0-e114b7117f99\",\"type\":\"team\"}},\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"},\"included\":[{\"attributes\":{\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\"},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[{\"attributes\":{\"provisioned_by\":null,\"provisioned_by_id\":\"8d489ef3-7a0f-428f-96d0-0b9d71a53624\",\"role\":\"admin\"},\"id\":\"TeamMembership-fd195cd1-d172-4509-abe0-e114b7117f99-11467196\",\"relationships\":{\"user\":{\"data\":{\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}}},\"type\":\"team_memberships\"}],\"included\":[{\"attributes\":{\"disabled\":false,\"email\":\"{{name}}@example.com\",\"handle\":\"{{name}}@example.com\",\"icon\":\"{{redacted}}\",\"name\":\"{{name}}\",\"service_account\":false,\"status\":\"Pending\"},\"id\":\"ab89ba5a-324b-4b8b-8f54-0d477a310cad\",\"type\":\"users\"}],\"links\":{\"first\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"last\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\u0026page[size]=100\",\"self\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100\"},\"meta\":{\"pagination\":{\"first_number\":0,\"last_number\":0,\"next_number\":null,\"number\":0,\"prev_number\":null,\"size\":100,\"total\":1,\"type\":\"number_size\"}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships/ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100",
+      "status": 200,
+      "contentType": "application/vnd.api+json",
+      "response": "{\"data\":[],\"meta\":{\"pagination\":{\"type\":\"number_size\",\"number\":0,\"size\":100,\"total\":0,\"first_number\":0,\"prev_number\":null,\"next_number\":null,\"last_number\":0}},\"links\":{\"self\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page%5Bsize%5D=100\",\"first\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\\u0026page[size]=100\",\"last\":\"https://api.{{cred:site}}/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/memberships?page[number]=0\\u0026page[size]=100\"}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/users/ab89ba5a-324b-4b8b-8f54-0d477a310cad",
+      "status": 204
+    }
+  ]
+}
