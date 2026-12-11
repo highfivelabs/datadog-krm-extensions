@@ -49,78 +49,60 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating a postmortem template.
                 type: object
                 properties:
                   confluence_postmortem_settings:
-                    description: Settings for a postmortem template stored in Confluence. Required when `location` is `confluence`.
                     type: object
                     properties:
                       account_id:
-                        description: The ID of the Confluence integration account.
                         type: string
                       parent_id:
-                        description: The ID of the parent Confluence page under which postmortems are created.
                         nullable: true
                         type: string
                       space_id:
-                        description: The ID of the Confluence space where postmortems are created.
                         type: string
                     required:
                     - account_id
                     - space_id
                   content:
-                    description: The templated content of the postmortem, supporting Markdown and incident template variables.
                     type: string
                   google_docs_postmortem_settings:
-                    description: Settings for a postmortem template stored in Google Docs. Required when `location` is `google_docs`.
                     type: object
                     properties:
                       account_id:
-                        description: The ID of the Google Drive integration account.
                         type: string
                       parent_folder_id:
-                        description: The ID of the Google Drive folder where postmortems are created.
                         type: string
                     required:
                     - account_id
                     - parent_folder_id
                   is_default:
-                    description: When set, marks this template as a default. The effective default for an incident type is the template with the most recent `is_default` timestamp. Set to `null` to unset.
                     nullable: true
                     type: string
                   location:
-                    description: The location where the postmortem is created and stored.
                     type: string
                     enum:
                     - datadog_notebooks
                     - confluence
                     - google_docs
                   name:
-                    description: The name of the template.
                     type: string
                 required:
                 - name
               id:
-                description: The ID of the template. Required when updating.
                 type: string
               relationships:
-                description: Relationships for a postmortem template. `incident_type` is required when creating a template and is immutable afterwards.
                 type: object
                 properties:
                   incident_type:
-                    description: Relationship to the incident type this template belongs to.
                     type: object
                     properties:
                       data:
-                        description: Incident type relationship data.
                         type: object
                         properties:
                           id:
-                            description: The incident type identifier.
                             type: string
                           type:
-                            description: The incident type resource type.
                             type: string
                         required:
                         - id
@@ -128,7 +110,6 @@ spec:
                     required:
                     - data
               type:
-                description: Postmortem template resource type.
                 type: string
                 enum:
                 - postmortem_templates

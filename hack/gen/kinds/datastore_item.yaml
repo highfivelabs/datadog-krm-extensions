@@ -3,7 +3,6 @@ shape: upsert
 envelope: data/attributes
 params:
   datastore_id:
-    description: The unique identifier of the datastore containing this item.
   item_key:
 fields:
   value:

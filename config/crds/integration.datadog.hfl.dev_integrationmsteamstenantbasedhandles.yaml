@@ -49,28 +49,19 @@ spec:
             type: object
             properties:
               attributes:
-                description: Tenant-based handle attributes.
                 type: object
                 properties:
                   channel_id:
-                    description: Channel id.
                     type: string
                   name:
-                    description: Tenant-based handle name.
                     type: string
                   team_id:
-                    description: Team id.
                     type: string
                   tenant_id:
-                    description: Tenant id.
                     type: string
                 required:
-                - channel_id
                 - name
-                - team_id
-                - tenant_id
               type:
-                description: Specifies the tenant-based handle resource type.
                 type: string
                 enum:
                 - tenant-based-handle
@@ -117,6 +108,12 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.attributes) || (has(self.fieldRefs) && 'attributes' in self.fieldRefs) || (has(self.secretRefs) && 'attributes' in self.secretRefs)
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
+            - rule: "!has(self.attributes) || has(self.attributes.channel_id) || (has(self.fieldRefs) && 'attributes.channel_id' in self.fieldRefs)"
+              message: spec.attributes.channel_id is required (or set it from spec.fieldRefs.attributes.channel_id)
+            - rule: "!has(self.attributes) || has(self.attributes.team_id) || (has(self.fieldRefs) && 'attributes.team_id' in self.fieldRefs)"
+              message: spec.attributes.team_id is required (or set it from spec.fieldRefs.attributes.team_id)
+            - rule: "!has(self.attributes) || has(self.attributes.tenant_id) || (has(self.fieldRefs) && 'attributes.tenant_id' in self.fieldRefs)"
+              message: spec.attributes.tenant_id is required (or set it from spec.fieldRefs.attributes.tenant_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

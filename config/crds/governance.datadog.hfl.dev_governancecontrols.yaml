@@ -52,22 +52,17 @@ spec:
                 type: string
                 description: Fills {detection_type} in /api/v2/governance/control/{detection_type}.
               attributes:
-                description: The attributes of a governance control that can be updated. Only the attributes present in the request are modified.
                 type: object
                 properties:
                   detection_parameters:
-                    description: A free-form map of parameter names to their configured values.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   mitigation_parameters:
-                    description: A free-form map of parameter names to their configured values.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   mitigation_type:
-                    description: The mitigation type to configure for the control.
                     type: string
               type:
-                description: JSON:API resource type for a governance control.
                 type: string
                 enum:
                 - governance_control

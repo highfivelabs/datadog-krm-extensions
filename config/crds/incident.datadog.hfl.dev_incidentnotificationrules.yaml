@@ -49,48 +49,35 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes for creating a notification rule.
                 type: object
                 properties:
                   conditions:
-                    description: The conditions that trigger this notification rule.
                     type: array
                     items:
-                      description: A condition that must be met to trigger the notification rule.
                       type: object
                       properties:
                         field:
-                          description: The incident field to evaluate
                           type: string
                         values:
-                          description: The value(s) to compare against. Multiple values are `ORed` together.
                           type: array
                           items:
-                            description: A value to compare against the incident field.
                             type: string
                       required:
                       - field
                       - values
                   enabled:
-                    description: Whether the notification rule is enabled.
                     type: boolean
                   handles:
-                    description: The notification handles (targets) for this rule.
                     type: array
                     items:
-                      description: A notification handle (email, Slack channel, etc.).
                       type: string
                   renotify_on:
-                    description: List of incident fields that trigger re-notification when changed.
                     type: array
                     items:
-                      description: An incident field name.
                       type: string
                   trigger:
-                    description: The trigger event for this notification rule.
                     type: string
                   visibility:
-                    description: The visibility of the notification rule.
                     type: string
                     enum:
                     - all
@@ -101,22 +88,17 @@ spec:
                 - handles
                 - trigger
               relationships:
-                description: The definition of `NotificationRuleCreateDataRelationships` object.
                 type: object
                 properties:
                   incident_type:
-                    description: Relationship to an incident type.
                     type: object
                     properties:
                       data:
-                        description: Relationship to incident type object.
                         type: object
                         properties:
                           id:
-                            description: The incident type's ID.
                             type: string
                           type:
-                            description: Incident type resource type.
                             type: string
                             enum:
                             - incident_types
@@ -126,18 +108,14 @@ spec:
                     required:
                     - data
                   notification_template:
-                    description: A relationship reference to a notification template.
                     type: object
                     properties:
                       data:
-                        description: The notification template relationship data.
                         type: object
                         properties:
                           id:
-                            description: The unique identifier of the notification template.
                             type: string
                           type:
-                            description: Notification templates resource type.
                             type: string
                             enum:
                             - notification_templates
@@ -147,7 +125,6 @@ spec:
                     required:
                     - data
               type:
-                description: Notification rules resource type.
                 type: string
                 enum:
                 - incident_notification_rules

@@ -56,29 +56,24 @@ spec:
                 type: object
                 properties:
                   source:
-                    description: The external source platform for team synchronization.
                     type: string
                     enum:
                     - github
                     - servicenow
                   type:
-                    description: The type of synchronization operation. "link" connects teams by matching names. "provision" creates new teams when no match is found.
                     type: string
                     enum:
                     - link
                     - provision
                   frequency:
-                    description: How often the sync process should be run. Defaults to `once` when not provided.
                     type: string
                     enum:
                     - once
                     - continuously
                     - paused
                   sync_membership:
-                    description: Whether to sync members from the external team to the Datadog team. Defaults to `false` when not provided.
                     type: boolean
                   selection_state:
-                    description: Specifies which teams or organizations to sync. When provided, synchronization is limited to the specified items and their subtrees.
                     type: array
                     items:
                       type: object
@@ -97,7 +92,6 @@ spec:
                           - type
                           - value
                         operation:
-                          description: The operation to perform on the selected hierarchy.
                           type: string
                           enum:
                           - include

@@ -56,7 +56,6 @@ spec:
                 type: object
                 properties:
                   source:
-                    description: The name of the external source, such as `github` or `servicenow`.
                     type: string
               relationships:
                 type: object
@@ -68,7 +67,6 @@ spec:
                         type: object
                         properties:
                           id:
-                            description: The Datadog team ID.
                             type: string
                           type:
                             type: string

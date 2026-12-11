@@ -49,48 +49,36 @@ spec:
             type: object
             properties:
               attributes:
-                description: Object containing details about a Synthetic suite.
                 type: object
                 properties:
                   message:
-                    description: Notification message associated with the suite.
                     type: string
                   name:
-                    description: Name of the suite.
                     type: string
                   options:
-                    description: Object describing the extra options for a Synthetic suite.
                     type: object
                     properties:
                       alerting_threshold:
-                        description: Percentage of critical tests failure needed for a suite to fail.
                         type: number
                   tags:
-                    description: Array of tags attached to the suite.
                     type: array
                     items:
-                      description: A tag attached to the suite.
                       type: string
                   tests:
-                    description: Array of Synthetic tests included in the suite.
                     type: array
                     items:
-                      description: Object containing details about a Synthetic test included in a Synthetic suite.
                       type: object
                       properties:
                         alerting_criticality:
-                          description: Alerting criticality for each the test.
                           type: string
                           enum:
                           - ignore
                           - critical
                         public_id:
-                          description: The public ID of the Synthetic test included in the suite.
                           type: string
                       required:
                       - public_id
                   type:
-                    description: Type of the Synthetic suite, `suite`.
                     type: string
                     enum:
                     - suite
@@ -100,7 +88,6 @@ spec:
                 - options
                 - tests
               type:
-                description: Type for the Synthetics suites responses, `suites`.
                 type: string
                 enum:
                 - suites

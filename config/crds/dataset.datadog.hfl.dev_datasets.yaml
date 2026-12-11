@@ -49,41 +49,24 @@ spec:
             type: object
             properties:
               attributes:
-                description: Dataset metadata and configurations.
                 type: object
                 properties:
                   name:
-                    description: Name of the dataset.
                     type: string
                   principals:
-                    description: List of access principals, formatted as `principal_type:id`. Principal can be 'team' or 'role'.
                     type: array
                     items:
-                      description: An access principal identifier formatted as `principal_type:id`.
                       type: string
                   product_filters:
-                    description: List of product-specific filters.
                     type: array
                     items:
-                      description: Product-specific filters for the dataset.
                       type: object
                       properties:
                         filters:
-                          description: 'Defines the list of tag-based filters used to restrict access to telemetry data for a specific product.
-
-                            These filters act as access control rules. Each filter must follow the tag query syntax used by
-
-                            Datadog (such as `@tag.key:value`), and only one tag or attribute may be used to define the access strategy
-
-                            per telemetry type.'
                           type: array
                           items:
-                            description: A tag-based filter expression using Datadog tag query syntax.
                             type: string
                         product:
-                          description: 'Name of the product the dataset is for. Possible values are ''apm'', ''rum'',
-
-                            ''metrics'', ''logs'', ''error_tracking'', ''cloud_cost'', ''sd_repoinfo'', ''secruntime'', and ''signal''.'
                           type: string
                       required:
                       - filters
@@ -93,7 +76,6 @@ spec:
                 - principals
                 - product_filters
               type:
-                description: Resource type, always set to `dataset`.
                 type: string
                 enum:
                 - dataset

@@ -6,7 +6,6 @@ paths:
   /api/v1/integration/pagerduty:
     get:
       operationId: GetPagerDutyIntegration
-      summary: Get the PagerDuty integration
       tags:
       - PagerDuty Integration
       responses:
@@ -17,10 +16,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/PagerDutyIntegration'
         '404':
-          description: The integration is not set up
     put:
       operationId: UpdatePagerDutyIntegration
-      summary: Set up or update the PagerDuty integration
       tags:
       - PagerDuty Integration
       requestBody:

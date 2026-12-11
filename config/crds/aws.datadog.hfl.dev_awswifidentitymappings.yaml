@@ -49,20 +49,16 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an AWS cloud authentication persona mapping
                 type: object
                 properties:
                   account_identifier:
-                    description: Datadog account identifier (email or handle) mapped to the AWS principal
                     type: string
                   arn_pattern:
-                    description: AWS IAM ARN pattern to match for authentication
                     type: string
                 required:
                 - account_identifier
                 - arn_pattern
               type:
-                description: Type identifier for AWS cloud authentication persona mapping
                 type: string
                 enum:
                 - aws_cloud_auth_config

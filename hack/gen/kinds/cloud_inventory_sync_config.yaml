@@ -9,7 +9,6 @@ fields:
   type:
     type: string
     enum: [cloud_provider]
-    description: The resource type.
   attributes:
     type: object
     properties:
@@ -17,7 +16,7 @@ fields:
         type: object
         required: [aws_account_id, destination_bucket_name, destination_bucket_region]
         properties:
-          aws_account_id: {type: string, description: AWS Account ID.}
+          aws_account_id: {type: string}
           destination_bucket_name: {type: string}
           destination_bucket_region: {type: string}
           destination_prefix: {type: string}
@@ -25,9 +24,9 @@ fields:
         type: object
         required: [client_id, tenant_id, subscription_id, resource_group, storage_account, container]
         properties:
-          client_id: {type: string, description: Azure AD application (client) ID.}
-          tenant_id: {type: string, description: Azure AD tenant ID.}
-          subscription_id: {type: string, description: Azure subscription ID.}
+          client_id: {type: string}
+          tenant_id: {type: string}
+          subscription_id: {type: string}
           resource_group: {type: string}
           storage_account: {type: string}
           container: {type: string}
@@ -35,7 +34,7 @@ fields:
         type: object
         required: [project_id, destination_bucket_name, source_bucket_name, service_account_email]
         properties:
-          project_id: {type: string, description: GCP project ID.}
+          project_id: {type: string}
           destination_bucket_name: {type: string}
           source_bucket_name: {type: string}
           service_account_email: {type: string}

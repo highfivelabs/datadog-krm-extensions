@@ -49,23 +49,17 @@ spec:
             type: object
             properties:
               attributes:
-                description: Object containing the attributes of the critical asset to be created.
                 type: object
                 properties:
                   description:
-                    description: A description of the critical asset.
                     type: string
                   enabled:
-                    description: Whether the critical asset is enabled. Defaults to `true` if not specified.
                     type: boolean
                   query:
-                    description: The query for the critical asset. It uses the same syntax as the queries to search signals in the Signals Explorer.
                     type: string
                   rule_query:
-                    description: The rule query of the critical asset, with the same syntax as the search bar for detection rules. This determines which rules this critical asset will apply to.
                     type: string
                   severity:
-                    description: Severity associated with this critical asset. Either an explicit severity can be set, or the severity can be increased or decreased, or the severity can be left unchanged (no-op).
                     type: string
                     enum:
                     - info
@@ -77,17 +71,14 @@ spec:
                     - decrease
                     - no-op
                   tags:
-                    description: List of tags associated with the critical asset.
                     type: array
                     items:
-                      description: A tag string in `key:value` format.
                       type: string
                 required:
                 - query
                 - rule_query
                 - severity
               type:
-                description: The type of the resource. The value should always be `critical_assets`.
                 type: string
                 enum:
                 - critical_assets

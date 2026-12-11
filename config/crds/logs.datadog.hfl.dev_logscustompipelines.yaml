@@ -49,57 +49,41 @@ spec:
             type: object
             properties:
               description:
-                description: A description of the pipeline.
                 type: string
               filter:
-                description: Filter for logs.
                 type: object
                 properties:
                   query:
-                    description: The filter query.
                     type: string
               is_enabled:
-                description: Whether or not the pipeline is enabled.
                 type: boolean
               name:
-                description: Name of the pipeline.
                 type: string
               processors:
-                description: Ordered list of processors in this pipeline.
                 type: array
                 items:
-                  description: Definition of a logs processor.
                   type: object
                   properties:
                     grok:
-                      description: Set of rules for the grok parser.
                       type: object
                       properties:
                         match_rules:
-                          description: List of match rules for the grok parser, separated by a new line.
                           type: string
                         support_rules:
-                          description: List of support rules for the grok parser, separated by a new line.
                           type: string
                       required:
                       - match_rules
                     is_enabled:
-                      description: Whether or not the processor is enabled.
                       type: boolean
                     name:
-                      description: Name of the processor.
                       type: string
                     samples:
-                      description: List of sample logs to test this grok parser.
                       type: array
                       items:
-                        description: A log sample that is used to test the grok parser.
                         type: string
                     source:
-                      description: Name of the log attribute to parse.
                       type: string
                     type:
-                      description: Type of logs grok parser.
                       type: string
                       enum:
                       - grok-parser
@@ -125,29 +109,18 @@ spec:
                       - array-map-processor
                       default: grok-parser
                     sources:
-                      description: Array of source attributes.
                       type: array
                       items:
-                        description: Attribute used as a source to define the log associated date.
                         type: string
                     override_on_conflict:
-                      description: Whether to override the target element if it's already set.
                       type: boolean
                     preserve_source:
-                      description: Remove or preserve the remapped source element.
                       type: boolean
                     source_type:
-                      description: Defines if the sources are from log `attribute` or `tag`.
                       type: string
                     target:
-                      description: Final attribute or tag name to remap the sources to.
                       type: string
                     target_format:
-                      description: 'If the `target_type` of the remapper is `attribute`, try to cast the value to a new specific type.
-
-                        If the cast is not possible, the original type is kept. `string`, `integer`, or `double` are the possible types.
-
-                        If the `target_type` is `tag`, this parameter may not be specified.'
                       type: string
                       enum:
                       - auto
@@ -155,91 +128,62 @@ spec:
                       - integer
                       - double
                     target_type:
-                      description: Defines if the final attribute or tag name is from log `attribute` or `tag`.
                       type: string
                     normalize_ending_slashes:
-                      description: Normalize the ending slashes or not.
                       nullable: true
                       type: boolean
                     is_encoded:
-                      description: Define if the source attribute is URL encoded or not.
                       type: boolean
                     categories:
-                      description: 'Array of filters to match or not a log and their
-
-                        corresponding `name` to assign a custom value to the log.'
                       type: array
                       items:
-                        description: Object describing the logs filter.
                         type: object
                         properties:
                           filter:
-                            description: Filter for logs.
                             type: object
                             properties:
                               query:
-                                description: The filter query.
                                 type: string
                           name:
-                            description: Value to assign to the target attribute.
                             type: string
                     expression:
-                      description: Arithmetic operation between one or more log attributes.
                       type: string
                     is_replace_missing:
-                      description: 'If `true`, it replaces all missing attributes of expression by `0`, `false`
-
-                        skip the operation if an attribute is missing.'
                       type: boolean
                     template:
-                      description: A formula with one or more attributes and raw text.
                       type: string
                     description:
-                      description: A description of the pipeline.
                       type: string
                     filter:
-                      description: Filter for logs.
                       type: object
                       properties:
                         query:
-                          description: The filter query.
                           type: string
                     processors:
-                      description: Ordered list of processors in this pipeline.
                       type: array
                       items:
-                        description: Definition of a logs processor.
                         type: object
                         properties:
                           grok:
-                            description: Set of rules for the grok parser.
                             type: object
                             properties:
                               match_rules:
-                                description: List of match rules for the grok parser, separated by a new line.
                                 type: string
                               support_rules:
-                                description: List of support rules for the grok parser, separated by a new line.
                                 type: string
                             required:
                             - match_rules
                           is_enabled:
-                            description: Whether or not the processor is enabled.
                             type: boolean
                           name:
-                            description: Name of the processor.
                             type: string
                           samples:
-                            description: List of sample logs to test this grok parser.
                             type: array
                             items:
-                              description: A log sample that is used to test the grok parser.
                               type: string
                           source:
-                            description: Name of the log attribute to parse.
                             type: string
                           type:
-                            description: Type of logs grok parser.
                             type: string
                             enum:
                             - grok-parser
@@ -265,29 +209,18 @@ spec:
                             - array-map-processor
                             default: grok-parser
                           sources:
-                            description: Array of source attributes.
                             type: array
                             items:
-                              description: Attribute used as a source to define the log associated date.
                               type: string
                           override_on_conflict:
-                            description: Whether to override the target element if it's already set.
                             type: boolean
                           preserve_source:
-                            description: Remove or preserve the remapped source element.
                             type: boolean
                           source_type:
-                            description: Defines if the sources are from log `attribute` or `tag`.
                             type: string
                           target:
-                            description: Final attribute or tag name to remap the sources to.
                             type: string
                           target_format:
-                            description: 'If the `target_type` of the remapper is `attribute`, try to cast the value to a new specific type.
-
-                              If the cast is not possible, the original type is kept. `string`, `integer`, or `double` are the possible types.
-
-                              If the `target_type` is `tag`, this parameter may not be specified.'
                             type: string
                             enum:
                             - auto
@@ -295,22 +228,15 @@ spec:
                             - integer
                             - double
                           target_type:
-                            description: Defines if the final attribute or tag name is from log `attribute` or `tag`.
                             type: string
                           normalize_ending_slashes:
-                            description: Normalize the ending slashes or not.
                             nullable: true
                             type: boolean
                           is_encoded:
-                            description: Define if the source attribute is URL encoded or not.
                             type: boolean
                           categories:
-                            description: 'Array of filters to match or not a log and their
-
-                              corresponding `name` to assign a custom value to the log.'
                             type: array
                             items:
-                              description: Object describing the logs filter.
                               type: object
                               properties:
                                 filter:
@@ -318,31 +244,21 @@ spec:
                                 name:
                                   x-kubernetes-preserve-unknown-fields: true
                           expression:
-                            description: Arithmetic operation between one or more log attributes.
                             type: string
                           is_replace_missing:
-                            description: 'If `true`, it replaces all missing attributes of expression by `0`, `false`
-
-                              skip the operation if an attribute is missing.'
                             type: boolean
                           template:
-                            description: A formula with one or more attributes and raw text.
                             type: string
                           description:
-                            description: A description of the pipeline.
                             type: string
                           filter:
-                            description: Filter for logs.
                             type: object
                             properties:
                               query:
-                                description: The filter query.
                                 type: string
                           processors:
-                            description: Ordered list of processors in this pipeline.
                             type: array
                             items:
-                              description: Definition of a logs processor.
                               type: object
                               properties:
                                 grok:
@@ -410,40 +326,27 @@ spec:
                                 attribute_to_exclude:
                                   x-kubernetes-preserve-unknown-fields: true
                           tags:
-                            description: A list of tags associated with the pipeline.
                             type: array
                             items:
-                              description: A single tag using the format `key:value`.
                               type: string
                           default_lookup:
-                            description: Value to set the target attribute if the source value is not found in the list.
                             type: string
                           lookup_table:
-                            description: 'Mapping table of values for the source attribute and their associated target attribute values,
-
-                              formatted as `["source_key1,target_value1", "source_key2,target_value2"]`'
                             type: array
                             items:
-                              description: Mapping between a source and a value, it should follow the format `"<SOURCE>,<VALUE>"`.
                               type: string
                           lookup_enrichment_table:
-                            description: Name of the Reference Table for the source attribute and their associated target attribute values.
                             type: string
                           operation:
-                            description: Configuration of the array processor operation to perform.
                             type: object
                             properties:
                               preserve_source:
-                                description: Remove or preserve the remapped source element.
                                 type: boolean
                               source:
-                                description: Attribute path containing the value to append.
                                 type: string
                               target:
-                                description: Attribute path of the array to append to.
                                 type: string
                               type:
-                                description: Operation type.
                                 type: string
                                 enum:
                                 - append
@@ -451,37 +354,29 @@ spec:
                                 - select
                                 - key-value
                               filter:
-                                description: Filter condition expressed as `key:value` used to find the matching element.
                                 type: string
                               value_to_extract:
-                                description: Key of the value to extract from the matching element.
                                 type: string
                               key_to_extract:
-                                description: Key of the attribute in each array element that holds the name to use for the extracted attribute.
                                 type: string
                               override_on_conflict:
-                                description: Whether to override the target element if it's already set.
                                 type: boolean
                             required:
                             - source
                             - type
                           binary_to_text_encoding:
-                            description: The encoding used to represent the binary data.
                             type: string
                             enum:
                             - base64
                             - base16
                           input_representation:
-                            description: The original representation of input string.
                             type: string
                             enum:
                             - utf_8
                             - integer
                           mappers:
-                            description: The `LogsSchemaProcessor` `mappers`.
                             type: array
                             items:
-                              description: Configuration of the schema processor mapper to use.
                               type: object
                               properties:
                                 name:
@@ -508,25 +403,19 @@ spec:
                               - name
                               - type
                           schema:
-                            description: Configuration of the schema data to use.
                             type: object
                             properties:
                               class_name:
-                                description: Class name of the schema to use.
                                 type: string
                               class_uid:
-                                description: Class UID of the schema to use.
                                 type: integer
                               profiles:
-                                description: Optional list of profiles to modify the schema.
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               schema_type:
-                                description: Type of schema to use.
                                 type: string
                               version:
-                                description: Version of the schema to use.
                                 type: string
                             required:
                             - class_name
@@ -534,43 +423,29 @@ spec:
                             - schema_type
                             - version
                           attribute_to_exclude:
-                            description: Name of the log attribute to remove from the log event.
                             type: string
                     tags:
-                      description: A list of tags associated with the pipeline.
                       type: array
                       items:
-                        description: A single tag using the format `key:value`.
                         type: string
                     default_lookup:
-                      description: Value to set the target attribute if the source value is not found in the list.
                       type: string
                     lookup_table:
-                      description: 'Mapping table of values for the source attribute and their associated target attribute values,
-
-                        formatted as `["source_key1,target_value1", "source_key2,target_value2"]`'
                       type: array
                       items:
-                        description: Mapping between a source and a value, it should follow the format `"<SOURCE>,<VALUE>"`.
                         type: string
                     lookup_enrichment_table:
-                      description: Name of the Reference Table for the source attribute and their associated target attribute values.
                       type: string
                     operation:
-                      description: Configuration of the array processor operation to perform.
                       type: object
                       properties:
                         preserve_source:
-                          description: Remove or preserve the remapped source element.
                           type: boolean
                         source:
-                          description: Attribute path containing the value to append.
                           type: string
                         target:
-                          description: Attribute path of the array to append to.
                           type: string
                         type:
-                          description: Operation type.
                           type: string
                           enum:
                           - append
@@ -578,63 +453,44 @@ spec:
                           - select
                           - key-value
                         filter:
-                          description: Filter condition expressed as `key:value` used to find the matching element.
                           type: string
                         value_to_extract:
-                          description: Key of the value to extract from the matching element.
                           type: string
                         key_to_extract:
-                          description: Key of the attribute in each array element that holds the name to use for the extracted attribute.
                           type: string
                         override_on_conflict:
-                          description: Whether to override the target element if it's already set.
                           type: boolean
                       required:
                       - source
                       - type
                     binary_to_text_encoding:
-                      description: The encoding used to represent the binary data.
                       type: string
                       enum:
                       - base64
                       - base16
                     input_representation:
-                      description: The original representation of input string.
                       type: string
                       enum:
                       - utf_8
                       - integer
                     mappers:
-                      description: The `LogsSchemaProcessor` `mappers`.
                       type: array
                       items:
-                        description: Configuration of the schema processor mapper to use.
                         type: object
                         properties:
                           name:
-                            description: Name of the logs schema remapper.
                             type: string
                           override_on_conflict:
-                            description: Whether to override the target element if it's already set.
                             type: boolean
                           preserve_source:
-                            description: Remove or preserve the remapped source element.
                             type: boolean
                           sources:
-                            description: Array of source attributes.
                             type: array
                             items:
-                              description: Attribute used as a source to remap its value to the target attribute.
                               type: string
                           target:
-                            description: Target field to map log source field to.
                             type: string
                           target_format:
-                            description: 'If the `target_type` of the remapper is `attribute`, try to cast the value to a new specific type.
-
-                              If the cast is not possible, the original type is kept. `string`, `integer`, or `double` are the possible types.
-
-                              If the `target_type` is `tag`, this parameter may not be specified.'
                             type: string
                             enum:
                             - auto
@@ -642,18 +498,13 @@ spec:
                             - integer
                             - double
                           type:
-                            description: Type of logs schema remapper.
                             type: string
                             enum:
                             - schema-remapper
                             - schema-category-mapper
                           categories:
-                            description: 'Array of filters to match or not a log and their
-
-                              corresponding `name` to assign a custom value to the log.'
                             type: array
                             items:
-                              description: Object describing the logs filter with corresponding category ID and name assignment.
                               type: object
                               properties:
                                 filter:
@@ -667,53 +518,40 @@ spec:
                               - id
                               - name
                           fallback:
-                            description: Used to override hardcoded category values with a value pulled from a source attribute on the log.
                             type: object
                             properties:
                               sources:
-                                description: Fallback sources used to populate value of field.
                                 type: object
                                 additionalProperties:
                                   x-kubernetes-preserve-unknown-fields: true
                               values:
-                                description: Values that define when the fallback is used.
                                 type: object
                                 additionalProperties:
                                   x-kubernetes-preserve-unknown-fields: true
                           targets:
-                            description: Name of the target attributes which value is defined by the matching category.
                             type: object
                             properties:
                               id:
-                                description: ID of the field to map log attributes to.
                                 type: string
                               name:
-                                description: Name of the field to map log attributes to.
                                 type: string
                         required:
                         - name
                         - type
                     schema:
-                      description: Configuration of the schema data to use.
                       type: object
                       properties:
                         class_name:
-                          description: Class name of the schema to use.
                           type: string
                         class_uid:
-                          description: Class UID of the schema to use.
                           type: integer
                         profiles:
-                          description: Optional list of profiles to modify the schema.
                           type: array
                           items:
-                            description: A profile name that modifies the schema behavior.
                             type: string
                         schema_type:
-                          description: Type of schema to use.
                           type: string
                         version:
-                          description: Version of the schema to use.
                           type: string
                       required:
                       - class_name
@@ -721,13 +559,10 @@ spec:
                       - schema_type
                       - version
                     attribute_to_exclude:
-                      description: Name of the log attribute to remove from the log event.
                       type: string
               tags:
-                description: A list of tags associated with the pipeline.
                 type: array
                 items:
-                  description: A single tag using the format `key:value`.
                   type: string
               connectionRef:
                 type: object

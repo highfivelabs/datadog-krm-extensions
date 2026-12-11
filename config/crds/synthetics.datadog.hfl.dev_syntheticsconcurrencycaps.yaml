@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               on_demand_concurrency_cap:
-                description: Value of the on-demand concurrency cap.
                 type: number
               connectionRef:
                 type: object

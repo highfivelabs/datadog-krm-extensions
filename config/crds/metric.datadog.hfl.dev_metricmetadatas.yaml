@@ -52,22 +52,16 @@ spec:
                 type: string
                 description: Fills {metric_name} in /api/v1/metrics/{metric_name}.
               description:
-                description: Metric description.
                 type: string
               per_unit:
-                description: Per unit of the metric such as `second` in `bytes per second`.
                 type: string
               short_name:
-                description: A more human-readable and abbreviated version of the metric name.
                 type: string
               statsd_interval:
-                description: StatsD flush interval of the metric in seconds if applicable.
                 type: integer
               type:
-                description: Metric type such as `gauge` or `rate`.
                 type: string
               unit:
-                description: Primary unit of the metric such as `byte` or `operation`.
                 type: string
               connectionRef:
                 type: object

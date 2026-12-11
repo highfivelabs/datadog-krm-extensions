@@ -49,63 +49,42 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating a RUM operation.
                 type: object
                 properties:
                   application_id:
-                    description: The RUM application ID the operation belongs to.
                     type: string
                   category:
-                    description: The category of the RUM operation.
                     nullable: true
                     type: string
                   description:
-                    description: A description of the RUM operation.
                     nullable: true
                     type: string
                   display_name:
-                    description: A human-readable display name for the RUM operation.
                     type: string
                   feature_ids:
-                    description: The list of journey IDs associated with the RUM operation.
                     type: array
                     items:
                       type: string
                   journey_rum:
-                    description: The definition of a RUM operation's journey, used to detect it from RUM events.
                     type: object
                     properties:
                       rum_steps:
-                        description: 'The ordered list of steps composing the RUM journey.
-
-                          `null` when the operation has no steps. On create and update, `null` and an empty list are equivalent.'
                         nullable: true
                         type: array
                         items:
-                          description: 'A single step of a RUM operation''s journey. Matches RUM events either through a list of `nodes`
-
-                            or through a `composite` rule; the two are mutually exclusive.'
                           type: object
                           properties:
                             composite:
-                              description: 'A composite rule combining several predicates. Used as an alternative to `nodes` on a journey
-
-                                step when several conditions must be matched together, in any order or in a specific order.'
                               type: object
                               properties:
                                 kind:
-                                  description: 'The rule used to combine the composite rule''s predicates. `all_of` requires every predicate
-
-                                    to match, in any order. `in_order` requires every predicate to match in the given order.'
                                   type: string
                                   enum:
                                   - all_of
                                   - in_order
                                 max_window_ms:
-                                  description: The maximum time window, in milliseconds, in which all predicates must match.
                                   type: integer
                                 predicates:
-                                  description: The list of predicates that must be matched by RUM events.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -113,10 +92,8 @@ spec:
                               - kind
                               - predicates
                             nodes:
-                              description: The list of nodes that can match this step. Mutually exclusive with `composite`.
                               type: array
                               items:
-                                description: A single node within a RUM operation journey step, matching RUM events with a query.
                                 type: object
                                 properties:
                                   query:
@@ -124,7 +101,6 @@ spec:
                                 required:
                                 - query
                             type:
-                              description: The type of a step within a RUM operation's journey.
                               type: string
                               enum:
                               - start
@@ -137,10 +113,8 @@ spec:
                     required:
                     - rum_steps
                   name:
-                    description: The unique name of the RUM operation. Must not contain spaces.
                     type: string
                   tags:
-                    description: A list of tags associated with the RUM operation.
                     type: array
                     items:
                       type: string
@@ -149,7 +123,6 @@ spec:
                 - name
                 - tags
               type:
-                description: The JSON:API type for RUM operation resources.
                 type: string
                 enum:
                 - operations

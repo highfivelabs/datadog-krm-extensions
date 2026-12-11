@@ -52,27 +52,22 @@ spec:
                 type: string
                 description: Fills {user_id} in /api/v2/on-call/users/{user_id}/notification-rules/{rule_id}.
               attributes:
-                description: Attributes for creating or modifying an on-call notification rule.
                 type: object
                 properties:
                   category:
-                    description: Specifies the category a notification rule will apply to
                     type: string
                     enum:
                     - high_urgency
                     - low_urgency
                   channel_settings:
-                    description: Defines the configuration for a channel associated with a notification rule
                     type: object
                     properties:
                       method:
-                        description: Specifies the method in which a phone is used in a notification rule
                         type: string
                         enum:
                         - sms
                         - voice
                       type:
-                        description: Indicates that the notification channel is a phone
                         type: string
                         enum:
                         - phone
@@ -80,32 +75,25 @@ spec:
                     required:
                     - method
                   delay_minutes:
-                    description: The number of minutes that will elapse before this rule is evaluated.  0 indicates immediate evaluation
                     type: integer
               relationships:
-                description: Relationship object for creating a notification rule
                 type: object
                 properties:
                   channel:
-                    description: Relationship object for creating a notification rule
                     type: object
                     properties:
                       data:
-                        description: Channel relationship data for creating a notification rule
                         type: object
                         properties:
                           id:
-                            description: ID of the notification channel
                             type: string
                           type:
-                            description: Indicates that the resource is of type `notification_channels`.
                             type: string
                             enum:
                             - notification_channels
                     required:
                     - data
               type:
-                description: Indicates that the resource is of type `notification_rules`.
                 type: string
                 enum:
                 - notification_rules

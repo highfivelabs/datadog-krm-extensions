@@ -49,69 +49,50 @@ spec:
             type: object
             properties:
               attributes:
-                description: The definition of `ArbitraryCostUpsertRequestDataAttributes` object.
                 type: object
                 properties:
                   costs_to_allocate:
-                    description: The `attributes` `costs_to_allocate`.
                     type: array
                     items:
-                      description: The definition of `ArbitraryCostUpsertRequestDataAttributesCostsToAllocateItems` object.
                       type: object
                       properties:
                         condition:
-                          description: The `items` `condition`.
                           type: string
                         tag:
-                          description: The `items` `tag`.
                           type: string
                         value:
-                          description: The `items` `value`.
                           type: string
                         values:
-                          description: The `items` `values`.
                           nullable: true
                           type: array
                           items:
-                            description: A filter value string.
                             type: string
                       required:
                       - condition
                       - tag
                   enabled:
-                    description: The `attributes` `enabled`.
                     type: boolean
                   order_id:
-                    description: The `attributes` `order_id`.
                     type: integer
                   provider:
-                    description: The `attributes` `provider`.
                     type: array
                     items:
-                      description: A cloud provider name.
                       type: string
                   rejected:
-                    description: The `attributes` `rejected`.
                     type: boolean
                   rule_name:
-                    description: The `attributes` `rule_name`.
                     type: string
                   strategy:
-                    description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategy` object.
                     type: object
                     properties:
                       allocated_by:
-                        description: The `strategy` `allocated_by`.
                         type: array
                         items:
-                          description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategyAllocatedByItems` object.
                           type: object
                           properties:
                             allocated_tags:
-                              description: The `items` `allocated_tags`.
                               type: array
                               items:
-                                description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategyAllocatedByItemsAllocatedTagsItems` object.
                                 type: object
                                 properties:
                                   key:
@@ -122,115 +103,85 @@ spec:
                                 - key
                                 - value
                             percentage:
-                              description: The `items` `percentage`. The numeric value format should be a 32bit float value.
                               type: number
                           required:
                           - allocated_tags
                           - percentage
                       allocated_by_filters:
-                        description: The `strategy` `allocated_by_filters`.
                         type: array
                         items:
-                          description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategyAllocatedByFiltersItems` object.
                           type: object
                           properties:
                             condition:
-                              description: The `items` `condition`.
                               type: string
                             tag:
-                              description: The `items` `tag`.
                               type: string
                             value:
-                              description: The `items` `value`.
                               type: string
                             values:
-                              description: The `items` `values`.
                               nullable: true
                               type: array
                               items:
-                                description: A filter value string.
                                 type: string
                           required:
                           - condition
                           - tag
                       allocated_by_tag_keys:
-                        description: The `strategy` `allocated_by_tag_keys`.
                         type: array
                         items:
-                          description: A tag key used to group cost allocations.
                           type: string
                       based_on_costs:
-                        description: The `strategy` `based_on_costs`.
                         type: array
                         items:
-                          description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategyBasedOnCostsItems` object.
                           type: object
                           properties:
                             condition:
-                              description: The `items` `condition`.
                               type: string
                             tag:
-                              description: The `items` `tag`.
                               type: string
                             value:
-                              description: The `items` `value`.
                               type: string
                             values:
-                              description: The `items` `values`.
                               nullable: true
                               type: array
                               items:
-                                description: A filter value string.
                                 type: string
                           required:
                           - condition
                           - tag
                       based_on_timeseries:
-                        description: The `strategy` `based_on_timeseries`.
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       evaluate_grouped_by_filters:
-                        description: The `strategy` `evaluate_grouped_by_filters`.
                         type: array
                         items:
-                          description: The definition of `ArbitraryCostUpsertRequestDataAttributesStrategyEvaluateGroupedByFiltersItems` object.
                           type: object
                           properties:
                             condition:
-                              description: The `items` `condition`.
                               type: string
                             tag:
-                              description: The `items` `tag`.
                               type: string
                             value:
-                              description: The `items` `value`.
                               type: string
                             values:
-                              description: The `items` `values`.
                               nullable: true
                               type: array
                               items:
-                                description: A filter value string.
                                 type: string
                           required:
                           - condition
                           - tag
                       evaluate_grouped_by_tag_keys:
-                        description: The `strategy` `evaluate_grouped_by_tag_keys`.
                         type: array
                         items:
-                          description: A tag key used to group cost evaluation.
                           type: string
                       granularity:
-                        description: The `strategy` `granularity`.
                         type: string
                       method:
-                        description: The `strategy` `method`.
                         type: string
                     required:
                     - method
                   type:
-                    description: The `attributes` `type`.
                     type: string
                 required:
                 - costs_to_allocate
@@ -239,10 +190,8 @@ spec:
                 - strategy
                 - type
               id:
-                description: The `ArbitraryCostUpsertRequestData` `id`.
                 type: string
               type:
-                description: Upsert arbitrary rule resource type.
                 type: string
                 enum:
                 - upsert_arbitrary_rule

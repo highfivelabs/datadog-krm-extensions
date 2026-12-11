@@ -49,16 +49,13 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the created restriction query.
                 type: object
                 properties:
                   restriction_query:
-                    description: The restriction query.
                     type: string
                 required:
                 - restriction_query
               type:
-                description: Restriction query resource type.
                 type: string
                 enum:
                 - logs_restriction_queries

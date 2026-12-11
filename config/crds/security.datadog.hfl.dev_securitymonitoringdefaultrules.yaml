@@ -51,28 +51,22 @@ spec:
               rule_id:
                 type: string
               isEnabled:
-                description: Whether the rule is enabled.
                 type: boolean
               customName:
-                description: Custom/Overridden name of the rule (used in case of Default rule update).
                 type: string
               customMessage:
-                description: Custom/Overridden message for generated signals (used in case of Default rule update).
                 type: string
               filters:
-                description: Additional queries to filter matched events before they are processed.
                 type: array
                 items:
                   type: object
                   properties:
                     action:
-                      description: The type of filtering action.
                       type: string
                       enum:
                       - require
                       - suppress
                     query:
-                      description: Query for selecting logs to apply the filtering action.
                       type: string
               connectionRef:
                 type: object
