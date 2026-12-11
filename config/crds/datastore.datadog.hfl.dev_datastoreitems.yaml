@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: datadog_datastore_item
     hfl.dev/api-path: POST /api/v2/actions-datastores/{datastore_id}/items/bulk; GET /api/v2/actions-datastores/{datastore_id}/items; PATCH /api/v2/actions-datastores/{datastore_id}/items; DELETE /api/v2/actions-datastores/{datastore_id}/items
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: datastore.datadog.hfl.dev
   scope: Namespaced

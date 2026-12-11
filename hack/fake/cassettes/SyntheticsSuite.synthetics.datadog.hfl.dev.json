@@ -68,7 +68,7 @@
     {
       "method": "PUT",
       "path": "/api/v2/synthetics/suites/270000059",
-      "body": "{\"data\":{\"attributes\":{\"message\":\"drift\",\"name\":\"{{name}}\",\"options\":{},\"tests\":[],\"type\":\"suite\"},\"id\":270000059,\"type\":\"suites\"}}",
+      "body": "{\"data\":{\"attributes\":{\"message\":\"drift\",\"name\":\"{{name}}\",\"options\":{},\"tests\":[],\"type\":\"suite\"},\"type\":\"suites\"}}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"data\":{\"attributes\":{\"message\":\"drift\",\"name\":\"{{name}}\",\"options\":{},\"tests\":[],\"type\":\"suite\"},\"id\":270000059,\"type\":\"suites\"}}\n"

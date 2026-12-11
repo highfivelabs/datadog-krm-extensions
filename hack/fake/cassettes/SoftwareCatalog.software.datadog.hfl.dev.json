@@ -59,6 +59,43 @@
       "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
     },
     {
+      "method": "GET",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/catalog/entity",
+      "body": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"drift\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"drift\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"drift\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/catalog/entity",
+      "body": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/catalog/entity?filter%5Bref%5D=service%3Adefault%2F{{name}}\u0026include=schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"included\":[{\"attributes\":{\"schema\":{\"apiVersion\":\"v3\",\"kind\":\"service\",\"metadata\":{\"description\":\"second\",\"name\":\"{{name}}\",\"namespace\":\"default\"}}}}]}\n"
+    },
+    {
       "method": "DELETE",
       "path": "/api/v2/catalog/entity/service:default/{{name}}",
       "status": 204

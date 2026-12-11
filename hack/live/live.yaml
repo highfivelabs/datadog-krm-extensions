@@ -7,7 +7,8 @@
 # Manager; then
 #   KRM_LIVE=1 go test -tags live -run TestEveryKindLive -v .
 # Everything a run makes is named hfl-live-<stamp>-<hex> (or hfl_live_...),
-# deleted at the end; the sweep deletes older leftovers. How it works and
+# deleted at the end; the sweep deletes older leftovers. A run also needs
+# KRM_LIVE_PROJECT, the Secret Manager project holding the secret. How it works and
 # what the {{...}} templates mean: krm-rest-runtime docs/live.md.
 #
 # The organization is a 14-day trial with no card. Nothing listed is billed
@@ -611,6 +612,7 @@ kinds:
   spec: {name: "{{NAME_}}", description: first, tags: ["hfl-live"], value: {value: hfl-live-not-a-secret, secure: false}}
   change: {description: second}
   driftFull: true
+  driftOmit: [created_at, creator, editor, id, last_error, modified_at]  # read-only
 
 - kind: LogsCustomPipeline
   replaceSample: true
@@ -760,6 +762,7 @@ kinds:
   spec: {schema-version: v2.2, dd-service: "{{name}}", team: "{{run}}", description: first}
   change: {description: second}
   driftFull: true                # the POST needs the whole definition
+  lag: 10s                       # a new definition reads 404 for a few seconds
 
 # A suite of synthetic tests with none in it: nothing runs.
 - kind: SyntheticsSuite
@@ -768,6 +771,7 @@ kinds:
   change: {attributes: {name: "{{name}}", type: suite, tests: [], options: {}, message: second}}
   drift: {name: "{{name}}", type: suite, tests: [], options: {}, message: drift}
   driftFull: true
+  driftOmit: [id]                # the API takes data.id for the read-only public_id
 
 # Not run, and why.
 - kind: AuthnMapping
@@ -917,6 +921,8 @@ kinds:
   spec: {apiVersion: v3, kind: service, metadata: {name: "{{name}}", namespace: default, description: first}}
   change: {metadata: {name: "{{name}}", namespace: default, description: second}}
   driftFull: true
+  drift: {name: "{{name}}", namespace: default, description: drift}
+  lag: 10s                       # the catalog answers a write a few seconds late
 - kind: SecurityFindingsTicketCreationRulesOrder
   skip: needs ticket creation rules, which need a Jira or ServiceNow integration project to file tickets in (SecurityFindingsTicketCreationRule is skipped)
 - kind: SecurityFindingsDefaultInboxRule

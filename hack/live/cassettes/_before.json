@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-10T00:52:43Z",
+  "recorded": "2026-12-10T01:28:09Z",
   "target": "Datadog trial",
   "interactions": [
     {
@@ -8,7 +8,7 @@
       "body": "{\"data\":{\"attributes\":{\"handle\":\"{{run}}\",\"name\":\"{{run}}\"},\"type\":\"team\"}}",
       "status": 201,
       "contentType": "application/vnd.api+json",
-      "response": "{\"data\":{\"id\":\"fd195cd1-d172-4509-abe0-e114b7117f99\",\"type\":\"team\",\"attributes\":{\"avatar\":null,\"banner\":3,\"created_at\":\"2026-12-10T00:52:43.691819+00:00\",\"description\":null,\"handle\":\"{{run}}\",\"hidden_modules\":null,\"is_managed\":false,\"link_count\":0,\"modified_at\":\"2026-12-10T00:52:43.691819+00:00\",\"name\":\"{{run}}\",\"summary\":null,\"user_count\":0,\"visible_modules\":null},\"relationships\":{\"team_links\":{\"data\":[],\"links\":{\"related\":\"/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/links\"}},\"user_team_permissions\":{\"data\":null,\"links\":{\"related\":\"/api/v2/team/fd195cd1-d172-4509-abe0-e114b7117f99/permission-settings\"}}}}}"
+      "response": "{\"data\":{\"id\":\"56057340-7055-482c-92c3-01a06d820dfd\",\"type\":\"team\",\"attributes\":{\"avatar\":null,\"banner\":3,\"created_at\":\"2026-12-10T01:28:09.648217+00:00\",\"description\":null,\"handle\":\"{{run}}\",\"hidden_modules\":null,\"is_managed\":false,\"link_count\":0,\"modified_at\":\"2026-12-10T01:28:09.648217+00:00\",\"name\":\"{{run}}\",\"summary\":null,\"user_count\":0,\"visible_modules\":null},\"relationships\":{\"team_links\":{\"data\":[],\"links\":{\"related\":\"/api/v2/team/56057340-7055-482c-92c3-01a06d820dfd/links\"}},\"user_team_permissions\":{\"data\":null,\"links\":{\"related\":\"/api/v2/team/56057340-7055-482c-92c3-01a06d820dfd/permission-settings\"}}}}}"
     },
     {
       "method": "POST",
@@ -16,7 +16,7 @@
       "body": "{\"layout_type\":\"ordered\",\"title\":\"{{run}}\",\"widgets\":[]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"author_handle\":\"{{email}}\",\"author_name\":\"{{redacted}}\",\"created_at\":\"2026-12-10T00:52:43.797499+00:00\",\"description\":null,\"experience_type\":\"default\",\"id\":\"yyh-y8g-9r9\",\"layout_type\":\"ordered\",\"modified_at\":\"2026-12-10T00:52:43.797499+00:00\",\"notify_list\":null,\"restricted_roles\":[],\"template_variables\":null,\"title\":\"{{run}}\",\"url\":\"/dashboard/yyh-y8g-9r9/{{run}}\",\"widgets\":[]}"
+      "response": "{\"author_handle\":\"{{email}}\",\"author_name\":\"{{redacted}}\",\"created_at\":\"2026-12-10T01:28:09.741061+00:00\",\"description\":null,\"experience_type\":\"default\",\"id\":\"m4i-jux-k5r\",\"layout_type\":\"ordered\",\"modified_at\":\"2026-12-10T01:28:09.741061+00:00\",\"notify_list\":null,\"restricted_roles\":[],\"template_variables\":null,\"title\":\"{{run}}\",\"url\":\"/dashboard/m4i-jux-k5r/{{run}}\",\"widgets\":[]}"
     }
   ]
 }
