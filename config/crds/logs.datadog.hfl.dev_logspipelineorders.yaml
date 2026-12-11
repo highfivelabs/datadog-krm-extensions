@@ -49,12 +49,8 @@ spec:
             type: object
             properties:
               pipeline_ids:
-                description: 'Ordered Array of `<PIPELINE_ID>` strings, the order of pipeline IDs in the array
-
-                  define the overall Pipelines order for Datadog.'
                 type: array
                 items:
-                  description: A given pipeline ID.
                   type: string
               connectionRef:
                 type: object

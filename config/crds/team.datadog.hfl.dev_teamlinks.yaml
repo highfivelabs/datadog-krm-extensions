@@ -52,23 +52,18 @@ spec:
                 type: string
                 description: Fills {team_id} in /api/v2/team/{team_id}/links/{link_id}.
               attributes:
-                description: Team link attributes
                 type: object
                 properties:
                   label:
-                    description: The link's label
                     type: string
                   position:
-                    description: The link's position, used to sort links for the team
                     type: integer
                   url:
-                    description: The URL for the link
                     type: string
                 required:
                 - label
                 - url
               type:
-                description: Team link type
                 type: string
                 enum:
                 - team_links

@@ -49,57 +49,42 @@ spec:
             type: object
             properties:
               attributes:
-                description: Describes the main attributes for creating a new schedule, including name, layers, and time zone.
                 type: object
                 properties:
                   layers:
-                    description: The layers of On-Call coverage that define rotation intervals and restrictions.
                     type: array
                     items:
-                      description: Describes a schedule layer, including rotation intervals, members, restrictions, and timeline settings.
                       type: object
                       properties:
                         effective_date:
-                          description: The date/time when this layer becomes active (in ISO 8601).
                           type: string
                         end_date:
-                          description: The date/time after which this layer no longer applies (in ISO 8601).
                           type: string
                         interval:
-                          description: Defines how often the rotation repeats, using a combination of days and optional seconds. Should be at least 1 hour.
                           type: object
                           properties:
                             days:
-                              description: The number of days in each rotation cycle.
                               type: integer
                             seconds:
-                              description: Any additional seconds for the rotation cycle (up to 30 days).
                               type: integer
                         members:
-                          description: A list of members who participate in this layer's rotation.
                           type: array
                           items:
-                            description: Defines a single member within a schedule layer, including the reference to the underlying user.
                             type: object
                             properties:
                               user:
-                                description: Identifies the user participating in this layer as a single object with an `id`.
                                 type: object
                                 properties:
                                   id:
                                     x-kubernetes-preserve-unknown-fields: true
                         name:
-                          description: The name of this layer.
                           type: string
                         restrictions:
-                          description: Zero or more time-based restrictions (for example, only weekdays, during business hours).
                           type: array
                           items:
-                            description: Defines a single time restriction rule with start and end times and the applicable weekdays.
                             type: object
                             properties:
                               end_day:
-                                description: A day of the week.
                                 type: string
                                 enum:
                                 - monday
@@ -110,10 +95,8 @@ spec:
                                 - saturday
                                 - sunday
                               end_time:
-                                description: Specifies the ending time for this restriction.
                                 type: string
                               start_day:
-                                description: A day of the week.
                                 type: string
                                 enum:
                                 - monday
@@ -124,13 +107,10 @@ spec:
                                 - saturday
                                 - sunday
                               start_time:
-                                description: Specifies the starting time for this restriction.
                                 type: string
                         rotation_start:
-                          description: The date/time when the rotation for this layer starts (in ISO 8601).
                           type: string
                         time_zone:
-                          description: The time zone for this layer.
                           type: string
                       required:
                       - effective_date
@@ -139,40 +119,29 @@ spec:
                       - name
                       - rotation_start
                   max_responders:
-                    description: 'Maximum number of users who can be on call at the same time.
-
-                      The value must be between 1 and the number of layers, and no greater than 10.'
                     type: integer
                   name:
-                    description: A human-readable name for the new schedule.
                     type: string
                   time_zone:
-                    description: The time zone in which the schedule is defined.
                     type: string
                 required:
                 - layers
                 - name
                 - time_zone
               relationships:
-                description: Gathers relationship objects for the schedule creation request, including the teams to associate.
                 type: object
                 properties:
                   teams:
-                    description: Associates teams with this schedule in a data structure.
                     type: object
                     properties:
                       data:
-                        description: An array of team references for this schedule.
                         type: array
                         items:
-                          description: Relates a team to this schedule, identified by `id` and `type` (must be `teams`).
                           type: object
                           properties:
                             id:
-                              description: The unique identifier of the team in this relationship.
                               type: string
                             type:
-                              description: Teams resource type.
                               type: string
                               enum:
                               - teams
@@ -180,7 +149,6 @@ spec:
                           required:
                           - id
               type:
-                description: Schedules resource type.
                 type: string
                 enum:
                 - schedules

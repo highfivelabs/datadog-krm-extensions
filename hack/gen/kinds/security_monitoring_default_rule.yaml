@@ -5,26 +5,20 @@ params:
 fields:
   isEnabled:
     type: boolean
-    description: Whether the rule is enabled.
   customName:
     type: string
-    description: Custom/Overridden name of the rule (used in case of Default rule update).
   customMessage:
     type: string
-    description: Custom/Overridden message for generated signals (used in case of Default rule update).
   filters:
     type: array
-    description: Additional queries to filter matched events before they are processed.
     items:
       type: object
       properties:
         action:
           type: string
           enum: [require, suppress]
-          description: The type of filtering action.
         query:
           type: string
-          description: Query for selecting logs to apply the filtering action.
 required: [isEnabled]
 sample: {rule_id: abc-def-ghi, isEnabled: true}
 serverFields:

@@ -11,7 +11,6 @@ fields:
     properties:
       source:
         type: string
-        description: The name of the external source, such as `github` or `servicenow`.
   relationships:
     type: object
     properties:
@@ -22,7 +21,7 @@ fields:
             type: object
             required: [id, type]
             properties:
-              id: {type: string, description: The Datadog team ID.}
+              id: {type: string}
               type: {type: string, enum: [team]}
       connected_team:
         type: object

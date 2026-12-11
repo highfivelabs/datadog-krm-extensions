@@ -50,7 +50,6 @@ spec:
             properties:
               datastore_id:
                 type: string
-                description: The unique identifier of the datastore containing this item.
               item_key:
                 type: string
               value:

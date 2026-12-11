@@ -53,7 +53,6 @@ spec:
                 enum:
                 - v3
               kind:
-                description: The kind of the entity.
                 type: string
                 enum:
                 - service
@@ -65,79 +64,60 @@ spec:
                 type: object
                 properties:
                   name:
-                    description: Unique name given to an entity under the kind/namespace.
                     type: string
                   namespace:
-                    description: Namespace is a part of unique identifier. It has a default value of 'default'.
                     type: string
                   displayName:
-                    description: User friendly name of the entity. The UI can leverage the display name for display.
                     type: string
                   description:
-                    description: Short description of the entity. The UI can leverage the description for display.
                     type: string
                   owner:
-                    description: The owner of the entity
                     type: string
                   tags:
-                    description: A set of custom tags.
                     type: array
                     items:
                       type: string
                   inheritFrom:
-                    description: The entity reference from which to inherit metadata.
                     type: string
                   contacts:
-                    description: A list of contacts for the entity.
                     type: array
                     items:
                       type: object
                       properties:
                         contact:
-                          description: Contact value.
                           type: string
                         name:
-                          description: Contact name.
                           type: string
                         type:
-                          description: Contact type.
                           type: string
                       required:
                       - contact
                       - type
                   links:
-                    description: A list of links for the entity.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: Link name.
                           type: string
                         provider:
-                          description: Link provider.
                           type: string
                         type:
-                          description: Link type.
                           type: string
                         url:
-                          description: Link URL.
                           type: string
                       required:
                       - name
                       - type
                       - url
                   additionalOwners:
-                    description: The additional owners of the entity, usually a team.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: Team name.
                           type: string
                         type:
-                          description: Team type.
                           type: string
                       required:
                       - name
@@ -154,7 +134,6 @@ spec:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               extensions:
-                description: Custom extensions. This is the free-formed field to send client-side metadata. No Datadog features are affected by this field.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:

@@ -49,45 +49,30 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a RUM operation link.
                 type: object
                 properties:
                   application_id:
-                    description: The RUM application ID used when creating a stub operation from `operation_name`.
                     type: string
                   description:
-                    description: A description of the link.
                     nullable: true
                     type: string
                   feature_id:
-                    description: The unique identifier of the journey to link.
                     type: string
                   operation_id:
-                    description: 'The unique identifier of the RUM operation to link. Either `operation_id` or
-
-                      `operation_name` is required.'
                     type: string
                   operation_name:
-                    description: 'The name of the RUM operation to link. Either `operation_id` or `operation_name` is
-
-                      required. If no operation with this name exists, a stub operation is created.'
                     type: string
                   status:
-                    description: The status of a RUM operation link.
                     type: string
                     enum:
                     - DRAFT
                     - CONFIRMED
                     - REJECTED
                   tags:
-                    description: A list of tags associated with the link.
                     type: array
                     items:
                       type: string
-                required:
-                - feature_id
               type:
-                description: The JSON:API type for RUM operation link resources.
                 type: string
                 enum:
                 - strong_links
@@ -135,6 +120,8 @@ spec:
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
+            - rule: "!has(self.attributes) || has(self.attributes.feature_id) || (has(self.fieldRefs) && 'attributes.feature_id' in self.fieldRefs)"
+              message: spec.attributes.feature_id is required (or set it from spec.fieldRefs.attributes.feature_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

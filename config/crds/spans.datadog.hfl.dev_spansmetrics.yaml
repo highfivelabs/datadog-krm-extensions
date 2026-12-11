@@ -49,58 +49,43 @@ spec:
             type: object
             properties:
               attributes:
-                description: The object describing the Datadog span-based metric to create.
                 type: object
                 properties:
                   compute:
-                    description: The compute rule to compute the span-based metric.
                     type: object
                     properties:
                       aggregation_type:
-                        description: The type of aggregation to use.
                         type: string
                         enum:
                         - count
                         - distribution
                       include_percentiles:
-                        description: 'Toggle to include or exclude percentile aggregations for distribution metrics.
-
-                          Only present when the `aggregation_type` is `distribution`.'
                         type: boolean
                       path:
-                        description: The path to the value the span-based metric will aggregate on (only used if the aggregation type is a "distribution").
                         type: string
                     required:
                     - aggregation_type
                   filter:
-                    description: The span-based metric filter. Spans matching this filter will be aggregated in this metric.
                     type: object
                     properties:
                       query:
-                        description: The search query - following the span search syntax.
                         type: string
                   group_by:
-                    description: The rules for the group by.
                     type: array
                     items:
-                      description: A group by rule.
                       type: object
                       properties:
                         path:
-                          description: The path to the value the span-based metric will be aggregated over.
                           type: string
                         tag_name:
-                          description: Eventual name of the tag that gets created. By default, the path attribute is used as the tag name.
                           type: string
                       required:
                       - path
                 required:
                 - compute
               id:
-                description: The name of the span-based metric.
                 type: string
               type:
-                description: The type of resource. The value should always be spans_metrics.
                 type: string
                 enum:
                 - spans_metrics

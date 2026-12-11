@@ -49,26 +49,19 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for Azure scan options configuration.
                 type: object
                 properties:
                   compliance_host:
-                    description: Indicates whether host compliance scanning is enabled.
                     type: boolean
                   function:
-                    description: Indicates if scanning of Azure Functions is enabled.
                     type: boolean
                   vuln_containers_os:
-                    description: Indicates if scanning for vulnerabilities in containers is enabled.
                     type: boolean
                   vuln_host_os:
-                    description: Indicates if scanning for vulnerabilities in hosts is enabled.
                     type: boolean
               id:
-                description: The Azure subscription ID.
                 type: string
               type:
-                description: The type of the resource. The value should always be `azure_scan_options`.
                 type: string
                 enum:
                 - azure_scan_options

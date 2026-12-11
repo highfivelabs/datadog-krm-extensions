@@ -17,16 +17,12 @@ fields:
     properties:
       account_id:
         type: string
-        description: Your AWS Account ID without dashes.
       event_generator_name:
         type: string
-        description: The given part of the event source name, which is then combined with an assigned suffix to form the full name.
       region:
         type: string
-        description: The event source's AWS region.
       create_event_bus:
         type: boolean
-        description: Set to true if Datadog should create the event bus in addition to the event source. Requires the `events:CreateEventBus` permission.
 required: [type, attributes]
 id: attributes.event_source_name
 sample:

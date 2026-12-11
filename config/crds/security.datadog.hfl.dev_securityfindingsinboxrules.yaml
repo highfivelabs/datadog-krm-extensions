@@ -49,31 +49,23 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating an inbox rule.
                 type: object
                 properties:
                   action:
-                    description: The action to take when the inbox rule matches a finding.
                     type: object
                     properties:
                       description:
-                        description: An optional description providing more context for the rule.
                         type: string
                   enabled:
-                    description: Whether the inbox rule is enabled.
                     type: boolean
                   name:
-                    description: The name of the inbox rule.
                     type: string
                   rule:
-                    description: Defines the scope of findings to which the automation rule applies.
                     type: object
                     properties:
                       finding_types:
-                        description: The list of security finding types that the automation rule applies to.
                         type: array
                         items:
-                          description: The type of security finding that the automation rule applies to.
                           type: string
                           enum:
                           - api_security
@@ -88,7 +80,6 @@ spec:
                           - static_code_vulnerability
                           - workload_activity
                       query:
-                        description: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
                         type: string
                     required:
                     - finding_types
@@ -97,7 +88,6 @@ spec:
                 - name
                 - rule
               type:
-                description: The JSON:API type for inbox rules.
                 type: string
                 enum:
                 - inbox_rules

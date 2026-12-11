@@ -49,40 +49,29 @@ spec:
             type: object
             properties:
               attributes:
-                description: Framework Data Attributes.
                 type: object
                 properties:
                   description:
-                    description: Framework Description
                     type: string
                   handle:
-                    description: Framework Handle
                     type: string
                   icon_url:
-                    description: Framework Icon URL
                     type: string
                   name:
-                    description: Framework Name
                     type: string
                   requirements:
-                    description: Framework Requirements
                     type: array
                     items:
-                      description: Framework Requirement.
                       type: object
                       properties:
                         controls:
-                          description: Requirement Controls.
                           type: array
                           items:
-                            description: Framework Control.
                             type: object
                             properties:
                               name:
-                                description: Control Name.
                                 type: string
                               rules_id:
-                                description: Rule IDs.
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
@@ -90,13 +79,11 @@ spec:
                             - name
                             - rules_id
                         name:
-                          description: Requirement Name.
                           type: string
                       required:
                       - controls
                       - name
                   version:
-                    description: Framework Version
                     type: string
                 required:
                 - handle
@@ -104,7 +91,6 @@ spec:
                 - requirements
                 - version
               type:
-                description: The type of the resource. The value must be `custom_framework`.
                 type: string
                 enum:
                 - custom_framework

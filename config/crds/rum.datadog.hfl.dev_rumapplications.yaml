@@ -49,37 +49,28 @@ spec:
             type: object
             properties:
               attributes:
-                description: RUM application creation attributes.
                 type: object
                 properties:
                   create_default_retention_filters:
-                    description: 'Whether to create the default retention filters when the application is created: `Sessions with errors` and `Sessions`, each with a 100% retention rate.
-
-                      Set to `false` to create the application without them, for example when you add your own retention filters right after creating it. Until you add retention filters, the application only retains sessions matched by its [permanent retention filters]'
                     type: boolean
                   name:
-                    description: Name of the RUM application.
                     type: string
                   product_analytics_retention_state:
-                    description: Controls the retention policy for Product Analytics data derived from RUM events.
                     type: string
                     enum:
                     - MAX
                     - NONE
                   rum_event_processing_state:
-                    description: Configures which RUM events are processed and stored for the application.
                     type: string
                     enum:
                     - ALL
                     - ERROR_FOCUSED_MODE
                     - NONE
                   type:
-                    description: Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`.
                     type: string
                 required:
                 - name
               type:
-                description: RUM application creation type.
                 type: string
                 enum:
                 - rum_application_create

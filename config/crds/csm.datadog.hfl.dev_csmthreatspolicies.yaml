@@ -49,37 +49,27 @@ spec:
             type: object
             properties:
               attributes:
-                description: Create a new Cloud Workload Security Agent policy
                 type: object
                 properties:
                   description:
-                    description: The description of the policy
                     type: string
                   enabled:
-                    description: Whether the policy is enabled
                     type: boolean
                   hostTags:
-                    description: The host tags defining where this policy is deployed
                     type: array
                     items:
-                      description: A host tag used to identify where this policy is deployed.
                       type: string
                   hostTagsLists:
-                    description: The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
                     type: array
                     items:
-                      description: A list of host tags linked with AND logic.
                       type: array
                       items:
-                        description: A host tag used to filter the deployment scope.
                         type: string
                   name:
-                    description: The name of the policy
                     type: string
                 required:
                 - name
               type:
-                description: The type of the resource, must always be `policy`
                 type: string
                 enum:
                 - policy

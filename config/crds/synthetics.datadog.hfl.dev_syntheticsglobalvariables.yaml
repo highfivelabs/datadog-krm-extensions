@@ -49,43 +49,31 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the global variable.
                 type: object
                 properties:
                   restricted_roles:
-                    description: A list of role identifiers that can be pulled from the Roles API, for restricting read and write access. This field is deprecated. Use the restriction policies API to manage permissions.
                     type: array
                     items:
-                      description: UUID for a role.
                       type: string
               description:
-                description: Description of the global variable.
                 type: string
               is_fido:
-                description: Determines if the global variable is a FIDO variable.
                 type: boolean
               is_totp:
-                description: Determines if the global variable is a TOTP/MFA variable.
                 type: boolean
               name:
-                description: Name of the global variable. Unique across Synthetic global variables.
                 type: string
               parse_test_options:
-                description: Parser options to use for retrieving a Synthetic global variable from a Synthetic test. Used in conjunction with `parse_test_public_id`.
                 type: object
                 properties:
                   field:
-                    description: When type is `http_header`, name of the header to use to extract the value.
                     type: string
                   localVariableName:
-                    description: When type is `local_variable`, name of the local variable to use to extract the value.
                     type: string
                   parser:
-                    description: Details of the parser to use for the global variable.
                     type: object
                     properties:
                       type:
-                        description: Type of parser for a Synthetic global variable from a synthetics test.
                         type: string
                         enum:
                         - raw
@@ -93,12 +81,10 @@ spec:
                         - regex
                         - x_path
                       value:
-                        description: Regex or JSON path used for the parser. Not used with type `raw`.
                         type: string
                     required:
                     - type
                   type:
-                    description: Type of value to extract from a test for a Synthetic global variable.
                     type: string
                     enum:
                     - http_body
@@ -108,39 +94,27 @@ spec:
                 required:
                 - type
               parse_test_public_id:
-                description: A Synthetic test ID to use as a test to generate the variable value.
                 type: string
               tags:
-                description: Tags of the global variable.
                 type: array
                 items:
-                  description: Tag name.
                   type: string
               value:
-                description: Value of the global variable.
                 type: object
                 properties:
                   options:
-                    description: Options for the Global Variable for MFA.
                     type: object
                     properties:
                       totp_parameters:
-                        description: Parameters for the TOTP/MFA variable
                         type: object
                         properties:
                           digits:
-                            description: Number of digits for the OTP code.
                             type: integer
                           refresh_interval:
-                            description: Interval for which to refresh the token (in seconds).
                             type: integer
                   secure:
-                    description: Determines if the value of the variable is hidden.
                     type: boolean
                   value:
-                    description: 'Value of the global variable. When reading a global variable,
-
-                      the value will not be present if the variable is hidden with the `secure` property.'
                     type: string
               connectionRef:
                 type: object

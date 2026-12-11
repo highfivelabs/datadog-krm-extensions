@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {role_id} in /api/v2/roles/{role_id}/users.
               id:
-                description: A unique identifier that represents the user.
                 type: string
               type:
-                description: Users resource type.
                 type: string
                 enum:
                 - users

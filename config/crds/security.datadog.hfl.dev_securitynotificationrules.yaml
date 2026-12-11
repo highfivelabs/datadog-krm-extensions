@@ -49,50 +49,29 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the notification rule create request.
                 type: object
                 properties:
                   enabled:
-                    description: Field used to enable or disable the rule.
                     type: boolean
                   name:
-                    description: Name of the notification rule.
                     type: string
                   routing:
-                    description: Routing configuration for the notification rule.
                     type: object
                     properties:
                       mode:
-                        description: The routing mode for the notification rule. `manual` sends notifications to the configured targets.
                         type: string
                         enum:
                         - manual
                     required:
                     - mode
                   selectors:
-                    description: 'Selectors are used to filter security issues for which notifications should be generated.
-
-                      Users can specify rule severities, rule types, a query to filter security issues on tags and attributes, and the trigger source.
-
-                      Only the trigger_source field is required.'
                     type: object
                     properties:
                       query:
-                        description: The query is composed of one or several key:value pairs, which can be used to filter security issues on tags and attributes.
                         type: string
                       rule_types:
-                        description: Security rule types used as filters in security rules.
                         type: array
                         items:
-                          description: 'Security rule type which can be used in security rules.
-
-                            Signal-based notification rules can filter signals based on rule types application_security, log_detection,
-
-                            workload_security, signal_correlation, cloud_configuration and infrastructure_configuration.
-
-                            Vulnerability-based notification rules can filter vulnerabilities based on rule types application_code_vulnerability,
-
-                            application_library_vulne'
                           type: string
                           enum:
                           - application_security
@@ -116,10 +95,8 @@ spec:
                           - sensitive_data
                           - serverless_function_code_vulnerability
                       severities:
-                        description: The security rules severities to consider.
                         type: array
                         items:
-                          description: Severity of a security rule.
                           type: string
                           enum:
                           - critical
@@ -129,9 +106,6 @@ spec:
                           - unknown
                           - info
                       trigger_source:
-                        description: 'The type of security issues on which the rule applies. Notification rules based on security signals need to use the trigger source "security_signals",
-
-                          while notification rules based on security vulnerabilities need to use the trigger source "security_findings".'
                         type: string
                         enum:
                         - security_findings
@@ -139,30 +113,16 @@ spec:
                     required:
                     - trigger_source
                   targets:
-                    description: 'List of recipients to notify when a notification rule is triggered. Many different target types are supported,
-
-                      such as email addresses, Slack channels, and PagerDuty services.
-
-                      The appropriate integrations need to be properly configured to send notifications to the specified targets.'
                     type: array
                     items:
-                      description: Recipients to notify.
                       type: string
                   time_aggregation:
-                    description: 'Time aggregation period (in seconds) is used to aggregate the results of the notification rule evaluation.
-
-                      Results are aggregated over a selected time frame using a rolling window, which updates with each new evaluation.
-
-                      Notifications are only sent for new issues discovered during the window.
-
-                      Time aggregation is only available for vulnerability-based notification rules. When omitted or set to 0, n'
                     type: integer
                 required:
                 - name
                 - selectors
                 - targets
               type:
-                description: The rule type associated to notification rules.
                 type: string
                 enum:
                 - notification_rules

@@ -52,24 +52,18 @@ spec:
                 type: string
                 description: Fills {page_id} in /api/v2/statuspages/{page_id}/components/{component_id}.
               attributes:
-                description: The supported attributes for creating a component.
                 type: object
                 properties:
                   components:
-                    description: If creating a component of type `group`, the components to create within the group.
                     type: array
                     items:
-                      description: A component to be created within a group.
                       type: object
                       properties:
                         name:
-                          description: The name of the grouped component.
                           type: string
                         position:
-                          description: The zero-indexed position of the grouped component relative to the other components in the group.
                           type: integer
                         type:
-                          description: The type of the component.
                           type: string
                           enum:
                           - component
@@ -78,13 +72,10 @@ spec:
                       - position
                       - type
                   name:
-                    description: The name of the component.
                     type: string
                   position:
-                    description: The zero-indexed position of the component.
                     type: integer
                   type:
-                    description: The type of the component.
                     type: string
                     enum:
                     - component
@@ -94,23 +85,18 @@ spec:
                 - position
                 - type
               relationships:
-                description: The supported relationships for creating a component.
                 type: object
                 properties:
                   group:
-                    description: The group to create the component within.
                     type: object
                     properties:
                       data:
-                        description: The data object identifying the group to create the component within.
                         nullable: true
                         type: object
                         properties:
                           id:
-                            description: The ID of the group.
                             type: string
                           type:
-                            description: Components resource type.
                             type: string
                             enum:
                             - components
@@ -120,7 +106,6 @@ spec:
                     required:
                     - data
               type:
-                description: Components resource type.
                 type: string
                 enum:
                 - components

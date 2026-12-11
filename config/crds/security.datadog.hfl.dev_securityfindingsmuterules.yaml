@@ -49,18 +49,14 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating a mute rule.
                 type: object
                 properties:
                   action:
-                    description: The action to take when the mute rule matches a finding.
                     type: object
                     properties:
                       expire_at:
-                        description: The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
                         type: integer
                       reason:
-                        description: The reason for muting a security finding.
                         type: string
                         enum:
                         - duplicate
@@ -70,25 +66,19 @@ spec:
                         - pending_fix
                         - risk_accepted
                       reason_description:
-                        description: An optional description providing more context for the mute reason.
                         type: string
                     required:
                     - reason
                   enabled:
-                    description: Whether the mute rule is enabled.
                     type: boolean
                   name:
-                    description: The name of the mute rule.
                     type: string
                   rule:
-                    description: Defines the scope of findings to which the automation rule applies.
                     type: object
                     properties:
                       finding_types:
-                        description: The list of security finding types that the automation rule applies to.
                         type: array
                         items:
-                          description: The type of security finding that the automation rule applies to.
                           type: string
                           enum:
                           - api_security
@@ -103,7 +93,6 @@ spec:
                           - static_code_vulnerability
                           - workload_activity
                       query:
-                        description: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
                         type: string
                     required:
                     - finding_types
@@ -112,7 +101,6 @@ spec:
                 - name
                 - rule
               type:
-                description: The JSON:API type for mute rules.
                 type: string
                 enum:
                 - mute_rules

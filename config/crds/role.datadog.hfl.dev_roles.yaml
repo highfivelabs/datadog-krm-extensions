@@ -49,56 +49,36 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the created role.
                 type: object
                 properties:
                   default_permissions_opt_out:
-                    description: 'Whether to exclude restricted default permissions from this role.
-
-                      Restricted default permissions are automatically assigned to every role by default. Set this field to `true` to exclude them.
-
-                      Some of these permissions can only be excluded after Minimal Access Roles is enabled for the organization.'
                     type: boolean
                   name:
-                    description: Name of the role.
                     type: string
                   receives_permissions_from:
-                    description: 'The managed role from which this role automatically inherits new permissions.
-
-                      Specify one of the following: "Datadog Admin Role", "Datadog Standard Role", or "Datadog Read Only Role".
-
-                      If empty or not specified, the role does not automatically inherit permissions from any managed role.'
                     type: array
                     items:
-                      description: Name of a managed role to inherit permissions from.
                       type: string
                 required:
                 - name
               relationships:
-                description: Relationships of the role object.
                 type: object
                 properties:
                   permissions:
-                    description: Relationship to multiple permissions objects.
                     type: object
                     properties:
                       data:
-                        description: Relationships to permission objects.
                         type: array
                         items:
-                          description: Relationship to permission object.
                           type: object
                           properties:
                             id:
-                              description: ID of the permission.
                               type: string
                             type:
-                              description: Permissions resource type.
                               type: string
                               enum:
                               - permissions
               type:
-                description: Roles type.
                 type: string
                 enum:
                 - roles

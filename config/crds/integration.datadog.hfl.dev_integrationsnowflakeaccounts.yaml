@@ -49,179 +49,128 @@ spec:
             type: object
             properties:
               attributes:
-                description: Writable attributes used to create a Snowflake integration account.
                 type: object
                 properties:
                   authentication:
-                    description: Authentication for creating the Snowflake integration account. Exactly one method is set.
                     type: object
                     properties:
                       auth_type:
-                        description: The authentication method type.
                         type: string
                         enum:
                         - snowflake_private_key
                         default: snowflake_private_key
                       private_key:
-                        description: The private key, in PEM format.
                         type: string
                       private_key_name:
-                        description: Name that distinguishes this private key from other keys in Datadog.
                         type: string
                       private_key_passphrase:
-                        description: Passphrase that decrypts the private key. Provide it only when the key is encrypted.
                         type: string
                     required:
                     - private_key
                     - private_key_name
                   dataflows:
-                    description: "Data Datadog collects from Snowflake, keyed by dataflow id. Each dataflow turns on a distinct kind of collection: set `enabled` to start or stop it, and use `settings` to configure what it collects. Defaults listed on each dataflow apply when the account is created; on update, omitted fields keep their current values. Every dataflow reads from Snowflake as the user in `settings.username`, so that "
                     type: object
                     properties:
                       snowflake-account-usage-metrics:
-                        description: Account-level usage metrics read from the Snowflake `ACCOUNT_USAGE` schema, covering storage usage, credit consumption, and query activity.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the account usage metrics dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               account_usage_metrics_aggregate_last_24h:
-                                description: The period each metric aggregates over. Set to `true` to aggregate the past 24 hours on a rolling basis, or `false` to aggregate the current day so far. Defaults to `false`.
                                 type: boolean
                       snowflake-cloud-cost-metrics:
-                        description: Cost data aggregated from the Snowflake `ORGANIZATION_USAGE` schema. [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/) must be enabled for your organization while this dataflow is enabled. Any request that enables this dataflow without Cloud Cost Management is rejected with a `422` response. The Snowflake role also needs the ORGANIZATION_BILLING_VIEWER database role to rea
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the Cloud Cost Management dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               query_tags:
-                                description: Snowflake query tags to ingest, so that cost data can be broken down by them in Cloud Cost Management. Provide the tag names as a comma-separated list without spaces, using only letters, digits, underscores, dots, and hyphens. Datadog does not collect query tags by default.
                                 type: string
                       snowflake-data-observability-quality-monitoring:
-                        description: Data Observability, which collects lineage and data quality information from your Snowflake databases so you can explore how data flows and detect and resolve quality issues.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the Data Observability dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               do_table_crawler_cron:
-                                description: Cron expression setting how often Datadog crawls your Snowflake table metadata. It takes the five standard fields, with the restriction that the month must be `*` and that the day of the month and the day of the week cannot both be constrained. Common values are hourly (`0 * * * *`) and daily (`0 0 * * *`). Defaults to hourly (`0 * * * *`).
                                 type: string
                               sync_snowflake_system_database:
-                                description: Whether metadata from the Snowflake `SNOWFLAKE` system database is included in Data Observability alongside your own databases. Defaults to `true`.
                                 type: boolean
                       snowflake-event-table-logs:
-                        description: Records from your Snowflake event tables, used to monitor application behavior and identify issues. `enabled` turns the dataflow on and off as a whole, and the per-record-type toggles in `settings` select which kinds of record it collects while it is on. The Snowflake role needs usage granted on the database, the schema, and the event table itself; without those grants this dataflow collects no da
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the event table dataflow. Each record type is collected independently so that you can control ingestion costs, and every record type is ingested into Datadog as logs tagged with its `record_type`. Only the fields provided are changed.
                             type: object
                             properties:
                               event_table_events_enabled:
-                                description: Whether records with a `record_type` of `event` are collected. Defaults to `false`.
                                 type: boolean
                               event_table_logs_enabled:
-                                description: Whether records with a `record_type` of `log` are collected. Defaults to `false`.
                                 type: boolean
                               event_table_logs_interval_min:
-                                description: How often event table records are collected, in minutes. One of `5`, `15`, `30`, `60`, or `1440`. Defaults to `5`.
                                 type: integer
                               event_table_span_events_enabled:
-                                description: Whether records with a `record_type` of `span_event` are collected. Defaults to `false`.
                                 type: boolean
                               event_table_spans_enabled:
-                                description: Whether records with a `record_type` of `span` are collected. Defaults to `false`.
                                 type: boolean
                       snowflake-organization-usage-metrics:
-                        description: Organization-level usage metrics read from the Snowflake `ORGANIZATION_USAGE` schema, covering the credit consumption of every account in the organization and the history of data transferred out of Snowflake. Reading that schema requires the ORGADMIN role; without it this dataflow collects no data.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the organization usage metrics dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               organization_usage_metrics_aggregate_last_24h:
-                                description: The period each metric aggregates over. Set to `true` to aggregate the past 24 hours on a rolling basis, or `false` to aggregate the current day so far. Defaults to `false`.
                                 type: boolean
                       snowflake-query-history-logs:
-                        description: Per-query logs that let you identify long-running, poorly performing, and expensive queries.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the query history logs dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               join_query_history_with_access_history_enabled:
-                                description: Whether query logs are joined with Snowflake access history, which adds the objects each query read and wrote so you can follow how data is used and where it came from. Defaults to `false`.
                                 type: boolean
                               query_history_logs_interval_min:
-                                description: How often query history logs are collected, in minutes. One of `5`, `15`, `30`, `60`, `720`, or `1440`. Defaults to `5`.
                                 type: integer
                       snowflake-security-logs:
-                        description: Security logs from the Snowflake `ACCOUNT_USAGE` schema, for analyzing the security of your Snowflake account and running threat detection with [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/).
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the security logs dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               security_logs_interval_min:
-                                description: How often security logs are collected, in minutes. One of `5`, `15`, `30`, `60`, `360`, `720`, or `1440`. Defaults to `5`.
                                 type: integer
                       snowflake-task-history-logs:
-                        description: Execution logs for your scheduled Snowflake tasks, covering start time, end time, status, and any error message.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                           settings:
-                            description: Settings of the task history logs dataflow. Only the fields provided are changed.
                             type: object
                             properties:
                               task_history_logs_interval_min:
-                                description: How often task history logs are collected, in minutes. One of `5`, `15`, `30`, `60`, or `1440`. Defaults to `5`.
                                 type: integer
                   name:
-                    description: 'Human-readable name of the Snowflake integration account. Must be
-
-                      unique within your Datadog organization.'
                     type: string
                   settings:
-                    description: Settings for creating the Snowflake integration account.
                     type: object
                     properties:
                       snowflake_account_identifier:
-                        description: Identifier of the Snowflake account to monitor, either as `organization-account` or as the legacy `account_name.region_id.cloud_provider` account locator. An account identifier can be configured once per Datadog organization; reusing one is rejected with a `422` response. Accounts reached through AWS PrivateLink are not supported.
                         type: string
                       username:
-                        description: Snowflake user Datadog authenticates as. Create a dedicated user for Datadog and grant it a role with access to the data you want to collect.
                         type: string
                     required:
                     - snowflake_account_identifier
@@ -231,7 +180,6 @@ spec:
                 - name
                 - settings
               type:
-                description: The type of the integration account resource. Always `integration-account`.
                 type: string
                 enum:
                 - integration-account
