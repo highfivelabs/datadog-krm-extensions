@@ -360,6 +360,30 @@ rules:
   verbs:
   - update
 - apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations/finalizers
+  verbs:
+  - update
+- apiGroups:
   - core.datadog.hfl.dev
   resources:
   - connections

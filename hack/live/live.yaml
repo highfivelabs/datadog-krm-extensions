@@ -908,6 +908,8 @@ kinds:
   skip: Workload Protection (CSM Threats) configuration; a paid product, not to be turned on in the trial
 - kind: ObservabilityPipeline
   skip: Observability Pipelines is a paid product; not to be turned on in the trial
+- kind: MetricHistoricalConfiguration
+  skip: needs an existing custom metric with no tag configuration and preview API access
 - kind: MetricMetadata
   skip: a metric's metadata; the metric must have been submitted, and this organization submits no metrics
 - kind: MetricTagConfiguration

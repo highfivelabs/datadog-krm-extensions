@@ -25,6 +25,14 @@ shape, keeps those that stand in for a Terraform resource in the gap list
 - `config/crds/`: one CRD per kind, its spec the API's request body
 - `zz_generated.report.md`: the full list
 
+The gap inventory records its baseline provider version in `tf_version`.
+The `additions_since_tf_version` entries identify later Terraform types
+added individually, with the first release that contains each type.
+
+`MetricHistoricalConfiguration` enables historical ingestion for an existing
+custom metric named by `spec.id`. Deleting the object disables historical
+ingestion. Datadog exposes these operations as a preview API.
+
 One generic manager (`cmd/manager`) runs every kind on krm-rest-runtime's
 reconciler: it creates the resource, reads it back every 10 minutes and
 puts back anything changed outside Kubernetes, and deletes it with the
@@ -247,7 +255,7 @@ whose body names it.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-2 of the 173 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 174 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

@@ -83,6 +83,7 @@ resources:
 - logs.datadog.hfl.dev_logsmetrics.yaml
 - logs.datadog.hfl.dev_logspipelineorders.yaml
 - logs.datadog.hfl.dev_logsrestrictionqueries.yaml
+- metric.datadog.hfl.dev_metrichistoricalconfigurations.yaml
 - metric.datadog.hfl.dev_metricmetadatas.yaml
 - metric.datadog.hfl.dev_metrictagconfigurations.yaml
 - monitor.datadog.hfl.dev_monitorconfigpolicies.yaml

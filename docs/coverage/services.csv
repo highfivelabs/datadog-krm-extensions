@@ -36,7 +36,7 @@ integrations,6,0,5,83.3
 ip_allowlist,1,0,1,100.0
 llm-obs,5,0,0,0.0
 logs,11,0,9,81.8
-metrics,6,0,5,83.3
+metrics,6,0,6,100.0
 model-groups,1,0,0,0.0
 monitor,4,0,3,75.0
 ndm,2,0,0,0.0
