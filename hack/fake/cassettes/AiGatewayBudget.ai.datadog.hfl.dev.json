@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "dashboard": 280000002,
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/budgets",
+      "body": "{\"data\":{\"attributes\":{\"capacity_microcents\":100000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"type\":\"budgets\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":100000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":270000001,\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":100000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":270000001,\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":100000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":270000001,\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/budgets/270000001",
+      "body": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\"},\"id\":\"270000001\",\"type\":\"budgets\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/budgets/270000001",
+      "body": "{\"data\":{\"attributes\":{\"capacity_microcents\":130000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\"},\"id\":\"270000001\",\"type\":\"budgets\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":130000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":130000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/budgets/270000001",
+      "body": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\"},\"id\":\"270000001\",\"type\":\"budgets\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"capacity_microcents\":120000000,\"enforcement\":\"NOTIFY\",\"name\":\"{{name}}\",\"window_policy\":\"MONTHLY\"},\"id\":\"270000001\",\"type\":\"budgets\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/budgets/270000001",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/budgets/270000001",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

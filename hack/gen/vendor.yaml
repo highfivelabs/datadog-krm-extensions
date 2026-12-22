@@ -44,6 +44,8 @@ handwritten:
   dir: kinds
 overrides:
   map:
+    datadog_ai_gateway_budget: /api/v2/budgets/{id}
+    datadog_ai_gateway_rate_limit: /api/v2/rate-limits/{id}
     datadog_agentless_scanning_aws_scan_options: /api/v2/agentless_scanning/accounts/aws/{account_id}
     datadog_agentless_scanning_azure_scan_options: /api/v2/agentless_scanning/accounts/azure/{subscription_id}
     datadog_agentless_scanning_gcp_scan_options: /api/v2/agentless_scanning/accounts/gcp/{project_id}
@@ -194,6 +196,8 @@ overrides:
     /api/v2/dashboard/{dashboard_id}/shared/secure-embed/{token}: attributes/token
   # Live runs (HFL-618): fields a read never returns.
   writeOnly:
+    # The budget accepts track_existing as a write option and omits it on read.
+    /api/v2/budgets/{id}: [attributes.track_existing]
     # Credentials a read never answers (the provider's sensitive attributes).
     /api/v1/integration/azure: [client_secret]
     /api/v1/integration/gcp: [private_key, private_key_id]
@@ -211,6 +215,9 @@ overrides:
     # Written as attributes.ccm_config.data_export_configs, read back as attributes.data_export_configs.
     /api/v2/integration/aws/accounts/{aws_account_config_id}/ccm_config: [attributes.ccm_config]
   createOnly:
+    # The budget update can change its limit and enforcement, but has no scope or window fields.
+    /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]
+    /api/v2/rate-limits/{id}: [attributes.selector]
     # UpdateRUMOperationStrongLink takes the status only.
     /api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}: [attributes.application_id, attributes.feature_id, attributes.operation_id, attributes.operation_name, attributes.tags]
     # The provider replaces a GCP STS account whose client_email changes.

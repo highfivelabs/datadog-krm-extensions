@@ -1,0 +1,48 @@
+{
+  "summary": "Manage Datadog AI Gateway budgets and rate limits from Kubernetes.",
+  "questions": [],
+  "primer": {
+    "question": "How do operators manage the two AI Gateway limit types from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Manage an existing AI Gateway deployment",
+        "teams": ["Platform operators"],
+        "resources": ["AiGatewayBudget", "AiGatewayRateLimit", "Datadog manager ClusterRole"],
+        "decided": ["Budget and rate limit objects use their existing Datadog REST endpoints.", "The manager watches these Kubernetes resources and writes their reconciliation status."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep budgets and rate limits as separate kinds",
+      "rationale": "Datadog stores spend budgets and per-minute rate limits as separate resources. Each kind keeps the create and update fields of its respective API.",
+      "example": "An operator sets a monthly budget and separately configures a rate limit of 600 requests per minute. Changing the rate limit does not update the budget.",
+      "eli5": "One object controls spending. The other controls how fast requests can arrive.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: ai.datadog.hfl.dev/v1alpha1\nkind: AiGatewayRateLimit\nmetadata:\n  name: gateway-request-limit\nspec:\n  attributes:\n    name: Gateway request limit\n    mode: ALERT\n    requests_per_minute: 600"
+        }
+      ]
+    },
+    {
+      "title": "Scope Kubernetes access to both limit resources",
+      "rationale": "The manager needs to watch each kind and update status and finalizers to reconcile and remove Datadog objects.",
+      "example": "The manager can patch an AiGatewayBudget status to publish whether the budget was reconciled.",
+      "eli5": "Kubernetes lets the manager look after these two kinds and report whether each limit is active.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiGroups: [ai.datadog.hfl.dev]\nresources: [aigatewaybudgets/status, aigatewayratelimits/status]\nverbs: [get, update, patch]"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "A budget or rate limit can affect gateway traffic. The samples use notification or alert modes. Rehearsals use a synthetic Datadog API.",
+    "The manager uses the existing Datadog Connection and named Secret access. New Kubernetes rules name only the two resources and their status and finalizers."
+  ]
+}

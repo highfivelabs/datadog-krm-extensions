@@ -7,6 +7,8 @@ resources:
 - agentless.datadog.hfl.dev_agentlessscanningawsscanoptionses.yaml
 - agentless.datadog.hfl.dev_agentlessscanningazurescanoptionses.yaml
 - agentless.datadog.hfl.dev_agentlessscanninggcpscanoptionses.yaml
+- ai.datadog.hfl.dev_aigatewaybudgets.yaml
+- ai.datadog.hfl.dev_aigatewayratelimits.yaml
 - api.datadog.hfl.dev_apikeys.yaml
 - apm.datadog.hfl.dev_apmretentionfilterorders.yaml
 - apm.datadog.hfl.dev_apmretentionfilters.yaml

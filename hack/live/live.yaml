@@ -981,3 +981,17 @@ kinds:
   spec: {datastore_id: "{{var:itemStore}}", item_key: "{{name}}", value: {id: "{{name}}", note: first}}
   change: {value: {id: "{{name}}", note: second}}
   noDrift: the value is a free-form object; the update step covers it
+
+- kind: AiGatewayBudget
+  skip: needs an account with AI Gateway and an isolated budget scope
+  spec: {type: budgets, attributes: {name: "{{name}}", capacity_microcents: 100000000, window_policy: MONTHLY, enforcement: NOTIFY}}
+  change: {type: budgets, attributes: {name: "{{name}}", capacity_microcents: 120000000, window_policy: MONTHLY, enforcement: NOTIFY}}
+  drift: {name: "{{name}}", capacity_microcents: 130000000, enforcement: NOTIFY}
+  driftFull: true
+  driftOmit: [window_policy]
+- kind: AiGatewayRateLimit
+  skip: needs an account with AI Gateway and an isolated rate limit scope
+  spec: {type: rate-limits, attributes: {name: "{{name}}", requests_per_minute: 600, mode: ALERT}}
+  change: {type: rate-limits, attributes: {name: "{{name}}", requests_per_minute: 800, mode: ALERT}}
+  drift: {name: "{{name}}", requests_per_minute: 1000, mode: ALERT}
+  driftFull: true

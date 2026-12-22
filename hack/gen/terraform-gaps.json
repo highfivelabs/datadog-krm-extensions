@@ -3,8 +3,10 @@
   "tf_version": "4.30.0",
   "downloads": 630210450,
   "rank": 17,
-  "total": 179,
+  "total": 181,
   "additions_since_tf_version": {
+   "datadog_ai_gateway_budget": "4.31.0",
+   "datadog_ai_gateway_rate_limit": "4.31.0",
    "datadog_historical_metrics_configuration": "4.34.0"
   },
   "covered_by_operators": [
@@ -20,6 +22,8 @@
    "datadog_agentless_scanning_aws_scan_options",
    "datadog_agentless_scanning_azure_scan_options",
    "datadog_agentless_scanning_gcp_scan_options",
+   "datadog_ai_gateway_budget",
+   "datadog_ai_gateway_rate_limit",
    "datadog_api_key",
    "datadog_apm_retention_filter",
    "datadog_apm_retention_filter_order",

@@ -9,7 +9,7 @@ apm,2,0,2,100.0
 app-builder,1,0,1,100.0
 application_key,1,0,0,0.0
 authn_mappings,1,0,1,100.0
-budgets,1,0,0,0.0
+budgets,1,0,1,100.0
 cases,3,0,0,0.0
 ci,1,0,0,0.0
 cloud_security_management,2,0,2,100.0
@@ -55,7 +55,7 @@ personal_access_tokens,1,0,0,0.0
 policies,1,0,0,0.0
 powerpacks,1,0,1,100.0
 providers,2,0,0,0.0
-rate-limits,1,0,0,0.0
+rate-limits,1,0,1,100.0
 reference-tables,2,0,1,50.0
 remote_config,6,0,4,66.7
 reporting,1,0,0,0.0

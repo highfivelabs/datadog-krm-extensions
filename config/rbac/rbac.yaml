@@ -384,6 +384,33 @@ rules:
   verbs:
   - update
 - apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets
+  - aigatewayratelimits
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets/status
+  - aigatewayratelimits/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets/finalizers
+  - aigatewayratelimits/finalizers
+  verbs:
+  - update
+- apiGroups:
   - core.datadog.hfl.dev
   resources:
   - connections
