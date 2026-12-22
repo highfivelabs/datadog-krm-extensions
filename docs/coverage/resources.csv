@@ -46,7 +46,7 @@ apm,/api/v2/apm/config/metrics/{metric_id},crud,datadog_spans_metric,,SpansMetri
 apm,/api/v2/apm/config/retention-filters/{filter_id},crud,datadog_apm_retention_filter,,ApmRetentionFilter
 app-builder,/api/v2/app-builder/apps/{app_id},crud,datadog_app_builder_app,,AppBuilderApp
 authn_mappings,/api/v2/authn_mappings/{authn_mapping_id},crud,datadog_authn_mapping,,AuthnMapping
-budgets,/api/v2/budgets/{id},crud,,,
+budgets,/api/v2/budgets/{id},crud,datadog_ai_gateway_budget,,AiGatewayBudget
 cases,/api/v2/cases/projects/{project_id},crud,,,
 cases,/api/v2/cases/projects/{project_id}/rules/{rule_id},crud,,,
 cases,/api/v2/cases/views/{view_id},crud,,,
@@ -171,7 +171,7 @@ policies,/api/v2/policies/{inbound},crud,,,
 powerpacks,/api/v2/powerpacks/{powerpack_id},crud,datadog_powerpack;datadog_powerpack_v2,,Powerpack
 providers,/api/v2/providers/{id},crud,,,
 providers,/api/v2/providers/{provider_id}/models/{canonical}/pricing,upsert,,,
-rate-limits,/api/v2/rate-limits/{id},crud,,,
+rate-limits,/api/v2/rate-limits/{id},crud,datadog_ai_gateway_rate_limit,,AiGatewayRateLimit
 reference-tables,/api/v2/reference-tables/tables/{id},crud,datadog_reference_table,,ReferenceTable
 reference-tables,/api/v2/reference-tables/tables/{id}/rows,upsert,,,
 remote_config,/api/v2/remote_config/products/asm/waf/custom_rules/{custom_rule_id},crud,datadog_appsec_waf_custom_rule,,AppsecWafCustomRule

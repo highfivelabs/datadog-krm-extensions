@@ -165,6 +165,79 @@ kinds:
     type: gcp_scan_options
     id: example-id
   readiness: fake
+- kind: AiGatewayBudget
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewaybudgets
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/budgets
+  read:
+    method: GET
+    path: /api/v2/budgets/{id}
+  update:
+    method: PATCH
+    path: /api/v2/budgets/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/budgets/{id}
+  id:
+    param: id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.track_existing
+  createOnly:
+  - attributes.selector
+  - attributes.tags
+  - attributes.team_id
+  - attributes.user_id
+  - attributes.window_policy
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_ai_gateway_budget
+  sample:
+    type: budgets
+    attributes:
+      name: Coding agents
+      capacity_microcents: 100000000
+      window_policy: MONTHLY
+      enforcement: BLOCK
+  readiness: fake
+- kind: AiGatewayRateLimit
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewayratelimits
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/rate-limits
+  read:
+    method: GET
+    path: /api/v2/rate-limits/{id}
+  update:
+    method: PATCH
+    path: /api/v2/rate-limits/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/rate-limits/{id}
+  id:
+    param: id
+    from: id
+  updateID: id
+  createOnly:
+  - attributes.selector
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_ai_gateway_rate_limit
+  sample:
+    type: rate-limits
+    attributes:
+      name: Default rate limit
+  readiness: fake
 - kind: ApiKey
   group: api.datadog.hfl.dev
   version: v1alpha1

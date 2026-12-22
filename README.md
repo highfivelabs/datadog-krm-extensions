@@ -62,6 +62,14 @@ secret values) go in a Kubernetes Secret, not the spec:
 To run only some API groups, install those groups' CRDs from `config/crds`
 and pass `--groups` to the manager.
 
+## AI Gateway limits
+
+`AiGatewayBudget` sets spending capacity in microcents over a time window.
+`AiGatewayRateLimit` sets per-minute request, token or spend limits. Supply
+at least one limit in its attributes. Use notification or alert mode to
+get a signal before enabling blocking or enforcement. Scope and window
+fields that Datadog accepts only on create require a new budget to change.
+
 ## Kinds
 
 | Kind | Terraform equivalent | Shape | Read |
@@ -71,6 +79,8 @@ and pass `--groups` to the manager.
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningAwsScanOptions` | `datadog_agentless_scanning_aws_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/aws/{account_id}` |
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningAzureScanOptions` | `datadog_agentless_scanning_azure_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/azure/{subscription_id}` |
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningGcpScanOptions` | `datadog_agentless_scanning_gcp_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/gcp/{project_id}` |
+| `ai.datadog.hfl.dev/v1alpha1` `AiGatewayBudget` | `datadog_ai_gateway_budget` | crud | `GET /api/v2/budgets/{id}` |
+| `ai.datadog.hfl.dev/v1alpha1` `AiGatewayRateLimit` | `datadog_ai_gateway_rate_limit` | crud | `GET /api/v2/rate-limits/{id}` |
 | `api.datadog.hfl.dev/v1alpha1` `ApiKey` | `datadog_api_key` | crud | `GET /api/v1/api_key/{key}` |
 | `apm.datadog.hfl.dev/v1alpha1` `ApmRetentionFilter` | `datadog_apm_retention_filter` | crud | `GET /api/v2/apm/config/retention-filters/{filter_id}` |
 | `apm.datadog.hfl.dev/v1alpha1` `ApmRetentionFilterOrder` | `datadog_apm_retention_filter_order` | settings | `GET /api/v2/apm/config/retention-filters` |
@@ -255,7 +265,7 @@ whose body names it.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-2 of the 174 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 176 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
