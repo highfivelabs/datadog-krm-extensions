@@ -49,13 +49,16 @@ spec:
             type: object
             properties:
               attributes:
+                description: Attributes for creating an org group.
                 type: object
                 properties:
                   name:
+                    description: The name of the org group.
                     type: string
                 required:
                 - name
               type:
+                description: Org groups resource type.
                 type: string
                 enum:
                 - org_groups
