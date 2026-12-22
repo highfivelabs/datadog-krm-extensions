@@ -1137,6 +1137,33 @@ kinds:
     detectionType: example-detection-type
     type: governance_control
   readiness: fake
+- kind: MetricHistoricalConfiguration
+  group: metric.datadog.hfl.dev
+  version: v1alpha1
+  plural: metrichistoricalconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/metrics/historical-metrics-configurations
+  read:
+    method: GET
+    path: /api/v2/metrics/historical-metrics-configurations/{metric_name}
+  delete:
+    method: DELETE
+    path: /api/v2/metrics/historical-metrics-configurations/{metric_name}
+  id:
+    param: metric_name
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_historical_metrics_configuration
+  sample:
+    id: dd.test.metric
+    type: historical_metrics_configurations
+  serverFields:
+    attributes: {}
+  readiness: fake
 - kind: IncidentNotificationRule
   group: incident.datadog.hfl.dev
   version: v1alpha1

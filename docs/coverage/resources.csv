@@ -143,7 +143,7 @@ logs,/api/v2/logs/config/metrics/{metric_id},crud,datadog_logs_metric,,LogsMetri
 logs,/api/v2/logs/config/restriction_queries/{restriction_query_id},crud,datadog_logs_restriction_query,,LogsRestrictionQuery
 logs,/api/v2/logs/config/restriction_queries/{restriction_query_id}/roles,upsert,,,
 metrics,/api/v2/metrics/derived-metrics/{metric_name},crud,datadog_derived_metric,,DerivedMetric
-metrics,/api/v2/metrics/historical-metrics-configurations/{metric_name},crud,,,
+metrics,/api/v2/metrics/historical-metrics-configurations/{metric_name},crud,datadog_historical_metrics_configuration,,MetricHistoricalConfiguration
 metrics,/api/v2/metrics/tag-indexing-rules/{id},crud,datadog_tag_indexing_rule,,TagIndexingRule
 metrics,/api/v2/metrics/{metric_name}/tag-indexing-rule-exemptions,upsert,datadog_tag_indexing_rule_exemption,,TagIndexingRuleExemption
 metrics,/api/v2/metrics/{metric_name}/tags,upsert,datadog_metric_tag_configuration,,MetricTagConfiguration
