@@ -2529,6 +2529,88 @@ kinds:
         sources: []
         destinations: []
   readiness: fake
+- kind: OidcIdentityMapping
+  group: oidc.datadog.hfl.dev
+  version: v1alpha1
+  plural: oidcidentitymappings
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/wif/oidc/persona_mapping
+  read:
+    method: GET
+    path: /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}
+  delete:
+    method: DELETE
+    path: /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}
+  id:
+    param: persona_mapping_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_oidc_identity_mapping
+  sample:
+    type: custom_oidc_identity_mapping
+    attributes:
+      provider_id: 00000000-0000-0000-0000-000000000002
+      account_uuid: 00000000-0000-0000-0000-000000000003
+  readiness: fake
+- kind: OidcIntakeMapping
+  group: oidc.datadog.hfl.dev
+  version: v1alpha1
+  plural: oidcintakemappings
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/wif/oidc/intake_mapping
+  read:
+    method: GET
+    path: /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}
+  delete:
+    method: DELETE
+    path: /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}
+  id:
+    param: intake_mapping_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_oidc_intake_mapping
+  sample:
+    type: custom_oidc_intake_mapping
+    attributes:
+      provider_id: 00000000-0000-0000-0000-000000000002
+  readiness: fake
+- kind: OidcProvider
+  group: oidc.datadog.hfl.dev
+  version: v1alpha1
+  plural: oidcproviders
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/wif/oidc/provider
+  read:
+    method: GET
+    path: /api/v2/wif/oidc/provider/{provider_id}
+  delete:
+    method: DELETE
+    path: /api/v2/wif/oidc/provider/{provider_id}
+  id:
+    param: provider_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform:
+  - datadog_oidc_provider
+  sample:
+    type: custom_oidc_provider_config
+    attributes:
+      provider_name: example-cluster
+      discovery_type: oidc_discovery
+      issuer_url: https://issuer.example.com
+      audiences: []
+  readiness: fake
 - kind: OnCallEscalationPolicy
   group: on.datadog.hfl.dev
   version: v1alpha1

@@ -1,0 +1,48 @@
+{
+  "summary": "Manage Datadog custom OIDC issuers and their identity and intake mappings from Kubernetes.",
+  "questions": [],
+  "primer": {
+    "question": "How do Kubernetes operators declare which workloads can use a Datadog identity or ingest telemetry?",
+    "use_cases": [
+      {
+        "name": "Use an existing OIDC issuer with Datadog workloads",
+        "teams": ["Platform operators"],
+        "resources": ["OidcProvider", "OidcIdentityMapping", "OidcIntakeMapping", "Datadog manager ClusterRole"],
+        "decided": ["The provider records an issuer and audiences.", "The identity mapping associates matching claims with a Datadog account. The intake mapping authorizes matching claims for intake.", "The manager's Kubernetes permissions identify the three kinds and their subresources."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep issuer, identity and intake configuration separate",
+      "rationale": "Datadog exposes three distinct resource lifecycles. Each mapping identifies a registered provider and limits federation to its own matching claims.",
+      "example": "An operator registers a cluster issuer and maps the exact subject of a metrics collector to an intake mapping. A separate exact subject can be mapped to a Datadog service account through an identity mapping.",
+      "eli5": "The provider says who issues identity tokens. Each mapping says which workload tokens get one specific kind of access.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: oidc.datadog.hfl.dev/v1alpha1\nkind: OidcIntakeMapping\nmetadata:\n  name: collector-intake\nspec:\n  attributes:\n    claim_matchers:\n    - claim: sub\n      mode: exact\n      values: ['system:serviceaccount:monitoring:example-agent']\n  fieldRefs:\n    attributes.provider_id:\n      kind: OidcProvider\n      name: cluster-issuer"
+        }
+      ]
+    },
+    {
+      "title": "Grant reconciliation permissions on the new kinds",
+      "rationale": "The manager watches the resources, writes reconciliation status and updates finalizers for teardown.",
+      "example": "The manager can update an OidcIntakeMapping finalizer in the oidc.datadog.hfl.dev group when Datadog confirms deletion.",
+      "eli5": "Kubernetes lets the manager watch these objects and record when it has finished taking them down.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiGroups: [oidc.datadog.hfl.dev]\nresources: [oidcidentitymappings/finalizers, oidcintakemappings/finalizers, oidcproviders/finalizers]\nverbs: [update]"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Claim matchers govern which workloads can federate. The examples match an exact subject and use synthetic audiences and accounts. The real Datadog API requires an isolated test organization and issuer.",
+    "The manager uses the existing Connection and existing named Secret access. The new ClusterRole rules scope permissions to the OIDC resources, statuses and finalizers."
+  ]
+}

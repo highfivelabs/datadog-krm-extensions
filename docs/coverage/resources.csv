@@ -251,6 +251,7 @@ wif,/api/v2/wif/aws/intake_mapping/{intake_mapping_id},crud,datadog_aws_wif_inta
 wif,/api/v2/wif/aws/persona_mapping/{persona_mapping_id},crud,datadog_aws_wif_identity_mapping,,AwsWifIdentityMapping
 wif,/api/v2/wif/github/intake_mapping/{intake_mapping_id},crud,datadog_github_oidc_intake_mapping,,GithubOidcIntakeMapping
 wif,/api/v2/wif/github/persona_mapping/{persona_mapping_id},crud,datadog_github_oidc_identity_mapping,,GithubOidcIdentityMapping
-wif,/api/v2/wif/oidc/persona_mapping/{persona_mapping_id},crud,,,
-wif,/api/v2/wif/oidc/provider/{provider_id},crud,,,
+wif,/api/v2/wif/oidc/intake_mapping/{intake_mapping_id},crud,datadog_oidc_intake_mapping,,OidcIntakeMapping
+wif,/api/v2/wif/oidc/persona_mapping/{persona_mapping_id},crud,datadog_oidc_identity_mapping,,OidcIdentityMapping
+wif,/api/v2/wif/oidc/provider/{provider_id},crud,datadog_oidc_provider,,OidcProvider
 workflows,/api/v2/workflows/{workflow_id},crud,datadog_workflow_automation,,WorkflowAutomation

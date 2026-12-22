@@ -27,6 +27,7 @@ specs:
 - file: supplement/organization-settings.yaml
 - file: supplement/service-accounts.yaml
 - file: supplement/pagerduty-integration.yaml
+- file: supplement/oidc-intake-mapping.yaml
 envelope:
   response:
   - data
@@ -57,6 +58,9 @@ overrides:
     datadog_aws_wif_identity_mapping: /api/v2/wif/aws/persona_mapping/{persona_mapping_id}
     datadog_github_oidc_identity_mapping: /api/v2/wif/github/persona_mapping/{persona_mapping_id}
     datadog_github_oidc_intake_mapping: /api/v2/wif/github/intake_mapping/{intake_mapping_id}
+    datadog_oidc_identity_mapping: /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}
+    datadog_oidc_intake_mapping: /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}
+    datadog_oidc_provider: /api/v2/wif/oidc/provider/{provider_id}
     datadog_csm_threats_agent_rule: /api/v2/remote_config/products/cws/agent_rules/{agent_rule_id}
     # Deprecated by the provider in favour of datadog_csm_threats_agent_rule; the old
     # cloud_workload_security agent rule API is read-only in the spec now.
