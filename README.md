@@ -70,6 +70,17 @@ at least one limit in its attributes. Use notification or alert mode to
 get a signal before enabling blocking or enforcement. Scope and window
 fields that Datadog accepts only on create require a new budget to change.
 
+## Custom OIDC federation
+
+`OidcProvider` registers an issuer and its accepted audiences.
+`OidcIdentityMapping` binds matching claims to a Datadog account, while
+`OidcIntakeMapping` grants matching workloads access to intake. Set
+`attributes.provider_id` on a mapping or resolve it through
+`spec.fieldRefs["attributes.provider_id"]` from an `OidcProvider`. Use
+exact claim matchers for individual workloads. Datadog's API creates,
+reads and deletes these resources. A configuration change requires
+deliberate replacement of the affected object.
+
 ## Kinds
 
 | Kind | Terraform equivalent | Shape | Read |
@@ -162,6 +173,9 @@ fields that Datadog accepts only on create require a new budget to change.
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorConfigPolicy` | `datadog_monitor_config_policy` | crud | `GET /api/v2/monitor/policy/{policy_id}` |
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorNotificationRule` | `datadog_monitor_notification_rule` | crud | `GET /api/v2/monitor/notification_rule/{rule_id}` |
 | `observability.datadog.hfl.dev/v1alpha1` `ObservabilityPipeline` | `datadog_observability_pipeline` | crud | `GET /api/v2/obs-pipelines/pipelines/{pipeline_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcIdentityMapping` | `datadog_oidc_identity_mapping` | crud | `GET /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcIntakeMapping` | `datadog_oidc_intake_mapping` | crud | `GET /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcProvider` | `datadog_oidc_provider` | crud | `GET /api/v2/wif/oidc/provider/{provider_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallEscalationPolicy` | `datadog_on_call_escalation_policy` | crud | `GET /api/v2/on-call/escalation-policies/{policy_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallSchedule` | `datadog_on_call_schedule` | crud | `GET /api/v2/on-call/schedules/{schedule_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallTeamRoutingRules` | `datadog_on_call_team_routing_rules` | settings | `GET /api/v2/on-call/teams/{team_id}/routing-rules` |
@@ -265,7 +279,7 @@ whose body names it.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-2 of the 176 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 179 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

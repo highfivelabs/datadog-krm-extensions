@@ -92,6 +92,9 @@ resources:
 - monitor.datadog.hfl.dev_monitornotificationrules.yaml
 - monitor.datadog.hfl.dev_monitors.yaml
 - observability.datadog.hfl.dev_observabilitypipelines.yaml
+- oidc.datadog.hfl.dev_oidcidentitymappings.yaml
+- oidc.datadog.hfl.dev_oidcintakemappings.yaml
+- oidc.datadog.hfl.dev_oidcproviders.yaml
 - on.datadog.hfl.dev_oncallescalationpolicies.yaml
 - on.datadog.hfl.dev_oncallschedules.yaml
 - on.datadog.hfl.dev_oncallteamroutingruleses.yaml

@@ -411,6 +411,36 @@ rules:
   verbs:
   - update
 - apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings
+  - oidcintakemappings
+  - oidcproviders
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings/status
+  - oidcintakemappings/status
+  - oidcproviders/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings/finalizers
+  - oidcintakemappings/finalizers
+  - oidcproviders/finalizers
+  verbs:
+  - update
+- apiGroups:
   - core.datadog.hfl.dev
   resources:
   - connections
