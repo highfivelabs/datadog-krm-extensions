@@ -78,6 +78,8 @@ spec:
                     type: string
                   provider_id:
                     type: string
+                required:
+                - provider_id
               type:
                 type: string
                 enum:
@@ -125,8 +127,6 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.attributes) || (has(self.fieldRefs) && 'attributes' in self.fieldRefs) || (has(self.secretRefs) && 'attributes' in self.secretRefs)
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
-            - rule: "!has(self.attributes) || has(self.attributes.provider_id) || (has(self.fieldRefs) && 'attributes.provider_id' in self.fieldRefs)"
-              message: spec.attributes.provider_id is required (or set it from spec.fieldRefs.attributes.provider_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

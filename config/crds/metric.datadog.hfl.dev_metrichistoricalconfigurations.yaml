@@ -49,8 +49,10 @@ spec:
             type: object
             properties:
               id:
+                description: The metric name, used as the resource ID.
                 type: string
               type:
+                description: The historical metrics configuration resource type.
                 type: string
                 enum:
                 - historical_metrics_configurations

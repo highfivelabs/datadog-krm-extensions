@@ -49,55 +49,71 @@ spec:
             type: object
             properties:
               attributes:
+                description: Attributes used to create an AI Gateway rate limit.
                 type: object
                 properties:
                   cost_microcents_per_minute:
+                    description: Maximum priced spend per rolling minute, in microcents of 1e-8 USD each. At most 10000000000000, that is $100,000. In `ENFORCE` mode, requests to a model with no pricing are rejected, because their cost can't be counted.
                     nullable: true
                     type: integer
                   input_tokens_per_minute:
+                    description: Maximum input tokens per rolling minute.
                     nullable: true
                     type: integer
                   mode:
+                    description: Action taken when request rate exceeds the limit.
                     type: string
                     enum:
                     - ALERT
                     - ENFORCE
                   name:
+                    description: Rate limit name. Must not be empty.
                     type: string
                   output_tokens_per_minute:
+                    description: Maximum output tokens per rolling minute.
                     nullable: true
                     type: integer
                   requests_per_minute:
+                    description: Maximum requests per rolling minute. At least one of `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, and `cost_microcents_per_minute` is required.
                     nullable: true
                     type: integer
                   selector:
+                    description: Dimension rules for a template rate limit, which gives each matched user, Team, or value its own allowance with the rule's limits. Can't be combined with user_id, team_id, or tags, and can't be changed after creation. Omit for a rule with one shared allowance.
                     nullable: true
                     type: array
                     items:
+                      description: One dimension rule in a template rate limit selector.
                       type: object
                       properties:
                         dim:
+                          description: "Dimension to match: user_id, team_id, model, provider, or tag:<key>. Reserved metadata tag keys are rejected."
                           type: string
                         per_value:
+                          description: Give each matched value its own allowance when true. Otherwise, matched values share the allowance within the other separated dimensions.
                           type: boolean
                           default: false
                         values:
+                          description: Allowed dimension values. Omit to match any value; with per_value true, a request must still carry the dimension to match. An explicit list must contain at least one value. Listed team_id values must be existing Teams without open membership.
                           type: array
                           items:
                             type: string
                       required:
                       - dim
                   tags:
+                    description: Optional scope tags, such as `provider`, `model`, `ml_app`, or custom dimensions. A request matches when it has all of these tags. The reserved metadata keys `name`, `budget_name`, and `span_filter` are rejected.
                     type: object
                     additionalProperties:
                       type: string
                   team_id:
+                    description: Optional UUID. Count only requests attributed to this Datadog Team.
                     type: string
                   user_id:
+                    description: Optional UUID. Count only this user's requests.
                     type: string
                 required:
                 - name
               type:
+                description: AI Gateway rate limit resource type.
                 type: string
                 enum:
                 - rate-limits

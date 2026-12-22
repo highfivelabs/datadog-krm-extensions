@@ -49,45 +49,59 @@ spec:
             type: object
             properties:
               attributes:
+                description: Attributes for creating a Custom OIDC provider.
                 type: object
                 properties:
                   audiences:
+                    description: Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
                     type: array
                     items:
                       type: string
                   discovery_type:
+                    description: How the signing keys are discovered.
                     type: string
                     enum:
                     - oidc_discovery
                     - direct_jwks
                   identity_claim_name:
+                    description: Claim used by legacy identity_pattern mappings and in identity logs.
                     type: string
                   issuer_url:
+                    description: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
                     type: string
                   jwks_url:
+                    description: HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
                     type: string
                   org_uuid_claim_name:
+                    description: Optional name of the token claim containing the Datadog organization UUID.
                     type: string
                   org_uuid_source:
+                    description: Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
                     type: string
                     enum:
                     - dd_org_uuid
                     - aud
                   provider_name:
+                    description: Name identifying the provider within the organization.
                     type: string
                   required_claims:
+                    description: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
                     type: array
                     items:
+                      description: Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.
                       type: object
                       properties:
                         claim:
+                          description: Name of the token claim.
                           type: string
                         mode:
+                          description: "Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported."
                           type: string
                           enum:
                           - exact
                           - glob
                         values:
+                          description: Accepted values for this claim. Each value is limited to 500 UTF-8 bytes when creating the resource.
                           type: array
                           items:
                             type: string
@@ -100,6 +114,7 @@ spec:
                 - issuer_url
                 - provider_name
               type:
+                description: Resource type.
                 type: string
                 enum:
                 - custom_oidc_provider_config
