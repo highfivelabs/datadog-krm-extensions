@@ -43,7 +43,47 @@ envelope:
 # configurations): one hand-written file each in kinds/, citing its sources.
 handwritten:
   dir: kinds
+describe:
+  AiGatewayPolicy:
+    spec.inbound: The inbound request pattern the policy routes, which names it.
+    "spec.tiers[].targets[].id": A saved target's ID, to keep that target when the policy is replaced.
+    "spec.tiers[].targets[].provider": The provider's slug.
+  CiGithubAccount:
+    spec.attributes.account: The GitHub organization or user, as Datadog's GitHub App lists it.
+    spec.attributes.enabled: Whether CI Visibility is on for the account.
+  CostTagDescription:
+    spec.tag_key: The tag key described.
+    spec.cloud: The cloud provider the description is for (aws, azure, gcp).
+    spec.description: What the tag key means.
+  Form:
+    spec.version.data_definition: The questions, as a JSON schema.
+    spec.version.ui_definition: "How the questions are shown: ui:order and ui:theme."
+  LlmObsPatternsConfig:
+    spec.evp_query: The query that picks the spans to sample.
+  OauthClientScopesRestriction:
+    spec.client_uuid: The OAuth2 client's UUID.
+  StaticAnalysisAiRule:
+    spec.ruleset_name: The StaticAnalysisAiRuleset the rule is in.
+    spec.name: The rule's name, which is its ID.
+    spec.last_revision: The rule as its newest revision has it. A change adds a revision.
+    spec.last_revision.content: The rule's prompt.
+  StaticAnalysisAiRuleset:
+    spec.name: The ruleset's name, which is its ID.
+  StaticAnalysisCustomRule:
+    spec.ruleset_name: The StaticAnalysisCustomRuleset the rule is in.
+    spec.name: The rule's name, which is its ID.
+    spec.last_revision: The rule as its newest revision has it. A change adds a revision.
+    spec.last_revision.language: The language the rule reads, in capitals (PYTHON).
+  StaticAnalysisCustomRuleset:
+    spec.name: The ruleset's name, which is its ID.
+  FeatureFlagSavedFilter:
+    spec.attributes.last_updated_at: Leave unset. A time kept here is refused as stale once the filter changes.
 overrides:
+  # Datadog answers a set of tags in its own order.
+  compare:
+    /api/v1/tags/hosts/{host_name}: {tags: unordered}
+    /api/v2/ndm/tags/devices/{device_id}: {attributes.tags: unordered}
+    /api/v2/ndm/tags/interfaces/{interface_id}: {attributes.tags: unordered}
   apiKinds:
     /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}: IntegrationTemporalCloudAccount
     /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}: IntegrationGoogleChatHandle
@@ -93,7 +133,26 @@ overrides:
     /api/v2/security/vulnerabilities/notification_rules/{id}: SecurityVulnerabilityNotificationRule
     /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}: SecurityMonitoringIntegrationConfig
     /api/v2/security_monitoring/datasets/{dataset_id}: SecurityMonitoringDataset
+    /api/v1/tags/hosts/{host_name}: HostTagSet
+    /api/v2/experiments/{experiment_id}: Experiment
+    /api/v2/experiments/{experiment_id}/analysis-plan: ExperimentAnalysisPlan
+    /api/v2/feature-flags/saved-filters/{saved_filter_id}: FeatureFlagSavedFilter
+    /api/v2/governance/control/{detection_type}/notification_settings: GovernanceControlNotificationSettings
+    /api/v2/governance/notification_settings: GovernanceNotificationSettings
+    /api/v2/ndm/tags/devices/{device_id}: NdmDeviceTagSet
+    /api/v2/ndm/tags/interfaces/{interface_id}: NdmInterfaceTagSet
   apiSamples:
+    /api/v1/tags/hosts/{host_name}: {host: example-host-name, tags: ["env:prod", "team:checkout"]}
+    /api/v2/ndm/tags/devices/{device_id}: {type: tags, attributes: {tags: ["site:chicago", "team:network"]}}
+    /api/v2/ndm/tags/interfaces/{interface_id}: {type: tags, attributes: {tags: ["role:uplink"]}}
+    /api/v2/feature-flags/saved-filters/{saved_filter_id}:
+      attributes: {name: beta-users, targeting_rules: [{conditions: [{attribute: plan, operator: ONE_OF, value: [beta]}]}]}
+    /api/v2/governance/notification_settings:
+      attributes: {assignment_notifications_enabled: true}
+    /api/v2/governance/control/{detection_type}/notification_settings:
+      attributes: {event_settings: [{event_type: detection_created, enabled: true, targets: [{type: slack, handle: "#governance"}]}]}
+    /api/v2/experiments/{experiment_id}/analysis-plan:
+      attributes: {confidence_level: 0.95, confidence_interval_method: Sequential}
     /api/v2/integration/jira/issue-templates/{issue_template_id}:
       type: jira-issue-template
       attributes: {name: incident-ticket, project_id: "10001", issue_type_id: "10002", jira-account: {id: 80f16d40-1fba-486e-b1fc-983e6ca19bec}, fields: {}}
@@ -272,7 +331,14 @@ overrides:
     delete: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
     deleteMethod: delete
     list: data
+  # Tags set by a person or through the API ("user"), never those an
+  # integration or the Agent reports for the host.
+  updateQuery:
+    /api/v1/tags/hosts/{host_name}: {source: user}
+  deleteQuery:
+    /api/v1/tags/hosts/{host_name}: {source: user}
   readQuery:
+    /api/v1/tags/hosts/{host_name}: {source: user}
     # The operation's links only, 200 a page (the most it answers).
     /api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}: {operation_id: "{attributes.operation_id}", "page[limit]": 200}
     # 10 users a page unless asked; the link is looked for on every page.
@@ -292,6 +358,11 @@ overrides:
     /api/v2/dashboard/{dashboard_id}/shared/secure-embed/{token}: attributes/token
   # Live runs (HFL-618): fields a read never returns.
   writeOnly:
+    # Not a setting: the time of an earlier read, checked against the filter's
+    # own (updated_at in the read).
+    /api/v2/feature-flags/saved-filters/{saved_filter_id}: [attributes.last_updated_at]
+    # An option of the write that the read never answers.
+    /api/v2/experiments/{experiment_id}: [attributes.datadog_flag_configuration.reset_on_feature_flag_change]
     # The budget accepts track_existing as a write option and omits it on read.
     /api/v2/budgets/{id}: [attributes.track_existing]
     # Credentials a read never answers (the provider's sensitive attributes).
@@ -335,6 +406,8 @@ overrides:
     # A recurring slot's end is written as end and read as until.
     /api/v2/synthetics/downtimes/{downtime_id}: [attributes.timeSlots]
   createOnly:
+    # The update has no protocol.
+    /api/v2/experiments/{experiment_id}: [attributes.protocol_id]
     # The budget update can change its limit and enforcement, but has no scope or window fields.
     /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]
     /api/v2/rate-limits/{id}: [attributes.selector]

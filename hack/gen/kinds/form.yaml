@@ -1,0 +1,81 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml CreateAndPublishForm, GetForm, UpdateForm,
+# UpsertAndPublishFormVersion and DeleteForm. The create publishes the form, as
+# a draft takes no submissions. Its name and description change by one call,
+# its questions (version) by another that publishes a new version and takes the
+# etag of the version it replaces. Laid out as GetForm answers it.
+kind: Form
+group: form
+shape: crud
+envelope: data/attributes
+compareReturnedOnly: true
+fields:
+  name: {type: string}
+  description: {type: string}
+  anonymous: {type: boolean}
+  idp_survey: {type: boolean}
+  single_response: {type: boolean}
+  version:
+    type: object
+    required: [data_definition, ui_definition]
+    properties:
+      data_definition:
+        type: object
+        properties:
+          type: {type: string, enum: [object]}
+          title: {type: string}
+          description: {type: string}
+          required: {type: array, items: {type: string}}
+          properties: {type: object, additionalProperties: true}
+      ui_definition:
+        type: object
+        additionalProperties: true
+required: [name, version]
+createOnly: [anonymous, idp_survey, single_response]
+id: data/id
+protect: Datadog also tries to delete the datastore that holds the form's responses.
+serverFields: {active: true, org_id: 1}
+sample:
+  name: Feedback
+  description: How did we do?
+  anonymous: false
+  version:
+    data_definition: {type: object, title: Feedback, required: [rating], properties: {rating: {type: string, title: Rating}}}
+    ui_definition: {"ui:order": [rating]}
+create:
+  method: POST
+  path: /api/v2/forms/create_and_publish
+  request:
+    data:
+      type: forms
+      attributes:
+        name: "{name}"
+        description: "{description}"
+        anonymous: "{anonymous}"
+        idp_survey: "{idp_survey}"
+        single_response: "{single_response}"
+        data_definition: "{version.data_definition}"
+        ui_definition: "{version.ui_definition}"
+read:
+  method: GET
+  path: /api/v2/forms/{id}
+update:
+  method: PATCH
+  path: /api/v2/forms/{id}
+  request: {data: {type: forms, id: "{id}", attributes: {form_update: {name: "{name}", description: "{description}"}}}}
+actions:
+- fields: [version]
+  calls:
+  - method: POST
+    path: /api/v2/forms/{id}/versions/upsert_and_publish
+    request:
+      data:
+        type: form_versions
+        attributes:
+          data_definition: "{version.data_definition}"
+          ui_definition: "{version.ui_definition}"
+          upsert_params: {etag: "{current.version.etag}"}
+delete:
+  method: DELETE
+  path: /api/v2/forms/{id}

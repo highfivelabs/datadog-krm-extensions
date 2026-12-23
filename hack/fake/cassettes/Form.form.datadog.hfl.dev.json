@@ -1,0 +1,105 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/forms/create_and_publish",
+      "body": "{\"data\":{\"attributes\":{\"anonymous\":false,\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"description\":\"How did we do?\",\"name\":\"Feedback\",\"ui_definition\":{\"ui:order\":[\"rating\"]}},\"type\":\"forms\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"How did we do?\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"How did we do?\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"How did we do?\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/forms/270000154",
+      "body": "{\"data\":{\"attributes\":{\"form_update\":{\"description\":\"changed-description\",\"name\":\"Feedback\"}},\"id\":\"270000154\",\"type\":\"forms\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"changed-description\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"changed-description\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/forms/270000154",
+      "body": "{\"data\":{\"attributes\":{\"form_update\":{\"description\":\"hfl-live-drift\"}},\"id\":\"270000154\",\"type\":\"forms\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"hfl-live-drift\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"hfl-live-drift\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/forms/270000154",
+      "body": "{\"data\":{\"attributes\":{\"form_update\":{\"description\":\"changed-description\",\"name\":\"Feedback\"}},\"id\":\"270000154\",\"type\":\"forms\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"changed-description\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"active\":true,\"anonymous\":false,\"data\":{\"id\":270000154},\"description\":\"changed-description\",\"id\":\"270000154\",\"name\":\"Feedback\",\"org_id\":1,\"version\":{\"data_definition\":{\"properties\":{\"rating\":{\"title\":\"Rating\",\"type\":\"string\"}},\"required\":[\"rating\"],\"title\":\"Feedback\",\"type\":\"object\"},\"ui_definition\":{\"ui:order\":[\"rating\"]}}}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/forms/270000154",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/forms/270000154",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

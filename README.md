@@ -5,8 +5,8 @@ Kubernetes kinds for the Datadog configuration that Terraform's
 
 By the numbers: `DataDog/datadog` is the #17 Terraform provider by downloads
 (630,210,450); version 4.30.0 has 178 resources. Operators
-cover 5. This repository adds **220 kinds**: 172 standing in for
-**177 more** (counting those added on the provider's main since), plus 48 for API
+cover 5. This repository adds **238 kinds**: 172 standing in for
+**177 more** (counting those added on the provider's main since), plus 66 for API
 resources without a Terraform type. Each is listed below.
 
 **Readiness: most kinds are proven against a fake Datadog API only.** Every kind passes
@@ -87,7 +87,7 @@ deliberate replacement of the affected object.
 
 ## Kinds without a Terraform type
 
-48 kinds cover API resources Terraform has no type for (a dash in the table
+66 kinds cover API resources Terraform has no type for (a dash in the table
 below). Many of their APIs are marked unstable by Datadog and can change.
 What to know before using some of them:
 
@@ -104,7 +104,10 @@ What to know before using some of them:
   `IncidentRule`'s task and incident type, an `IntegrationJiraIssueTemplate`'s
   account, project and issue type, an `AiGatewayProvider`'s slug and
   connection, an `AiGatewayModelGroup`'s `bindings`, an `AppsecWafPolicy`'s
-  `basedOn`, and all of a `RumTeamOwnershipMapping`.
+  `basedOn`, a `Form`'s `anonymous`, `idp_survey` and `single_response`, an
+  `Experiment`'s `attributes.protocol_id`, the name of a
+  `StaticAnalysisCustomRuleset` or `StaticAnalysisAiRuleset`, and all of a
+  `RumTeamOwnershipMapping`.
 - **Fields an update requires though a create does not.** Set them from the
   start: `ScorecardCampaign` `status`; `DeploymentGateRule` `dry_run`;
   `AppsecWafPolicy` `isDefault`, `protectionPresets`, `rules` and `scope`.
@@ -114,9 +117,31 @@ What to know before using some of them:
   the object removes the link.
 - **Settings.** `IncidentGlobalConfiguration`, `CsmOwnershipConfiguration`,
   `AiGatewayGovernance`, `OrganizationConfigValue`, `SamlConfiguration`,
-  `CostAccountFilter`, `RumRemoteConfiguration`, `RumPermanentRetentionFilter`
-  and `LlmObsAnnotationLabelSchema` change something that already exists.
-  Deleting the object leaves it as it is.
+  `CostAccountFilter`, `RumRemoteConfiguration`, `RumPermanentRetentionFilter`,
+  `LlmObsAnnotationLabelSchema`, `ExperimentAnalysisPlan`,
+  `FeatureFlagSavedFilter`, `GovernanceNotificationSettings`,
+  `GovernanceControlNotificationSettings`, `NdmDeviceTagSet`,
+  `NdmInterfaceTagSet` and `CiGithubAccount` change something that already
+  exists. Deleting the object leaves it as it is.
+- **Tags are the whole set.** `HostTagSet` (the tags people set on a host,
+  never those the Agent or an integration reports), `NdmDeviceTagSet` and
+  `NdmInterfaceTagSet` replace the tags that are there. Deleting a
+  `HostTagSet` removes all of the host's tags of that kind, including any set
+  before the object.
+- **Kept unless you say so.** Deleting a `Form` can delete the datastore with
+  its responses, and deleting a `StaticAnalysisCustomRuleset` or
+  `StaticAnalysisAiRuleset` deletes its rules. The object goes only once it is
+  annotated `krm.hfl.dev/deletion-policy: delete`, or `abandon` to keep what
+  Datadog has.
+- **A change publishes.** Creating a `Form` publishes it, and a change to
+  `version` publishes a new version. A change to a `StaticAnalysisCustomRule`'s
+  or `StaticAnalysisAiRule`'s `last_revision` adds a revision, and so does
+  drift repair. `last_revision.is_published` decides whether the rule is live.
+- `Experiment` makes and changes the draft; it does not launch, pause or
+  conclude it. `CostTagDescription` needs `cloud`, because a delete without it
+  removes the tag key's description for every cloud. An `AiGatewayPolicy` is
+  for the whole organization, and its `tiers` are sent when the spec changes
+  and not compared.
 - A `SyntheticsDowntime`'s `timeSlots` are sent when the spec changes and not
   compared: Datadog reads a recurring slot's end back under another name.
 - `CaseProject` does not set the project's `settings` or `columns_config`,
@@ -140,6 +165,7 @@ What to know before using some of them:
 | `ai.datadog.hfl.dev/v1alpha1` `AiGatewayGovernance` | — | settings | `GET /api/v2/governance` |
 | `ai.datadog.hfl.dev/v1alpha1` `AiGatewayModelGroup` | — | crud | `GET /api/v2/model-groups/{id}` |
 | `ai.datadog.hfl.dev/v1alpha1` `AiGatewayModelPricing` | — | upsert | `GET /api/v2/providers/{provider_id}/models/{canonical}/pricing` |
+| `ai.datadog.hfl.dev/v1alpha1` `AiGatewayPolicy` | — | upsert | `GET /api/v2/policies/{inbound}` |
 | `ai.datadog.hfl.dev/v1alpha1` `AiGatewayProvider` | — | crud | `GET /api/v2/providers/{id}` |
 | `ai.datadog.hfl.dev/v1alpha1` `AiGatewayRateLimit` | `datadog_ai_gateway_rate_limit` | crud | `GET /api/v2/rate-limits/{id}` |
 | `api.datadog.hfl.dev/v1alpha1` `ApiKey` | `datadog_api_key` | crud | `GET /api/v1/api_key/{key}` |
@@ -160,12 +186,14 @@ What to know before using some of them:
 | `case.datadog.hfl.dev/v1alpha1` `CaseProject` | — | crud | `GET /api/v2/cases/projects/{project_id}` |
 | `case.datadog.hfl.dev/v1alpha1` `CaseView` | — | crud | `GET /api/v2/cases/views/{view_id}` |
 | `child.datadog.hfl.dev/v1alpha1` `ChildOrganization` | `datadog_child_organization` | crud | `GET /api/v2/org` |
+| `ci.datadog.hfl.dev/v1alpha1` `CiGithubAccount` | — | settings | `GET /api/v2/ci/github/accounts` (finds `account`) |
 | `cloud.datadog.hfl.dev/v1alpha1` `CloudInventorySyncConfig` | `datadog_cloud_inventory_sync_config` | crud | `GET /api/v2/cloudinventoryservice/syncconfigs/{id}` |
 | `compliance.datadog.hfl.dev/v1alpha1` `ComplianceCustomFramework` | `datadog_compliance_custom_framework` | crud | `GET /api/v2/cloud_security_management/custom_frameworks/{handle}/{version}` |
 | `compliance.datadog.hfl.dev/v1alpha1` `ComplianceResourceEvaluationFilter` | `datadog_compliance_resource_evaluation_filter` | settings | `GET /api/v2/cloud_security_management/resource_filters` |
 | `cost.datadog.hfl.dev/v1alpha1` `CostAccountFilter` | — | settings | `GET /api/v2/cost/account_filters/{cloud_account_id}` |
 | `cost.datadog.hfl.dev/v1alpha1` `CostBudget` | `datadog_cost_budget` | crud | `GET /api/v2/cost/budget/{budget_id}` |
 | `cost.datadog.hfl.dev/v1alpha1` `CostCustomForecast` | `datadog_cost_custom_forecast` | upsert | `GET /api/v2/cost/budget/{budget_id}/custom-forecast` |
+| `cost.datadog.hfl.dev/v1alpha1` `CostTagDescription` | — | upsert | `GET /api/v2/cost/tag_descriptions/{tag_key}` |
 | `cost.datadog.hfl.dev/v1alpha1` `CostUnitCost` | — | crud | `GET /api/v2/cost/unit_costs/{unit_cost_id}` |
 | `csm.datadog.hfl.dev/v1alpha1` `CsmOwnershipConfiguration` | — | settings | `GET /api/v2/csm/ownership/settings` |
 | `csm.datadog.hfl.dev/v1alpha1` `CsmThreatsAgentRule` | `datadog_cloud_workload_security_agent_rule`, `datadog_csm_threats_agent_rule` | crud | `GET /api/v2/remote_config/products/cws/agent_rules/{agent_rule_id}` |
@@ -183,15 +211,22 @@ What to know before using some of them:
 | `digital.datadog.hfl.dev/v1alpha1` `DigitalExperienceJourney` | — | crud | `GET /api/v2/dem/journeys/{journey_id}` |
 | `domain.datadog.hfl.dev/v1alpha1` `DomainAllowlist` | `datadog_domain_allowlist` | settings | `GET /api/v2/domain_allowlist` |
 | `downtime.datadog.hfl.dev/v1alpha1` `Downtime` | `datadog_downtime` | crud | `GET /api/v1/downtime/{downtime_id}` |
+| `experiment.datadog.hfl.dev/v1alpha1` `Experiment` | — | crud | `GET /api/v2/experiments/{experiment_id}` |
+| `experiment.datadog.hfl.dev/v1alpha1` `ExperimentAnalysisPlan` | — | settings | `GET /api/v2/experiments/{experiment_id}/analysis-plan` |
 | `experiment.datadog.hfl.dev/v1alpha1` `ExperimentMetricCollection` | — | crud | `GET /api/v2/experiments/metric-collections/{metric_collection_id}` |
 | `experiment.datadog.hfl.dev/v1alpha1` `ExperimentMetric` | — | crud | `GET /api/v2/experiments/metrics/{metric_id}` |
 | `experiment.datadog.hfl.dev/v1alpha1` `ExperimentSubjectType` | — | crud | `GET /api/v2/experiments/subject-types/{subject_type_id}` |
 | `feature.datadog.hfl.dev/v1alpha1` `FeatureFlagEnvironment` | — | crud | `GET /api/v2/feature-flags/environments/{environment_id}` |
+| `feature.datadog.hfl.dev/v1alpha1` `FeatureFlagSavedFilter` | — | settings | `GET /api/v2/feature-flags/saved-filters/{saved_filter_id}` |
 | `fleet.datadog.hfl.dev/v1alpha1` `FleetSchedule` | `datadog_fleet_schedule` | crud | `GET /api/v2/fleet/schedules/{id}` |
+| `form.datadog.hfl.dev/v1alpha1` `Form` | — | crud | `GET /api/v2/forms/{id}` |
 | `gcp.datadog.hfl.dev/v1alpha1` `GcpUcConfig` | `datadog_gcp_uc_config` | crud | `GET /api/v2/cost/gcp_uc_config/{cloud_account_id}` |
 | `github.datadog.hfl.dev/v1alpha1` `GithubOidcIdentityMapping` | `datadog_github_oidc_identity_mapping` | crud | `GET /api/v2/wif/github/persona_mapping/{persona_mapping_id}` |
 | `github.datadog.hfl.dev/v1alpha1` `GithubOidcIntakeMapping` | `datadog_github_oidc_intake_mapping` | crud | `GET /api/v2/wif/github/intake_mapping/{intake_mapping_id}` |
 | `governance.datadog.hfl.dev/v1alpha1` `GovernanceControl` | `datadog_governance_control` | settings | `GET /api/v2/governance/control/{detection_type}` |
+| `governance.datadog.hfl.dev/v1alpha1` `GovernanceControlNotificationSettings` | — | settings | `GET /api/v2/governance/control/{detection_type}/notification_settings` |
+| `governance.datadog.hfl.dev/v1alpha1` `GovernanceNotificationSettings` | — | settings | `GET /api/v2/governance/notification_settings` |
+| `host.datadog.hfl.dev/v1alpha1` `HostTagSet` | — | upsert | `GET /api/v1/tags/hosts/{host_name}` |
 | `idp.datadog.hfl.dev/v1alpha1` `IdpEntityIntegration` | — | upsert | `GET /api/v2/idp/entity_integrations/{integration_id}` |
 | `incident.datadog.hfl.dev/v1alpha1` `IncidentGlobalConfiguration` | — | settings | `GET /api/v2/incidents/config/global/settings` |
 | `incident.datadog.hfl.dev/v1alpha1` `IncidentNotificationRule` | `datadog_incident_notification_rule` | crud | `GET /api/v2/incidents/config/notification-rules/{id}` |
@@ -233,6 +268,7 @@ What to know before using some of them:
 | `ip.datadog.hfl.dev/v1alpha1` `IpAllowlist` | `datadog_ip_allowlist` | settings | `GET /api/v2/ip_allowlist` |
 | `llm.datadog.hfl.dev/v1alpha1` `LlmObsAnnotationLabelSchema` | — | settings | `GET /api/v2/llm-obs/v1/annotation-queues/{queue_id}/label-schema` |
 | `llm.datadog.hfl.dev/v1alpha1` `LlmObsCustomEvaluator` | — | upsert | `GET /api/unstable/llm-obs/config/evaluators/custom/{eval_name}` |
+| `llm.datadog.hfl.dev/v1alpha1` `LlmObsPatternsConfig` | — | crud | `GET /api/v2/llm-obs/v1/topic-discovery-configs` (finds `id`) |
 | `logs.datadog.hfl.dev/v1alpha1` `LogsArchiveReader` | — | assoc | `GET /api/v2/logs/config/archives/{archive_id}/readers` |
 | `logs.datadog.hfl.dev/v1alpha1` `LogsArchive` | `datadog_logs_archive` | crud | `GET /api/v2/logs/config/archives/{archive_id}` |
 | `logs.datadog.hfl.dev/v1alpha1` `LogsArchiveOrder` | `datadog_logs_archive_order` | settings | `GET /api/v2/logs/config/archive-order` |
@@ -251,7 +287,10 @@ What to know before using some of them:
 | `monitor.datadog.hfl.dev/v1alpha1` `Monitor` | `datadog_monitor_json` | crud | `GET /api/v1/monitor/{monitor_id}` |
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorConfigPolicy` | `datadog_monitor_config_policy` | crud | `GET /api/v2/monitor/policy/{policy_id}` |
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorNotificationRule` | `datadog_monitor_notification_rule` | crud | `GET /api/v2/monitor/notification_rule/{rule_id}` |
+| `ndm.datadog.hfl.dev/v1alpha1` `NdmDeviceTagSet` | — | settings | `GET /api/v2/ndm/tags/devices/{device_id}` |
+| `ndm.datadog.hfl.dev/v1alpha1` `NdmInterfaceTagSet` | — | settings | `GET /api/v2/ndm/tags/interfaces/{interface_id}` |
 | `notebook.datadog.hfl.dev/v1alpha1` `Notebook` | — | crud | `GET /api/v1/notebooks/{notebook_id}` |
+| `oauth.datadog.hfl.dev/v1alpha1` `OauthClientScopesRestriction` | — | upsert | `GET /api/v2/oauth2/clients/{client_uuid}/scopes_restriction` |
 | `observability.datadog.hfl.dev/v1alpha1` `ObservabilityPipeline` | `datadog_observability_pipeline` | crud | `GET /api/v2/obs-pipelines/pipelines/{pipeline_id}` |
 | `oidc.datadog.hfl.dev/v1alpha1` `OidcIdentityMapping` | `datadog_oidc_identity_mapping` | crud | `GET /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}` |
 | `oidc.datadog.hfl.dev/v1alpha1` `OidcIntakeMapping` | `datadog_oidc_intake_mapping` | crud | `GET /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}` |
@@ -321,6 +360,10 @@ What to know before using some of them:
 | `slo.datadog.hfl.dev/v1alpha1` `SloCorrection` | `datadog_slo_correction` | crud | `GET /api/v1/slo/correction/{slo_correction_id}` |
 | `software.datadog.hfl.dev/v1alpha1` `SoftwareCatalog` | `datadog_software_catalog` | crud | `GET /api/v2/catalog/entity` |
 | `spans.datadog.hfl.dev/v1alpha1` `SpansMetric` | `datadog_spans_metric` | crud | `GET /api/v2/apm/config/metrics/{metric_id}` |
+| `static.datadog.hfl.dev/v1alpha1` `StaticAnalysisAiRule` | — | upsert | `GET /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}` |
+| `static.datadog.hfl.dev/v1alpha1` `StaticAnalysisAiRuleset` | — | crud | `GET /api/v2/static-analysis/ai/rulesets/{id}` |
+| `static.datadog.hfl.dev/v1alpha1` `StaticAnalysisCustomRule` | — | upsert | `GET /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}` |
+| `static.datadog.hfl.dev/v1alpha1` `StaticAnalysisCustomRuleset` | — | crud | `GET /api/v2/static-analysis/custom/rulesets/{id}` |
 | `status.datadog.hfl.dev/v1alpha1` `StatusPage` | `datadog_status_page` | crud | `GET /api/v2/statuspages/{page_id}` |
 | `status.datadog.hfl.dev/v1alpha1` `StatusPageComponent` | `datadog_status_page_component` | crud | `GET /api/v2/statuspages/{page_id}/components/{component_id}` |
 | `status.datadog.hfl.dev/v1alpha1` `StatusPageDegradationTemplate` | `datadog_status_page_degradation_template` | crud | `GET /api/v2/statuspages/{page_id}/degradation_templates/{template_id}` |

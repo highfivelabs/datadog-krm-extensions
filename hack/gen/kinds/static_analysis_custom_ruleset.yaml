@@ -1,0 +1,32 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml CreateCustomRuleset (a PUT on the collection), Get,
+# Update and DeleteCustomRuleset. Its rules are objects of their own
+# (static_analysis_custom_rule.yaml), so the bodies here never hold any.
+kind: StaticAnalysisCustomRuleset
+group: static
+shape: crud
+envelope: data/attributes
+fields:
+  name: {type: string}
+  description: {type: string}
+  short_description: {type: string}
+required: [name, description, short_description]
+createOnly: [name]
+id: name
+protect: Datadog deletes the ruleset's rules with it.
+sample: {name: example-ruleset, description: Rules for the example service., short_description: Example rules}
+create:
+  method: PUT
+  path: /api/v2/static-analysis/custom/rulesets
+  request: &body {data: {type: custom_ruleset, id: "{name}", attributes: {name: "{name}", description: "{description}", short_description: "{short_description}"}}}
+read:
+  method: GET
+  path: /api/v2/static-analysis/custom/rulesets/{id}
+update:
+  method: PATCH
+  path: /api/v2/static-analysis/custom/rulesets/{id}
+  request: *body
+delete:
+  method: DELETE
+  path: /api/v2/static-analysis/custom/rulesets/{id}

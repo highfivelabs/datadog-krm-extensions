@@ -1,0 +1,57 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml UpsertLLMObsPatternsConfig (one PUT on the
+# collection: a new configuration, or the one config_id names),
+# ListLLMObsPatternsConfigs (the only read by ID) and
+# DeleteLLMObsPatternsConfig.
+kind: LlmObsPatternsConfig
+group: llm
+shape: crud
+envelope: data/attributes
+fields:
+  name: {type: string}
+  evp_query: {type: string}
+  hierarchy_depth: {type: integer}
+  num_records: {type: integer}
+  sampling_ratio: {type: number}
+  min_cluster_size: {type: integer}
+  scope: {type: string}
+  template: {type: string}
+  account_id: {type: string}
+  integration_provider: {type: string}
+  model_name: {type: string}
+required: [name, evp_query, hierarchy_depth, num_records, sampling_ratio]
+id: data/id
+updateID: id
+sample: {name: Support chatbot topics, evp_query: "@ml_app:support-bot", hierarchy_depth: 2, num_records: 1000, sampling_ratio: 0.1, min_cluster_size: 15}
+create:
+  method: PUT
+  path: /api/v2/llm-obs/v1/topic-discovery-configs
+  # config_id is left out until there is one: the same call then creates.
+  request: &request
+    data:
+      type: topic_discovery_configs
+      attributes:
+        config_id: "{id}"
+        name: "{name}"
+        evp_query: "{evp_query}"
+        hierarchy_depth: "{hierarchy_depth}"
+        num_records: "{num_records}"
+        sampling_ratio: "{sampling_ratio}"
+        min_cluster_size: "{min_cluster_size}"
+        scope: "{scope}"
+        template: "{template}"
+        account_id: "{account_id}"
+        integration_provider: "{integration_provider}"
+        model_name: "{model_name}"
+read:
+  method: GET
+  path: /api/v2/llm-obs/v1/topic-discovery-configs
+  find: {list: data/attributes/configs, field: id, param: id}
+update:
+  method: PUT
+  path: /api/v2/llm-obs/v1/topic-discovery-configs
+  request: *request
+delete:
+  method: DELETE
+  path: /api/v2/llm-obs/v1/topic-discovery-configs/{id}

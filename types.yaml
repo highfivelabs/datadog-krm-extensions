@@ -5176,6 +5176,63 @@ kinds:
       journey_rum:
         rum_steps: []
   readiness: fake
+- kind: Experiment
+  group: experiment.datadog.hfl.dev
+  version: v1alpha1
+  plural: experiments
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/experiments
+  read:
+    method: GET
+    path: /api/v2/experiments/{experiment_id}
+  update:
+    method: PATCH
+    path: /api/v2/experiments/{experiment_id}
+  delete:
+    method: DELETE
+    path: /api/v2/experiments/{experiment_id}
+  id:
+    param: experiment_id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.datadog_flag_configuration.reset_on_feature_flag_change
+  createOnly:
+  - attributes.protocol_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      name: Checkout button test
+    type: experiments
+  readiness: fake
+- kind: ExperimentAnalysisPlan
+  group: experiment.datadog.hfl.dev
+  version: v1alpha1
+  plural: experimentanalysisplans
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/experiments/{experiment_id}/analysis-plan
+  update:
+    method: PATCH
+    path: /api/v2/experiments/{experiment_id}/analysis-plan
+  params:
+  - name: experiment_id
+    field: experimentID
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    experimentID: example-experiment-id
+    type: analysis-plans
+    attributes:
+      confidence_level: 0.95
+      confidence_interval_method: Sequential
+  readiness: fake
 - kind: ExperimentMetric
   group: experiment.datadog.hfl.dev
   version: v1alpha1
@@ -5293,6 +5350,117 @@ kinds:
     attributes:
       name: env-search-term
       queries: []
+  readiness: fake
+- kind: FeatureFlagSavedFilter
+  group: feature.datadog.hfl.dev
+  version: v1alpha1
+  plural: featureflagsavedfilters
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/feature-flags/saved-filters/{saved_filter_id}
+  update:
+    method: PATCH
+    path: /api/v2/feature-flags/saved-filters/{saved_filter_id}
+  params:
+  - name: saved_filter_id
+    field: savedFilterID
+  writeOnly:
+  - attributes.last_updated_at
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    savedFilterID: example-saved-filter-id
+    type: saved-filters
+    attributes:
+      name: beta-users
+      targeting_rules:
+      - conditions:
+        - attribute: plan
+          operator: ONE_OF
+          value:
+          - beta
+  readiness: fake
+- kind: GovernanceControlNotificationSettings
+  group: governance.datadog.hfl.dev
+  version: v1alpha1
+  plural: governancecontrolnotificationsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/governance/control/{detection_type}/notification_settings
+  update:
+    method: PUT
+    path: /api/v2/governance/control/{detection_type}/notification_settings
+  params:
+  - name: detection_type
+    field: detectionType
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    detectionType: example-detection-type
+    type: control_notification_settings
+    attributes:
+      event_settings:
+      - event_type: detection_created
+        enabled: true
+        targets:
+        - type: slack
+          handle: "#governance"
+  readiness: fake
+- kind: GovernanceNotificationSettings
+  group: governance.datadog.hfl.dev
+  version: v1alpha1
+  plural: governancenotificationsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/governance/notification_settings
+  update:
+    method: PATCH
+    path: /api/v2/governance/notification_settings
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: governance_notification_settings
+    attributes:
+      assignment_notifications_enabled: true
+  readiness: fake
+- kind: HostTagSet
+  group: host.datadog.hfl.dev
+  version: v1alpha1
+  plural: hosttagsets
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v1/tags/hosts/{host_name}
+    query:
+      source: user
+  update:
+    method: PUT
+    path: /api/v1/tags/hosts/{host_name}
+    query:
+      source: user
+  delete:
+    method: DELETE
+    path: /api/v1/tags/hosts/{host_name}
+    query:
+      source: user
+  params:
+  - name: host_name
+    field: hostName
+  compare:
+    tags: unordered
+  terraform: []
+  sample:
+    hostName: example-host-name
+    host: example-host-name
+    tags:
+    - env:prod
+    - team:checkout
   readiness: fake
 - kind: IdpEntityIntegration
   group: idp.datadog.hfl.dev
@@ -5824,6 +5992,59 @@ kinds:
       title: Postgres CPU Monitor
       monitor_definition: {}
       tags: []
+  readiness: fake
+- kind: NdmDeviceTagSet
+  group: ndm.datadog.hfl.dev
+  version: v1alpha1
+  plural: ndmdevicetagsets
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/ndm/tags/devices/{device_id}
+  update:
+    method: PATCH
+    path: /api/v2/ndm/tags/devices/{device_id}
+  params:
+  - name: device_id
+    field: deviceID
+  compare:
+    attributes.tags: unordered
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    deviceID: example-device-id
+    type: tags
+    attributes:
+      tags:
+      - site:chicago
+      - team:network
+  readiness: fake
+- kind: NdmInterfaceTagSet
+  group: ndm.datadog.hfl.dev
+  version: v1alpha1
+  plural: ndminterfacetagsets
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/ndm/tags/interfaces/{interface_id}
+  update:
+    method: PATCH
+    path: /api/v2/ndm/tags/interfaces/{interface_id}
+  params:
+  - name: interface_id
+    field: interfaceID
+  compare:
+    attributes.tags: unordered
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    interfaceID: example-interface-id
+    type: tags
+    attributes:
+      tags:
+      - role:uplink
   readiness: fake
 - kind: Notebook
   group: notebook.datadog.hfl.dev
@@ -6628,6 +6849,45 @@ kinds:
   serverFields:
     data: []
   readiness: fake
+- kind: AiGatewayPolicy
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewaypolicies
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/policies/{inbound}
+  update:
+    method: POST
+    path: /api/v2/policies
+    request:
+      data:
+        type: routing-documents
+        attributes:
+          inbound: "{inbound}"
+          priority: "{priority}"
+          tiers: "{tiers}"
+  delete:
+    method: DELETE
+    path: /api/v2/policies/{inbound}
+  params:
+  - name: inbound
+    field: inbound
+    inBody: true
+  envelope: data/attributes
+  writeOnly:
+  - inbound
+  - tiers
+  terraform: []
+  sample:
+    inbound: coding-agent
+    priority: 1
+    tiers:
+    - priority: 1
+      targets:
+      - model: example-model
+        provider: example-provider
+  readiness: fake
 - kind: ChildOrganization
   group: child.datadog.hfl.dev
   version: v1alpha1
@@ -6663,6 +6923,34 @@ kinds:
   secretOutputs:
   - api_key.key
   - application_key.hash
+  readiness: fake
+- kind: CiGithubAccount
+  group: ci.datadog.hfl.dev
+  version: v1alpha1
+  plural: cigithubaccounts
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/ci/github/accounts
+    find:
+      list: data
+      field: attributes.account
+      param: account
+  update:
+    method: PATCH
+    path: /api/v2/ci/github/accounts
+    envelope: data
+  params:
+  - name: account
+    field: attributes.account
+    inBody: true
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: ci_github_account
+    attributes:
+      account: example-org
+      enabled: true
   readiness: fake
 - kind: CloudInventorySyncConfig
   group: cloud.datadog.hfl.dev
@@ -6705,6 +6993,44 @@ kinds:
         aws_account_id: '123456789012'
         destination_bucket_name: example-inventory-bucket
         destination_bucket_region: us-east-1
+  readiness: fake
+- kind: CostTagDescription
+  group: cost.datadog.hfl.dev
+  version: v1alpha1
+  plural: costtagdescriptions
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/cost/tag_descriptions/{tag_key}
+    query:
+      filter[cloud]: "{cloud}"
+  update:
+    method: PUT
+    path: /api/v2/cost/tag_descriptions/{tag_key}
+    request:
+      data:
+        type: cost_tag_description
+        id: "{tag_key}"
+        attributes:
+          cloud: "{cloud}"
+          description: "{description}"
+  delete:
+    method: DELETE
+    path: /api/v2/cost/tag_descriptions/{tag_key}
+    query:
+      cloud: "{cloud}"
+  params:
+  - name: tag_key
+    field: tag_key
+  - name: cloud
+    field: cloud
+    inBody: true
+  envelope: data/attributes
+  terraform: []
+  sample:
+    tag_key: example-tag
+    cloud: aws
+    description: The team that owns the cost.
   readiness: fake
 - kind: DatastoreItem
   group: datastore.datadog.hfl.dev
@@ -6767,6 +7093,88 @@ kinds:
     modified_at: '2026-01-01T00:00:00Z'
     signature: example-signature
   readiness: live
+- kind: Form
+  group: form.datadog.hfl.dev
+  version: v1alpha1
+  plural: forms
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/forms/create_and_publish
+    request:
+      data:
+        type: forms
+        attributes:
+          name: "{name}"
+          description: "{description}"
+          anonymous: "{anonymous}"
+          idp_survey: "{idp_survey}"
+          single_response: "{single_response}"
+          data_definition: "{version.data_definition}"
+          ui_definition: "{version.ui_definition}"
+  read:
+    method: GET
+    path: /api/v2/forms/{id}
+  update:
+    method: PATCH
+    path: /api/v2/forms/{id}
+    request:
+      data:
+        type: forms
+        id: "{id}"
+        attributes:
+          form_update:
+            name: "{name}"
+            description: "{description}"
+  delete:
+    method: DELETE
+    path: /api/v2/forms/{id}
+  id:
+    param: id
+    from: data/id
+  envelope: data/attributes
+  compareReturnedOnly: true
+  protect: Datadog also tries to delete the datastore that holds the form's responses.
+  actions:
+  - fields:
+    - version
+    calls:
+    - method: POST
+      path: /api/v2/forms/{id}/versions/upsert_and_publish
+      request:
+        data:
+          type: form_versions
+          attributes:
+            data_definition: "{version.data_definition}"
+            ui_definition: "{version.ui_definition}"
+            upsert_params:
+              etag: "{current.version.etag}"
+  createOnly:
+  - anonymous
+  - idp_survey
+  - single_response
+  terraform: []
+  sample:
+    name: Feedback
+    description: How did we do?
+    anonymous: false
+    version:
+      data_definition:
+        type: object
+        title: Feedback
+        required:
+        - rating
+        properties:
+          rating:
+            type: string
+            title: Rating
+      ui_definition:
+        ui:order:
+        - rating
+  serverFields:
+    active: true
+    org_id: 1
+  readiness: fake
 - kind: IntegrationAwsEventBridge
   group: integration.datadog.hfl.dev
   version: v1alpha1
@@ -6813,6 +7221,73 @@ kinds:
       event_generator_name: app-alerts
       region: us-east-1
   readiness: fake
+- kind: LlmObsPatternsConfig
+  group: llm.datadog.hfl.dev
+  version: v1alpha1
+  plural: llmobspatternsconfigs
+  shape: crud
+  create:
+    method: PUT
+    path: /api/v2/llm-obs/v1/topic-discovery-configs
+    request:
+      data:
+        type: topic_discovery_configs
+        attributes:
+          config_id: "{id}"
+          name: "{name}"
+          evp_query: "{evp_query}"
+          hierarchy_depth: "{hierarchy_depth}"
+          num_records: "{num_records}"
+          sampling_ratio: "{sampling_ratio}"
+          min_cluster_size: "{min_cluster_size}"
+          scope: "{scope}"
+          template: "{template}"
+          account_id: "{account_id}"
+          integration_provider: "{integration_provider}"
+          model_name: "{model_name}"
+  read:
+    method: GET
+    path: /api/v2/llm-obs/v1/topic-discovery-configs
+    find:
+      list: data/attributes/configs
+      field: id
+      param: id
+  update:
+    method: PUT
+    path: /api/v2/llm-obs/v1/topic-discovery-configs
+    request:
+      data:
+        type: topic_discovery_configs
+        attributes:
+          config_id: "{id}"
+          name: "{name}"
+          evp_query: "{evp_query}"
+          hierarchy_depth: "{hierarchy_depth}"
+          num_records: "{num_records}"
+          sampling_ratio: "{sampling_ratio}"
+          min_cluster_size: "{min_cluster_size}"
+          scope: "{scope}"
+          template: "{template}"
+          account_id: "{account_id}"
+          integration_provider: "{integration_provider}"
+          model_name: "{model_name}"
+  delete:
+    method: DELETE
+    path: /api/v2/llm-obs/v1/topic-discovery-configs/{id}
+  id:
+    param: id
+    from: data/id
+  envelope: data/attributes
+  updateID: id
+  terraform: []
+  sample:
+    name: Support chatbot topics
+    evp_query: "@ml_app:support-bot"
+    hierarchy_depth: 2
+    num_records: 1000
+    sampling_ratio: 0.1
+    min_cluster_size: 15
+  readiness: fake
 - kind: LogsIntegrationPipeline
   group: logs.datadog.hfl.dev
   version: v1alpha1
@@ -6838,6 +7313,42 @@ kinds:
     name: Nginx
     is_read_only: true
     type: pipeline
+  readiness: fake
+- kind: OauthClientScopesRestriction
+  group: oauth.datadog.hfl.dev
+  version: v1alpha1
+  plural: oauthclientscopesrestrictions
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction
+  update:
+    method: POST
+    path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction
+    request:
+      data:
+        type: upsert_scopes_restriction
+        attributes:
+          oidc_scopes: "{oidc_scopes}"
+          permission_scopes: "{permission_scopes}"
+  delete:
+    method: DELETE
+    path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction
+  params:
+  - name: client_uuid
+    field: client_uuid
+  envelope: data/attributes/scopes_restriction
+  compare:
+    oidc_scopes: unordered
+    permission_scopes: unordered
+  terraform: []
+  sample:
+    client_uuid: 11111111-2222-3333-4444-555555555555
+    oidc_scopes:
+    - openid
+    - email
+    permission_scopes:
+    - dashboards_read
   readiness: fake
 - kind: SecurityMonitoringDefaultRule
   group: security.datadog.hfl.dev
@@ -6924,6 +7435,227 @@ kinds:
       namespace: default
       displayName: Example service
   readiness: live
+- kind: StaticAnalysisAiRule
+  group: static.datadog.hfl.dev
+  version: v1alpha1
+  plural: staticanalysisairules
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}
+  update:
+    method: POST
+    path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules
+    then:
+      method: POST
+      path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+      request:
+        data:
+          type: ai_rule_revision
+          attributes: "{last_revision}"
+    request:
+      data:
+        type: ai_rule
+        id: "{name}"
+        attributes:
+          name: "{name}"
+  delete:
+    method: DELETE
+    path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}
+  params:
+  - name: ruleset_name
+    field: ruleset_name
+  - name: rule_name
+    field: name
+    inBody: true
+  envelope: data/attributes
+  actions:
+  - fields:
+    - last_revision
+    calls:
+    - method: POST
+      path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+      request:
+        data:
+          type: ai_rule_revision
+          attributes: "{last_revision}"
+  terraform: []
+  sample:
+    ruleset_name: example-ruleset
+    name: example-rule
+    last_revision:
+      category: SECURITY
+      content: Flag SQL built by joining strings.
+      description: Finds SQL built from unescaped input.
+      directories: []
+      execution_mode: auto
+      globs:
+      - "**/*.py"
+      is_published: false
+      is_testing: true
+      severity: WARNING
+      short_description: SQL built from strings
+  readiness: fake
+- kind: StaticAnalysisAiRuleset
+  group: static.datadog.hfl.dev
+  version: v1alpha1
+  plural: staticanalysisairulesets
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/static-analysis/ai/rulesets
+    request:
+      data:
+        type: ai_ruleset
+        id: "{name}"
+        attributes:
+          name: "{name}"
+          description: "{description}"
+          short_description: "{short_description}"
+  read:
+    method: GET
+    path: /api/v2/static-analysis/ai/rulesets/{id}
+  update:
+    method: PATCH
+    path: /api/v2/static-analysis/ai/rulesets/{id}
+    request:
+      data:
+        type: ai_ruleset
+        id: "{name}"
+        attributes:
+          name: "{name}"
+          description: "{description}"
+          short_description: "{short_description}"
+  delete:
+    method: DELETE
+    path: /api/v2/static-analysis/ai/rulesets/{id}
+  id:
+    param: id
+    from: name
+  envelope: data/attributes
+  protect: Datadog deletes the ruleset's rules with it.
+  createOnly:
+  - name
+  terraform: []
+  sample:
+    name: example-ruleset
+    description: Rules for the example service.
+    short_description: Example rules
+  readiness: fake
+- kind: StaticAnalysisCustomRule
+  group: static.datadog.hfl.dev
+  version: v1alpha1
+  plural: staticanalysiscustomrules
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}
+  update:
+    method: PUT
+    path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules
+    then:
+      method: PUT
+      path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+      request:
+        data:
+          type: custom_rule_revision
+          attributes: "{last_revision}"
+    request:
+      data:
+        type: custom_rule
+        id: "{name}"
+        attributes:
+          name: "{name}"
+  delete:
+    method: DELETE
+    path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}
+  params:
+  - name: ruleset_name
+    field: ruleset_name
+  - name: rule_name
+    field: name
+    inBody: true
+  envelope: data/attributes
+  actions:
+  - fields:
+    - last_revision
+    calls:
+    - method: PUT
+      path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+      request:
+        data:
+          type: custom_rule_revision
+          attributes: "{last_revision}"
+  terraform: []
+  sample:
+    ruleset_name: example-ruleset
+    name: example-rule
+    last_revision:
+      arguments: []
+      category: BEST_PRACTICES
+      code: ZnVuY3Rpb24gdmlzaXQoKSB7fQ==
+      creation_message: First version
+      description: Finds calls the team has retired.
+      is_published: false
+      is_testing: true
+      language: PYTHON
+      severity: NOTICE
+      short_description: Retired call
+      should_use_ai_fix: false
+      tags:
+      - example
+      tests:
+      - annotation_count: 1
+        code: b2xkX2NhbGwoKQ==
+        filename: test.py
+      tree_sitter_query: KGNhbGwpIEBjYWxs
+  readiness: fake
+- kind: StaticAnalysisCustomRuleset
+  group: static.datadog.hfl.dev
+  version: v1alpha1
+  plural: staticanalysiscustomrulesets
+  shape: crud
+  create:
+    method: PUT
+    path: /api/v2/static-analysis/custom/rulesets
+    request:
+      data:
+        type: custom_ruleset
+        id: "{name}"
+        attributes:
+          name: "{name}"
+          description: "{description}"
+          short_description: "{short_description}"
+  read:
+    method: GET
+    path: /api/v2/static-analysis/custom/rulesets/{id}
+  update:
+    method: PATCH
+    path: /api/v2/static-analysis/custom/rulesets/{id}
+    request:
+      data:
+        type: custom_ruleset
+        id: "{name}"
+        attributes:
+          name: "{name}"
+          description: "{description}"
+          short_description: "{short_description}"
+  delete:
+    method: DELETE
+    path: /api/v2/static-analysis/custom/rulesets/{id}
+  id:
+    param: id
+    from: name
+  envelope: data/attributes
+  protect: Datadog deletes the ruleset's rules with it.
+  createOnly:
+  - name
+  terraform: []
+  sample:
+    name: example-ruleset
+    description: Rules for the example service.
+    short_description: Example rules
+  readiness: fake
 - kind: TeamConnection
   group: team.datadog.hfl.dev
   version: v1alpha1

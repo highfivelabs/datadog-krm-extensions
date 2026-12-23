@@ -1,0 +1,32 @@
+--- a/graphqlgen.py
++++ b/graphqlgen.py
+@@ -409,9 +409,9 @@
+         src = ctx["load"](path)
+         tf = src.get("terraform") or []
+         missing = [t for t in tf if t not in gaps]
+-        if not tf or missing:
+-            sys.exit(f"{fn}: terraform must list gap types ({', '.join(missing) or 'none listed'} not in the gap list)")
+-        words = max(tf, key=len)[len(prefix) + 1:].split("_")
++        if missing or not tf and not (src.get("kind") and src.get("group")):
++            sys.exit(f"{fn}: terraform must list gap types ({', '.join(missing) or 'none listed'} not in the gap list), or kind and group name an API-only kind")
++        words = max(tf, key=len)[len(prefix) + 1:].split("_") if tf else [src["group"]]
+         kind = src.get("kind") or ctx["camel"](words)
+         # group: the API group's first label, where the Terraform type's
+         # first word is not the area (Anthropic's anthropic_beta_agent: the
+@@ -654,6 +654,16 @@
+                                        "description": "The state to put it in, by its call ("
+                                        + ", ".join("%s: %s %s" % (v, c["method"], c["path"]) for v, c in sorted(calls.items())) + ")"
+                                        + (f"; deleting the object sets {st['delete']}." if st.get("delete") else ". Unset: left as it is.")}
++        if src.get("actions"):
++            # Fields the API changes by calls of their own, as overrides.actions.
++            desc["actions"] = []
++            for a in src["actions"]:
++                if set(a) != {"fields", "calls"}:
++                    sys.exit(f"{fn}: an action is {{fields, calls}}")
++                for c in a["calls"]:
++                    if set(c) - {"method", "path", "request", "body", "when", "await", "query", "headers"} or not c.get("method") or not c.get("path"):
++                        sys.exit(f"{fn}: an action's call is {{method, path, request|body, when, await, query, headers}}")
++                desc["actions"].append({"fields": list(a["fields"]), "calls": [dict(c) for c in a["calls"]]})
+         if src.get("multipart"):
+             bad = [f for f in src["multipart"] if f not in fields]
+             if bad or gql_ops:
