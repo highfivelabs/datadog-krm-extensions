@@ -49,25 +49,19 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating or updating a due date rule.
                 type: object
                 properties:
                   action:
-                    description: The action to take when the due date rule matches a finding.
                     type: object
                     properties:
                       due_days_per_severity:
-                        description: A list of severity-to-due-date mappings. Each severity may appear at most once.
                         type: array
                         items:
-                          description: A mapping of a severity level to the number of days until a finding is due.
                           type: object
                           properties:
                             due_in_days:
-                              description: The number of days from the reference point until the finding is due.
                               type: integer
                             severity:
-                              description: A severity level used to configure due date thresholds.
                               type: string
                               enum:
                               - critical
@@ -81,32 +75,25 @@ spec:
                           - due_in_days
                           - severity
                       due_from:
-                        description: The reference point from which the due date is calculated. When `fix_available` is selected but not applicable to the finding type, `first_seen` is used instead.
                         type: string
                         enum:
                         - first_seen
                         - fix_available
                       reason_description:
-                        description: An optional description providing more context for the due date assignment.
                         type: string
                     required:
                     - due_days_per_severity
                     - due_from
                   enabled:
-                    description: Whether the due date rule is enabled.
                     type: boolean
                   name:
-                    description: The name of the due date rule.
                     type: string
                   rule:
-                    description: Defines the scope of findings to which the automation rule applies.
                     type: object
                     properties:
                       finding_types:
-                        description: The list of security finding types that the automation rule applies to.
                         type: array
                         items:
-                          description: The type of security finding that the automation rule applies to.
                           type: string
                           enum:
                           - api_security
@@ -121,7 +108,6 @@ spec:
                           - static_code_vulnerability
                           - workload_activity
                       query:
-                        description: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
                         type: string
                     required:
                     - finding_types
@@ -130,7 +116,6 @@ spec:
                 - name
                 - rule
               type:
-                description: The JSON:API type for due date rules.
                 type: string
                 enum:
                 - due_date_rules

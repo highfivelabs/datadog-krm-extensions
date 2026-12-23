@@ -52,26 +52,20 @@ spec:
                 type: string
                 description: Fills {app_id} in /api/v2/rum/applications/{app_id}/retention_filters/{rf_id}.
               attributes:
-                description: The object describing attributes of a RUM retention filter to create.
                 type: object
                 properties:
                   cross_product_sampling:
-                    description: The configuration for cross-product retention filters.
                     type: object
                     properties:
                       trace_enabled:
-                        description: Whether the cross-product retention filter for APM traces is enabled.
                         type: boolean
                       trace_sample_rate:
-                        description: The sample rate for the APM cross-product retention filter, between 0 and 100.
                         type: number
                     required:
                     - trace_sample_rate
                   enabled:
-                    description: Whether the retention filter is enabled.
                     type: boolean
                   event_type:
-                    description: The type of RUM events to filter on.
                     type: string
                     enum:
                     - session
@@ -82,20 +76,16 @@ spec:
                     - long_task
                     - vital
                   name:
-                    description: The name of a RUM retention filter.
                     type: string
                   query:
-                    description: The query string for a RUM retention filter.
                     type: string
                   sample_rate:
-                    description: The sample rate for a RUM retention filter, between 0.1 and 100. Values are truncated to one decimal place.
                     type: number
                 required:
                 - event_type
                 - name
                 - sample_rate
               type:
-                description: The type of the resource. The value should always be retention_filters.
                 type: string
                 enum:
                 - retention_filters

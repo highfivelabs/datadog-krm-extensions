@@ -49,77 +49,48 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a GitHub cloud authentication persona mapping.
                 type: object
                 properties:
                   account_identifier:
-                    description: Datadog account identifier (email or handle) mapped to the GitHub principal.
                     type: string
                   claim_matchers:
-                    description: 'GitHub Actions OIDC claims to match against. Each field is a regular expression.
-
-                      The `sub` claim is required; all other claims are optional. A token matches only when
-
-                      all provided patterns match simultaneously (AND semantics).'
                     type: object
                     properties:
                       actor:
-                        description: Regular expression matched against the `actor` claim.
                         type: string
                       actor_id:
-                        description: Regular expression matched against the `actor_id` claim.
                         type: string
                       enterprise:
-                        description: Regular expression matched against the `enterprise` claim.
                         type: string
                       enterprise_id:
-                        description: Regular expression matched against the `enterprise_id` claim.
                         type: string
                       environment:
-                        description: Regular expression matched against the `environment` claim.
                         type: string
                       event_name:
-                        description: Regular expression matched against the `event_name` claim.
                         type: string
                       job_workflow_ref:
-                        description: Regular expression matched against the `job_workflow_ref` claim.
                         type: string
                       ref:
-                        description: Regular expression matched against the `ref` claim.
                         type: string
                       ref_type:
-                        description: Regular expression matched against the `ref_type` claim.
                         type: string
                       repository:
-                        description: Regular expression matched against the `repository` claim.
                         type: string
                       repository_id:
-                        description: Regular expression matched against the `repository_id` claim.
                         type: string
                       repository_owner:
-                        description: Regular expression matched against the `repository_owner` claim.
                         type: string
                       repository_owner_id:
-                        description: Regular expression matched against the `repository_owner_id` claim.
                         type: string
                       repository_visibility:
-                        description: Regular expression matched against the `repository_visibility` claim.
                         type: string
                       runner_environment:
-                        description: Regular expression matched against the `runner_environment` claim.
                         type: string
                       sub:
-                        description: 'Regular expression matched against the entire `sub` (subject) claim, the primary GitHub Actions OIDC
-
-                          identifier (for example, `repo:<OWNER>/<REPO>:ref:refs/heads/main`). The pattern must begin with
-
-                          `repo:<OWNER>/`, where `<OWNER>` is a literal repository-owner name rather than a regular expression.'
                         type: string
                       workflow:
-                        description: Regular expression matched against the `workflow` claim.
                         type: string
                       workflow_ref:
-                        description: Regular expression matched against the `workflow_ref` claim.
                         type: string
                     required:
                     - sub
@@ -127,7 +98,6 @@ spec:
                 - account_identifier
                 - claim_matchers
               type:
-                description: Type identifier for GitHub cloud authentication persona mapping.
                 type: string
                 enum:
                 - github_oidc_auth_config

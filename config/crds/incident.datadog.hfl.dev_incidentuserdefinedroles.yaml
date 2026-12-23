@@ -49,44 +49,34 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an incident user-defined role.
                 type: object
                 properties:
                   description:
-                    description: A description of the user-defined role.
                     nullable: true
                     type: string
                   name:
-                    description: The name of the user-defined role.
                     type: string
                   policy:
-                    description: Policy configuration for a user-defined role.
                     type: object
                     properties:
                       is_single:
-                        description: Whether this role can only be assigned to one responder at a time.
                         type: boolean
                     required:
                     - is_single
                 required:
                 - name
               relationships:
-                description: Relationships for creating a user-defined role.
                 type: object
                 properties:
                   incident_type:
-                    description: Relationship to an incident type for a user-defined role.
                     type: object
                     properties:
                       data:
-                        description: Data for the incident type relationship of a user-defined role.
                         type: object
                         properties:
                           id:
-                            description: The ID of the incident type.
                             type: string
                           type:
-                            description: The type of the resource.
                             type: string
                         required:
                         - id
@@ -96,7 +86,6 @@ spec:
                 required:
                 - incident_type
               type:
-                description: Incident user-defined role resource type.
                 type: string
                 enum:
                 - incident_user_defined_roles

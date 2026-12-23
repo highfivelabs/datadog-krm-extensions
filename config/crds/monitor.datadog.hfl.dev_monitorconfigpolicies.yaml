@@ -49,34 +49,22 @@ spec:
             type: object
             properties:
               attributes:
-                description: Policy and policy type for a monitor configuration policy.
                 type: object
                 properties:
                   policy:
-                    description: Configuration for the policy.
                     type: object
                     properties:
                       tag_key:
-                        description: The key of the tag.
                         type: string
                       tag_key_required:
-                        description: If a tag key is required for monitor creation.
                         type: boolean
                       valid_tag_values:
-                        description: Valid values for the tag.
                         type: array
                         items:
-                          description: A valid tag value for the monitor configuration policy.
                           type: string
                       max_duration_ms:
-                        description: The maximum allowed downtime duration, in milliseconds.
                         type: integer
                   policy_type:
-                    description: 'The monitor configuration policy type.
-
-                      `tag` enforces required tags on monitors.
-
-                      `downtime` sets a maximum downtime duration for the organization.'
                     type: string
                     enum:
                     - tag
@@ -85,7 +73,6 @@ spec:
                 required:
                 - policy
               type:
-                description: Monitor configuration policy resource type.
                 type: string
                 enum:
                 - monitor-config-policy

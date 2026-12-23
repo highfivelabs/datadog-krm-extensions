@@ -49,24 +49,16 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes used to create or update an execution policy.
                 type: object
                 properties:
                   action_pattern:
-                    description: The set of actions this policy applies to.
                     type: object
                     properties:
                       action_fqns:
-                        description: 'The fully qualified action names this policy matches. Use `*` to match all actions
-
-                          of the integration, or a fully qualified name prefixed with the integration''s action
-
-                          namespace (for example `com.datadoghq.script.*` for the Script integration).'
                         type: array
                         items:
                           type: string
                       integration:
-                        description: The integration the action pattern applies to.
                         type: string
                         enum:
                         - INTEGRATION_KUBERNETES
@@ -77,35 +69,24 @@ spec:
                     - action_fqns
                     - integration
                   effect:
-                    description: Whether the policy allows or denies matching actions.
                     type: string
                     enum:
                     - allow
                     - deny
                   name:
-                    description: The name of the execution policy.
                     type: string
                   scope:
-                    description: 'Restricts where the policy applies. At most one scope type can be set,
-
-                      and it must match the action pattern''s integration. An empty object means
-
-                      the policy has no scope restriction.'
                     type: object
                     properties:
                       kubernetes:
-                        description: Restricts the policy to specific Kubernetes namespaces.
                         type: object
                         properties:
                           rules:
-                            description: The Kubernetes scope rules.
                             type: array
                             items:
-                              description: A rule restricting a Kubernetes scope to specific namespaces.
                               type: object
                               properties:
                                 target_namespaces:
-                                  description: The Kubernetes namespaces this rule applies to.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -114,24 +95,19 @@ spec:
                         required:
                         - rules
                       remote_action_rshell:
-                        description: Restricts the policy to specific remote shell paths.
                         type: object
                         properties:
                           rules:
-                            description: The remote shell scope rules.
                             type: array
                             items:
-                              description: A rule restricting remote shell access to specific paths.
                               type: object
                               properties:
                                 access:
-                                  description: The level of remote shell access granted for the target paths.
                                   type: string
                                   enum:
                                   - read_only
                                   - read_write
                                 target_paths:
-                                  description: The file system paths this rule applies to.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -141,18 +117,14 @@ spec:
                         required:
                         - rules
                       scripts:
-                        description: Restricts the policy to specific scripts.
                         type: object
                         properties:
                           rules:
-                            description: The script scope rules.
                             type: array
                             items:
-                              description: A rule restricting a script scope to specific script names.
                               type: object
                               properties:
                                 target_script_names:
-                                  description: The script names this rule applies to.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -161,20 +133,14 @@ spec:
                         required:
                         - rules
                       slack:
-                        description: Restricts the policy to specific Slack private channel names.
                         type: object
                         properties:
                           rules:
-                            description: The Slack scope rules.
                             type: array
                             items:
-                              description: A rule restricting a Slack scope to specific private channel names.
                               type: object
                               properties:
                                 channel_name_selectors:
-                                  description: 'The private channel name selectors this rule applies to. Selectors are lowercase private channel names
-
-                                    without the leading `#`, and can contain `*` wildcards. Use `*` alone to match any private channel name.'
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -183,19 +149,15 @@ spec:
                         required:
                         - rules
                   targets:
-                    description: The targets this policy applies to.
                     type: array
                     items:
-                      description: A target this policy is scoped to, expressed as a set of tags.
                       type: object
                       properties:
                         agent_tags:
-                          description: The tags identifying the target.
                           type: array
                           items:
                             type: string
                         name:
-                          description: A human-readable name for the target.
                           nullable: true
                           type: string
                       required:
@@ -205,7 +167,6 @@ spec:
                 - effect
                 - name
               type:
-                description: The type of the resource. The value should always be `execution_policy`.
                 type: string
                 enum:
                 - execution_policy

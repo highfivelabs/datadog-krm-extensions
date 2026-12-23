@@ -49,18 +49,15 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an incident user-defined field.
                 type: object
                 properties:
                   category:
-                    description: "The section in which the field appears: \"what_happened\" or \"why_it_happened\". When null, the field appears in the Attributes section."
                     nullable: true
                     type: string
                     enum:
                     - what_happened
                     - why_it_happened
                   collected:
-                    description: The lifecycle stage at which the app prompts users to fill out this field. Cannot be set on required fields.
                     nullable: true
                     type: string
                     enum:
@@ -69,47 +66,34 @@ spec:
                     - resolved
                     - completed
                   default_value:
-                    description: The default value for the field. Must be one of the valid values when valid_values is set.
                     nullable: true
                     type: string
                   display_name:
-                    description: The human-readable name shown in the UI. Defaults to a formatted version of the name if not provided.
                     type: string
                   name:
-                    description: The unique identifier of the field. Must start with a letter or digit and contain only letters, digits, underscores, or periods.
                     type: string
                   ordinal:
-                    description: A decimal string representing the field's display order in the UI.
                     nullable: true
                     type: string
                   required:
-                    description: When true, users must fill out this field on incidents.
                     type: boolean
                   tag_key:
-                    description: For metric tag-type fields only, the metric tag key that powers the autocomplete options.
                     nullable: true
                     type: string
                   type:
-                    description: The data type of the field. 1=dropdown, 2=multiselect, 3=textbox, 4=textarray, 5=metrictag, 6=autocomplete, 7=number, 8=datetime.
                     type: integer
                   valid_values:
-                    description: The list of allowed values for dropdown and multiselect fields. Limited to 1000 values.
                     type: array
                     items:
-                      description: A valid value for an incident user-defined field.
                       type: object
                       properties:
                         description:
-                          description: A detailed description of the valid value.
                           type: string
                         display_name:
-                          description: The human-readable display name for this value.
                           type: string
                         short_description:
-                          description: A short description of the valid value.
                           type: string
                         value:
-                          description: The identifier that is stored when this option is selected.
                           type: string
                       required:
                       - display_name
@@ -118,22 +102,17 @@ spec:
                 - name
                 - type
               relationships:
-                description: Relationships for creating an incident user-defined field.
                 type: object
                 properties:
                   incident_type:
-                    description: Relationship to an incident type.
                     type: object
                     properties:
                       data:
-                        description: Relationship to incident type object.
                         type: object
                         properties:
                           id:
-                            description: The incident type's ID.
                             type: string
                           type:
-                            description: Incident type resource type.
                             type: string
                             enum:
                             - incident_types
@@ -145,7 +124,6 @@ spec:
                 required:
                 - incident_type
               type:
-                description: The incident user defined fields type.
                 type: string
                 enum:
                 - user_defined_field

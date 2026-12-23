@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {app_id} in /api/v2/rum/applications/{app_id}/retention_filters/exclusion/{ef_id}.
               attributes:
-                description: The attributes of an exclusion filter to create.
                 type: object
                 properties:
                   enabled:
-                    description: Whether the exclusion filter is active. Defaults to `true`.
                     type: boolean
                   event_type:
-                    description: The type of RUM events to filter on.
                     type: string
                     enum:
                     - session
@@ -70,17 +67,12 @@ spec:
                     - long_task
                     - vital
                   name:
-                    description: The name of the exclusion filter.
                     type: string
                   query:
-                    description: 'Additional query used to further restrict which RUM events are excluded.
-
-                      Combined with `event_type` when both are provided.'
                     type: string
                 required:
                 - name
               type:
-                description: The resource type. The value must be `exclusion_filters`.
                 type: string
                 enum:
                 - exclusion_filters

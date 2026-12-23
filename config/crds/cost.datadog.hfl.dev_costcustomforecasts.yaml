@@ -49,39 +49,27 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of a custom forecast upsert request.
                 type: object
                 properties:
                   budget_uid:
-                    description: The UUID of the budget that this custom forecast belongs to.
                     type: string
                   entries:
-                    description: 'Monthly custom forecast entries. An empty list deletes any existing
-
-                      custom forecast for the budget.'
                     type: array
                     items:
-                      description: A monthly entry of a custom budget forecast.
                       type: object
                       properties:
                         amount:
-                          description: Forecast amount for the month.
                           type: number
                         month:
-                          description: Month the custom forecast entry applies to, in `YYYYMM` format.
                           type: integer
                         tag_filters:
-                          description: Tag filters that scope this custom forecast entry to specific resources.
                           type: array
                           items:
-                            description: A tag filter that scopes a custom forecast entry to specific resource tags.
                             type: object
                             properties:
                               tag_key:
-                                description: The tag key to filter on.
                                 type: string
                               tag_value:
-                                description: The tag value to filter on.
                                 type: string
                             required:
                             - tag_key
@@ -94,10 +82,8 @@ spec:
                 - budget_uid
                 - entries
               id:
-                description: Unused on upsert; the resource is keyed by `budget_uid`. Send an empty string.
                 type: string
               type:
-                description: The type of the custom forecast resource. Must be `custom_forecast`.
                 type: string
                 enum:
                 - custom_forecast

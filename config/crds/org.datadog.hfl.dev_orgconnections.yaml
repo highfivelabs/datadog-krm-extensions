@@ -49,14 +49,11 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an org connection.
                 type: object
                 properties:
                   connection_types:
-                    description: List of connection types to establish.
                     type: array
                     items:
-                      description: Available connection types between organizations.
                       type: string
                       enum:
                       - logs
@@ -67,32 +64,25 @@ spec:
                 required:
                 - connection_types
               relationships:
-                description: Relationships for org connection creation.
                 type: object
                 properties:
                   sink_org:
-                    description: Org relationship.
                     type: object
                     properties:
                       data:
-                        description: The definition of `OrgConnectionOrgRelationshipData` object.
                         type: object
                         properties:
                           id:
-                            description: Org UUID.
                             type: string
                           name:
-                            description: Org name.
                             type: string
                           type:
-                            description: The type of the organization relationship.
                             type: string
                             enum:
                             - orgs
                 required:
                 - sink_org
               type:
-                description: Org connection type.
                 type: string
                 enum:
                 - org_connection

@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {metric_name} in /api/v2/metrics/{metric_name}/tags.
               attributes:
-                description: Object containing the definition of a metric tag configuration to be created.
                 type: object
                 properties:
                   aggregations:
-                    description: Deprecated. You no longer need to configure specific time and space aggregations for Metrics Without Limits.
                     type: array
                     items:
-                      description: A time and space aggregation combination for use in query.
                       type: object
                       properties:
                         space:
-                          description: A space aggregation for use in query.
                           type: string
                           enum:
                           - avg
@@ -71,7 +67,6 @@ spec:
                           - min
                           - sum
                         time:
-                          description: A time aggregation for use in query.
                           type: string
                           enum:
                           - avg
@@ -83,19 +78,10 @@ spec:
                       - space
                       - time
                   exclude_tags_mode:
-                    description: 'When set to true, the configuration will exclude the configured tags and include any other submitted tags.
-
-                      When set to false, the configuration will include the configured tags and exclude any other submitted tags.
-
-                      Defaults to false. Requires `tags` property.'
                     type: boolean
                   include_percentiles:
-                    description: 'Include percentile aggregations for metric types `distribution`, `exponential_histogram`,
-
-                      and `explicit_histogram`. Omit this field to keep the current setting.'
                     type: boolean
                   metric_type:
-                    description: The metric's type. Contact your Customer Success Manager for instructions on using native histogram types.
                     type: string
                     enum:
                     - gauge
@@ -106,17 +92,13 @@ spec:
                     - explicit_histogram
                     default: gauge
                   tags:
-                    description: A list of tag keys that will be queryable for your metric.
                     type: array
                     items:
-                      description: Tag keys to group by.
                       type: string
                     default: []
               id:
-                description: The metric name for this resource.
                 type: string
               type:
-                description: The metric tag configuration resource type.
                 type: string
                 enum:
                 - manage_tags

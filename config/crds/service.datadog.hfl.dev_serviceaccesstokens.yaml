@@ -52,26 +52,20 @@ spec:
                 type: string
                 description: Fills {service_account_id} in /api/v2/service_accounts/{service_account_id}/access_tokens/{token_id}.
               attributes:
-                description: Attributes used to create a service account access token.
                 type: object
                 properties:
                   expires_at:
-                    description: Expiration date of the access token. Optional for service account tokens.
                     type: string
                   name:
-                    description: Name of the access token.
                     type: string
                   scopes:
-                    description: Array of scopes to grant the access token.
                     type: array
                     items:
-                      description: Name of scope.
                       type: string
                 required:
                 - name
                 - scopes
               type:
-                description: Service access tokens resource type.
                 type: string
                 enum:
                 - service_access_tokens

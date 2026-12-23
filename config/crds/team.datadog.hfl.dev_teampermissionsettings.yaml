@@ -55,11 +55,9 @@ spec:
                 type: string
                 description: Fills {action} in /api/v2/team/{team_id}/permission-settings/{action}.
               attributes:
-                description: Team permission setting update attributes
                 type: object
                 properties:
                   value:
-                    description: What type of user is allowed to perform the specified action
                     type: string
                     enum:
                     - admins
@@ -68,7 +66,6 @@ spec:
                     - user_access_manage
                     - teams_manage
               type:
-                description: Team permission setting type
                 type: string
                 enum:
                 - team_permission_settings

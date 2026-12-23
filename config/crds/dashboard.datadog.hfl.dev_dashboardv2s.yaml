@@ -49,17 +49,14 @@ spec:
             type: object
             properties:
               default_timeframe:
-                description: The default timeframe applied when opening the dashboard. Set to `null` to clear the dashboard's default timeframe.
                 type: object
                 properties:
                   type:
-                    description: Type of live timeframe.
                     type: string
                     enum:
                     - live
                     - fixed
                   unit:
-                    description: Unit of the time span.
                     type: string
                     enum:
                     - minute
@@ -69,183 +66,129 @@ spec:
                     - month
                     - year
                   value:
-                    description: Value of the live timeframe span.
                     type: integer
                   from:
-                    description: Start time in milliseconds since epoch.
                     type: integer
                   to:
-                    description: End time in milliseconds since epoch.
                     type: integer
                 required:
                 - type
               description:
-                description: Description of the dashboard.
                 nullable: true
                 type: string
               is_read_only:
-                description: 'Whether this dashboard is read-only. If True, only the author and admins can make changes to it.
-
-
-                  This property is deprecated; please use the [Restriction Policies API](https://docs.datadoghq.com/api/latest/restriction-policies/) instead to manage write authorization for individual dashboards.'
                 type: boolean
               layout_type:
-                description: Layout type of the dashboard.
                 type: string
                 enum:
                 - ordered
                 - free
               notify_list:
-                description: List of handles of users to notify when changes are made to this dashboard.
                 nullable: true
                 type: array
                 items:
-                  description: User handles.
                   type: string
               reflow_type:
-                description: 'Reflow type for a **new dashboard layout** dashboard. Set this only when layout type is ''ordered''.
-
-                  If set to ''fixed'', the dashboard expects all widgets to have a layout, and if it''s set to ''auto'',
-
-                  widgets should not have layouts.'
                 type: string
                 enum:
                 - auto
                 - fixed
               restricted_roles:
-                description: A list of role identifiers. Only the author and users associated with at least one of these roles can edit this dashboard.
                 type: array
                 items:
-                  description: A role UUID.
                   type: string
               tabs:
-                description: List of tabs for organizing dashboard widgets into groups.
                 nullable: true
                 type: array
                 items:
-                  description: Dashboard tab for organizing widgets.
                   type: object
                   properties:
                     id:
-                      description: UUID of the tab.
                       type: string
                     name:
-                      description: Name of the tab.
                       type: string
                     widget_ids:
-                      description: List of widget IDs belonging to this tab. The backend also accepts positional references in @N format (1-indexed) as a convenience for Terraform and other declarative tools.
                       type: array
                       items:
-                        description: Widget ID.
                         type: integer
                   required:
                   - id
                   - name
                   - widget_ids
               tags:
-                description: List of team names representing ownership of a dashboard.
                 nullable: true
                 type: array
                 items:
-                  description: The name of a Datadog team of the form `team:<name>`
                   type: string
               template_variable_presets:
-                description: Array of template variables saved views.
                 nullable: true
                 type: array
                 items:
-                  description: Template variables saved views.
                   type: object
                   properties:
                     name:
-                      description: The name of the variable.
                       type: string
                     template_variables:
-                      description: List of variables.
                       type: array
                       items:
-                        description: Template variables saved views.
                         type: object
                         properties:
                           name:
-                            description: The name of the variable.
                             type: string
                           value:
-                            description: (deprecated) The value of the template variable within the saved view. Cannot be used in conjunction with `values`.
                             type: string
                           values:
-                            description: One or many template variable values within the saved view, which will be unioned together using `OR` if more than one is specified. Cannot be used in conjunction with `value`.
                             type: array
                             items:
-                              description: One or many values of the template variable within the saved view.
                               type: string
               template_variables:
-                description: List of template variables for this dashboard.
                 nullable: true
                 type: array
                 items:
-                  description: Template variable.
                   type: object
                   properties:
                     available_values:
-                      description: The list of values that the template variable drop-down is limited to.
                       nullable: true
                       type: array
                       items:
-                        description: Template variable value.
                         type: string
                     default:
-                      description: (deprecated) The default value for the template variable on dashboard load. Cannot be used in conjunction with `defaults`.
                       nullable: true
                       type: string
                     defaults:
-                      description: One or many default values for template variables on load. If more than one default is specified, they will be unioned together with `OR`. Cannot be used in conjunction with `default`.
                       type: array
                       items:
-                        description: One of many default values for the template variable on dashboard load.
                         type: string
                     name:
-                      description: The name of the variable.
                       type: string
                     prefix:
-                      description: The tag prefix associated with the variable. Only tags with this prefix appear in the variable drop-down.
                       nullable: true
                       type: string
                     type:
-                      description: The type of variable. This is to differentiate between filter variables (interpolated in query) and group by variables (interpolated into group by).
                       nullable: true
                       type: string
                   required:
                   - name
               title:
-                description: Title of the dashboard.
                 type: string
               widgets:
-                description: List of widgets to display on the dashboard.
                 type: array
                 items:
-                  description: "Information about widget.\n\n**Note**: The `layout` property is required for widgets in dashboards with `free` `layout_type`.\n      For the **new dashboard layout**, the `layout` property depends on the `reflow_type` of the dashboard.\n      - If `reflow_type` is `fixed`, `layout` is required.\n      - If `reflow_type` is `auto`, `layout` should not be set."
                   type: object
                   properties:
                     definition:
-                      description: "[Definition of the widget](https://docs.datadoghq.com/dashboards/widgets/)."
                       type: object
                       properties:
                         alert_id:
-                          description: ID of the alert to use in the widget.
                           type: string
                         description:
-                          description: The description of the widget.
                           type: string
                         time:
-                          description: Time setting for the widget.
                           type: object
                           properties:
                             hide_incomplete_cost_data:
-                              description: Whether to hide incomplete cost data in the widget.
                               type: boolean
                             live_span:
-                              description: The available timeframes depend on the widget you are using.
                               type: string
                               enum:
                               - 1m
@@ -266,13 +209,11 @@ spec:
                               - 1y
                               - alert
                             type:
-                              description: Type "live" denotes a live span in the new format.
                               type: string
                               enum:
                               - live
                               - fixed
                             unit:
-                              description: Unit of the time span.
                               type: string
                               enum:
                               - minute
@@ -282,29 +223,22 @@ spec:
                               - month
                               - year
                             value:
-                              description: Value of the time span.
                               type: integer
                             from:
-                              description: Start time in milliseconds since epoch.
                               type: integer
                             to:
-                              description: End time in milliseconds since epoch.
                               type: integer
                         title:
-                          description: The title of the widget.
                           type: string
                         title_align:
-                          description: How to align the text on the widget.
                           type: string
                           enum:
                           - center
                           - left
                           - right
                         title_size:
-                          description: Size of the title.
                           type: string
                         type:
-                          description: Type of the alert graph widget.
                           type: string
                           enum:
                           - alert_graph
@@ -352,260 +286,187 @@ spec:
                           - wildcard
                           default: alert_graph
                         viz_type:
-                          description: Whether to display the Alert Graph as a timeseries or a top list.
                           type: string
                           enum:
                           - timeseries
                           - toplist
                         precision:
-                          description: Number of decimal to show. If not defined, will use the raw value.
                           type: integer
                         text_align:
-                          description: How to align the text on the widget.
                           type: string
                           enum:
                           - center
                           - left
                           - right
                         unit:
-                          description: Unit to display with the value.
                           type: string
                         custom_links:
-                          description: List of custom links.
                           type: array
                           items:
-                            description: Custom links help you connect a data value to a URL, like a Datadog page or your AWS console.
                             type: object
                             properties:
                               is_hidden:
-                                description: The flag for toggling context menu link visibility.
                                 type: boolean
                               label:
-                                description: The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
                                 type: string
                               link:
-                                description: The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
                                 type: string
                               override_label:
-                                description: The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
                                 type: string
                         requests:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: List of bar chart widget requests.
                         style:
-                          description: Style customization for a bar chart widget.
                           type: object
                           properties:
                             display:
-                              description: Bar chart widget display options.
                               type: object
                               properties:
                                 legend:
-                                  description: Bar chart widget stacked legend behavior.
                                   type: string
                                   enum:
                                   - automatic
                                   - inline
                                   - none
                                 type:
-                                  description: Bar chart widget stacked display type.
                                   type: string
                                   enum:
                                   - stacked
                                   - flat
                                   default: stacked
                             palette:
-                              description: Color palette to apply to the widget.
                               type: string
                             scaling:
-                              description: Bar chart widget scaling definition.
                               type: string
                               enum:
                               - absolute
                               - relative
                             palette_flip:
-                              description: Whether to flip the palette tones.
                               type: boolean
                             fill_max:
-                              description: Max value to use to color the map.
                               type: string
                             fill_min:
-                              description: Min value to use to color the map.
                               type: string
                         check:
-                          description: Name of the check to use in the widget.
                           type: string
                         group:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: Group reporting a single check.
                         group_by:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: List of tag prefixes to group by in the case of a cluster check.
                         grouping:
-                          description: The kind of grouping to use.
                           type: string
                           enum:
                           - check
                           - cluster
                         tags:
-                          description: List of tags used to filter the groups reporting a cluster check.
                           type: array
                           items:
-                            description: Tag name.
                             type: string
                         legend_size:
-                          description: (Deprecated) The widget legend was replaced by a tooltip and sidebar.
                           type: string
                         markers:
-                          description: List of markers.
                           type: array
                           items:
-                            description: Markers allow you to add visual conditional formatting for your graphs.
                             type: object
                             properties:
                               display_type:
-                                description: "Combination of:\n  - A severity error, warning, ok, or info\n  - A line type: dashed, solid, or bold\nIn this case of a Distribution widget, this can be set to be `percentile`."
                                 type: string
                               label:
-                                description: Label to display over the marker.
                                 type: string
                               time:
-                                description: Timestamp for the widget.
                                 type: string
                               value:
-                                description: 'Value to apply. Can be a single value y = 15 or a range of values 0 < y < 10.
-
-                                  For Distribution widgets with `display_type` set to `percentile`, this should be
-
-                                  a numeric percentile value (for example, "90" for P90).'
                                 type: string
                             required:
                             - value
                         show_legend:
-                          description: (Deprecated) The widget legend was replaced by a tooltip and sidebar.
                           type: boolean
                         xaxis:
-                          description: X Axis controls for the distribution widget.
                           type: object
                           properties:
                             include_zero:
-                              description: True includes zero.
                               type: boolean
                             max:
-                              description: Specifies maximum value to show on the x-axis. It takes a number, percentile (p90 === 90th percentile), or auto for default behavior.
                               type: string
                             min:
-                              description: Specifies minimum value to show on the x-axis. It takes a number, percentile (p90 === 90th percentile), or auto for default behavior.
                               type: string
                             num_buckets:
-                              description: Number of value buckets to target, also known as the resolution of the value bins.
                               type: integer
                             scale:
-                              description: Specifies the scale type. Possible values are `linear`.
                               type: string
                             label:
-                              description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                               type: string
                         yaxis:
-                          description: Y Axis controls for the distribution widget.
                           type: object
                           properties:
                             include_zero:
-                              description: True includes zero.
                               type: boolean
                             label:
-                              description: The label of the axis to display on the graph.
                               type: string
                             max:
-                              description: Specifies the maximum value to show on the y-axis. It takes a number, or auto for default behavior.
                               type: string
                             min:
-                              description: Specifies minimum value to show on the y-axis. It takes a number, or auto for default behavior.
                               type: string
                             scale:
-                              description: Specifies the scale type. Possible values are `linear` or `log`.
                               type: string
                         app_id:
-                          description: UUID of the App Builder app to embed.
                           type: string
                         inputs:
-                          description: Inputs passed to the embedded app.
                           type: array
                           items:
-                            description: An input passed to the embedded app.
                             type: object
                             properties:
                               name:
-                                description: Name of the app input.
                                 type: string
                               value:
-                                description: Value of the app input. The API accepts a string, number, boolean, object, or a non-empty homogeneous array of those types.
                                 x-kubernetes-preserve-unknown-fields: true
                             required:
                             - name
                             - value
                         template_id:
-                          description: ID of the built-in app template to embed.
                           type: string
                         event_size:
-                          description: Size to use to display an event.
                           type: string
                           enum:
                           - s
                           - l
                         query:
-                          description: Query to filter the event stream with.
                           type: string
                         tags_execution:
-                          description: The execution method for multi-value filters. Can be either and or or.
                           type: string
                         background_color:
-                          description: Background color of the widget. Supported values are `white`, `blue`, `purple`, `pink`, `orange`, `yellow`, `green`, `gray`, `vivid_blue`, `vivid_purple`, `vivid_pink`, `vivid_orange`, `vivid_yellow`, `vivid_green`, and `transparent`.
                           type: string
                         color:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: Color of the text.
                         font_size:
-                          description: Size of the text.
                           type: string
                         text:
-                          description: Text to display.
                           type: string
                         grouped_display:
-                          description: Display mode for grouped funnel results.
                           type: string
                           enum:
                           - stacked
                           - side_by_side
                         view:
-                          description: The view of the world that the map should render.
                           type: object
                           properties:
                             focus:
-                              description: The 2-letter ISO code of a country to focus the map on, or `WORLD` for global view, or a region (`EMEA`, `APAC`, `LATAM`), or a continent (`NORTH_AMERICA`, `SOUTH_AMERICA`, `EUROPE`, `AFRICA`, `ASIA`, `OCEANIA`).
                               type: string
                           required:
                           - focus
                         banner_img:
-                          description: URL of image to display as a banner for the group.
                           type: string
                         layout_type:
-                          description: Layout type of the group.
                           type: string
                           enum:
                           - ordered
                         show_title:
-                          description: Whether to show the title or not.
                           type: boolean
                         widgets:
-                          description: List of widget groups.
                           type: array
                           items:
-                            description: "Information about widget.\n\n**Note**: The `layout` property is required for widgets in dashboards with `free` `layout_type`.\n      For the **new dashboard layout**, the `layout` property depends on the `reflow_type` of the dashboard.\n      - If `reflow_type` is `fixed`, `layout` is required.\n      - If `reflow_type` is `auto`, `layout` should not be set."
                             type: object
                             properties:
                               definition:
-                                description: "[Definition of the widget](https://docs.datadoghq.com/dashboards/widgets/)."
                                 type: object
                                 properties:
                                   alert_id:
@@ -843,10 +704,8 @@ spec:
                                   specification:
                                     x-kubernetes-preserve-unknown-fields: true
                               id:
-                                description: ID of the widget.
                                 type: integer
                               layout:
-                                description: The layout for a widget on a `free` or **new dashboard layout** dashboard.
                                 type: object
                                 properties:
                                   height:
@@ -867,14 +726,11 @@ spec:
                             required:
                             - definition
                         label_column:
-                          description: Configuration of the group label column. Its width is sized automatically when omitted.
                           type: object
                           properties:
                             text_formats:
-                              description: Ordered string replacement rules for the group labels.
                               type: array
                               items:
-                                description: A rule for matching and optionally replacing a group label.
                                 type: object
                                 properties:
                                   match:
@@ -884,7 +740,6 @@ spec:
                                 required:
                                 - match
                             width:
-                              description: Width of the label column.
                               type: string
                               enum:
                               - xs
@@ -893,14 +748,11 @@ spec:
                               - l
                               - xl
                         legend:
-                          description: Legend configuration for the heatgrid widget.
                           type: object
                           properties:
                             show_caption:
-                              description: Whether to display the legend caption.
                               type: boolean
                             type:
-                              description: Type of legend to show for the point plot widget.
                               type: string
                               enum:
                               - automatic
@@ -908,75 +760,50 @@ spec:
                               - table
                               - inline
                             hide_percent:
-                              description: Whether to hide the percentages of the groups.
                               type: boolean
                             hide_value:
-                              description: Whether to hide the values of the groups.
                               type: boolean
                         sort:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: Ordering of the heatgrid rows.
                         events:
-                          description: List of widget events. Deprecated - Use `overlay` request type instead.
                           type: array
                           items:
-                            description: 'Event overlay control options.
-
-
-                              See the dedicated [Events JSON schema documentation](https://docs.datadoghq.com/dashboards/graphing_json/widget_json/#events-schema)
-
-                              to learn how to build the `<EVENTS_SCHEMA>`.'
                             type: object
                             properties:
                               q:
-                                description: Query definition.
                                 type: string
                               tags_execution:
-                                description: The execution method for multi-value filters.
                                 type: string
                             required:
                             - q
                         no_group_hosts:
-                          description: Deprecated - Only used by the legacy metric-based format. Use `no_group_hosts` inside `requests` instead.
                           type: boolean
                         no_metric_hosts:
-                          description: Deprecated - Only used by the legacy metric-based format. Use `no_metric_hosts` inside `requests` instead.
                           type: boolean
                         node_type:
-                          description: Which type of node to use in the map.
                           type: string
                           enum:
                           - host
                           - container
                         notes:
-                          description: Notes on the title.
                           type: string
                         scope:
-                          description: Deprecated - Only used by the legacy metric-based format. Use `filter` inside `requests` instead.
                           type: array
                           items:
-                            description: Tags.
                             type: string
                         url:
-                          description: URL of the iframe.
                           type: string
                         has_background:
-                          description: Whether to display a background or not.
                           type: boolean
                         has_border:
-                          description: Whether to display a border or not.
                           type: boolean
                         horizontal_align:
-                          description: Horizontal alignment.
                           type: string
                           enum:
                           - center
                           - left
                           - right
                         margin:
-                          description: 'Size of the margins around the image.
-
-                            **Note**: `small` and `large` values are deprecated.'
                           type: string
                           enum:
                           - sm
@@ -985,9 +812,6 @@ spec:
                           - small
                           - large
                         sizing:
-                          description: 'How to size the image on the widget. The values are based on the image `object-fit` CSS properties.
-
-                            **Note**: `zoom`, `fit` and `center` values are deprecated.'
                           type: string
                           enum:
                           - fill
@@ -999,54 +823,41 @@ spec:
                           - fit
                           - center
                         url_dark_theme:
-                          description: URL of the image in dark mode.
                           type: string
                         vertical_align:
-                          description: Vertical alignment.
                           type: string
                           enum:
                           - center
                           - top
                           - bottom
                         columns:
-                          description: Which columns to display on the widget.
                           type: array
                           items:
-                            description: Column name.
                             type: string
                         indexes:
-                          description: An array of index names to query in the stream. Use [] to query all indexes at once.
                           type: array
                           items:
-                            description: One of the log indexes set up for your organization. [Multiple Indexes](https://docs.datadoghq.com/logs/indexes/#multiple-indexes)
                             type: string
                         logset:
-                          description: ID of the log set to use.
                           type: string
                         message_display:
-                          description: Amount of log lines to display
                           type: string
                           enum:
                           - inline
                           - expanded-md
                           - expanded-lg
                         show_date_column:
-                          description: Whether to show the date column or not
                           type: boolean
                         show_message_column:
-                          description: Whether to show the message column or not
                           type: boolean
                         color_preference:
-                          description: Which color to use on the widget.
                           type: string
                           enum:
                           - background
                           - text
                         count:
-                          description: The number of monitors to display.
                           type: integer
                         display_format:
-                          description: What to display on the widget.
                           type: string
                           enum:
                           - counts
@@ -1056,35 +867,26 @@ spec:
                           - two_column
                           - three_column
                         hide_zero_counts:
-                          description: Whether to show counts of 0 or not.
                           type: boolean
                         show_last_triggered:
-                          description: Whether to show the time that has elapsed since the monitor/group triggered.
                           type: boolean
                         show_priority:
-                          description: Whether to show the priorities column.
                           type: boolean
                         start:
-                          description: The start of the list. Typically 0.
                           type: integer
                         summary_type:
-                          description: Which summary type should be used.
                           type: string
                           enum:
                           - monitors
                           - groups
                           - combined
                         content:
-                          description: Content of the note.
                           type: string
                         has_padding:
-                          description: Whether to add padding or not.
                           type: boolean
                         show_tick:
-                          description: Whether to show a tick or not.
                           type: boolean
                         tick_edge:
-                          description: Define how you want to align the text on the widget.
                           type: string
                           enum:
                           - bottom
@@ -1092,20 +894,15 @@ spec:
                           - right
                           - top
                         tick_pos:
-                          description: Where to position the tick on an edge.
                           type: string
                         powerpack_id:
-                          description: UUID of the associated powerpack.
                           type: string
                         template_variables:
-                          description: Powerpack template variables.
                           type: object
                           properties:
                             controlled_by_powerpack:
-                              description: Template variables controlled at the powerpack level.
                               type: array
                               items:
-                                description: Powerpack template variable contents.
                                 type: object
                                 properties:
                                   name:
@@ -1118,10 +915,8 @@ spec:
                                 - name
                                 - values
                             controlled_externally:
-                              description: Template variables controlled by the external resource, such as the dashboard this powerpack is on.
                               type: array
                               items:
-                                description: Powerpack template variable contents.
                                 type: object
                                 properties:
                                   name:
@@ -1134,61 +929,44 @@ spec:
                                 - name
                                 - values
                         autoscale:
-                          description: Whether to use auto-scaling or not.
                           type: boolean
                         custom_unit:
-                          description: Display a unit of your choice on the widget.
                           type: string
                         timeseries_background:
-                          description: Set a timeseries on the widget background.
                           type: object
                           properties:
                             type:
-                              description: Timeseries is made using an area or bars.
                               type: string
                               enum:
                               - bars
                               - area
                               default: area
                             yaxis:
-                              description: Axis controls for the widget.
                               type: object
                               properties:
                                 include_zero:
-                                  description: Set to `true` to include zero.
                                   type: boolean
                                 label:
-                                  description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                                   type: string
                                 max:
-                                  description: Specifies maximum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 min:
-                                  description: Specifies minimum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 scale:
-                                  description: Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
                                   type: string
                         workflow_id:
-                          description: Workflow id.
                           type: string
                         additional_query_filters:
-                          description: Additional filters applied to the SLO query.
                           type: string
                         global_time_target:
-                          description: Defined global time target.
                           type: string
                         show_error_budget:
-                          description: Defined error budget.
                           type: boolean
                         slo_id:
-                          description: ID of the SLO displayed.
                           type: string
                         time_windows:
-                          description: Times being monitored.
                           type: array
                           items:
-                            description: Define a time window.
                             type: string
                             enum:
                             - 7d
@@ -1200,72 +978,52 @@ spec:
                             - previous_month
                             - global_time
                         view_mode:
-                          description: Define how you want the SLO to be displayed.
                           type: string
                           enum:
                           - overall
                           - component
                           - both
                         view_type:
-                          description: Type of view displayed by the widget.
                           type: string
                         color_by_groups:
-                          description: List of groups used for colors.
                           type: array
                           items:
-                            description: Group name.
                             type: string
                         show_other_links:
-                          description: Whether to show links for "other" category.
                           type: boolean
                         sort_nodes:
-                          description: Whether to sort nodes in the Sankey diagram.
                           type: boolean
                         filters:
-                          description: Your environment and primary tag (or * if enabled for your account).
                           type: array
                           items:
-                            description: Filter name.
                             type: string
                         service:
-                          description: The ID of the service you want to map.
                           type: string
                         env:
-                          description: APM environment.
                           type: string
                         show_breakdown:
-                          description: Whether to show the latency breakdown or not.
                           type: boolean
                         show_distribution:
-                          description: Whether to show the latency distribution or not.
                           type: boolean
                         show_errors:
-                          description: Whether to show the error metrics or not.
                           type: boolean
                         show_hits:
-                          description: Whether to show the hits metrics or not.
                           type: boolean
                         show_latency:
-                          description: Whether to show the latency metrics or not.
                           type: boolean
                         show_resource_list:
-                          description: Whether to show the resource list or not.
                           type: boolean
                         size_format:
-                          description: Size of the widget.
                           type: string
                           enum:
                           - small
                           - medium
                           - large
                         span_name:
-                          description: APM span name.
                           type: string
                         has_uniform_y_axes:
-                          description: Normalize y axes across graphs
                           type: boolean
                         size:
-                          description: Size of the individual graphs in the split.
                           type: string
                           enum:
                           - xs
@@ -1273,14 +1031,11 @@ spec:
                           - md
                           - lg
                         source_widget_definition:
-                          description: The original widget we are splitting on.
                           type: object
                           properties:
                             custom_links:
-                              description: List of custom links.
                               type: array
                               items:
-                                description: Custom links help you connect a data value to a URL, like a Datadog page or your AWS console.
                                 type: object
                                 properties:
                                   is_hidden:
@@ -1292,17 +1047,13 @@ spec:
                                   override_label:
                                     x-kubernetes-preserve-unknown-fields: true
                             description:
-                              description: The description of the widget.
                               type: string
                             requests:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: List of bar chart widget requests.
                             style:
-                              description: Style customization for a bar chart widget.
                               type: object
                               properties:
                                 display:
-                                  description: Bar chart widget display options.
                                   type: object
                                   properties:
                                     legend:
@@ -1310,26 +1061,20 @@ spec:
                                     type:
                                       x-kubernetes-preserve-unknown-fields: true
                                 palette:
-                                  description: Color palette to apply to the widget.
                                   type: string
                                 scaling:
-                                  description: Bar chart widget scaling definition.
                                   type: string
                                   enum:
                                   - absolute
                                   - relative
                                 palette_flip:
-                                  description: Whether to flip the palette tones.
                                   type: boolean
                             time:
-                              description: Time setting for the widget.
                               type: object
                               properties:
                                 hide_incomplete_cost_data:
-                                  description: Whether to hide incomplete cost data in the widget.
                                   type: boolean
                                 live_span:
-                                  description: The available timeframes depend on the widget you are using.
                                   type: string
                                   enum:
                                   - 1m
@@ -1350,13 +1095,11 @@ spec:
                                   - 1y
                                   - alert
                                 type:
-                                  description: Type "live" denotes a live span in the new format.
                                   type: string
                                   enum:
                                   - live
                                   - fixed
                                 unit:
-                                  description: Unit of the time span.
                                   type: string
                                   enum:
                                   - minute
@@ -1366,29 +1109,22 @@ spec:
                                   - month
                                   - year
                                 value:
-                                  description: Value of the time span.
                                   type: integer
                                 from:
-                                  description: Start time in milliseconds since epoch.
                                   type: integer
                                 to:
-                                  description: End time in milliseconds since epoch.
                                   type: integer
                             title:
-                              description: Title of your widget.
                               type: string
                             title_align:
-                              description: How to align the text on the widget.
                               type: string
                               enum:
                               - center
                               - left
                               - right
                             title_size:
-                              description: Size of the title.
                               type: string
                             type:
-                              description: Type of the bar chart widget.
                               type: string
                               enum:
                               - bar_chart
@@ -1403,43 +1139,34 @@ spec:
                               - treemap
                               default: bar_chart
                             view:
-                              description: The view of the world that the map should render.
                               type: object
                               properties:
                                 focus:
-                                  description: The 2-letter ISO code of a country to focus the map on, or `WORLD` for global view, or a region (`EMEA`, `APAC`, `LATAM`), or a continent (`NORTH_AMERICA`, `SOUTH_AMERICA`, `EUROPE`, `AFRICA`, `ASIA`, `OCEANIA`).
                                   type: string
                               required:
                               - focus
                             autoscale:
-                              description: Whether to use auto-scaling or not.
                               type: boolean
                             custom_unit:
-                              description: Display a unit of your choice on the widget.
                               type: string
                             precision:
-                              description: Number of decimals to show. If not defined, the widget uses the raw value.
                               type: integer
                             text_align:
-                              description: How to align the text on the widget.
                               type: string
                               enum:
                               - center
                               - left
                               - right
                             timeseries_background:
-                              description: Set a timeseries on the widget background.
                               type: object
                               properties:
                                 type:
-                                  description: Timeseries is made using an area or bars.
                                   type: string
                                   enum:
                                   - bars
                                   - area
                                   default: area
                                 yaxis:
-                                  description: Axis controls for the widget.
                                   type: object
                                   properties:
                                     include_zero:
@@ -1453,58 +1180,41 @@ spec:
                                     scale:
                                       x-kubernetes-preserve-unknown-fields: true
                             color_by_groups:
-                              description: List of groups used for colors.
                               type: array
                               items:
-                                description: Group name.
                                 type: string
                             xaxis:
-                              description: Axis controls for the widget.
                               type: object
                               properties:
                                 include_zero:
-                                  description: Set to `true` to include zero.
                                   type: boolean
                                 label:
-                                  description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                                   type: string
                                 max:
-                                  description: Specifies maximum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 min:
-                                  description: Specifies minimum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 scale:
-                                  description: Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
                                   type: string
                             yaxis:
-                              description: Axis controls for the widget.
                               type: object
                               properties:
                                 include_zero:
-                                  description: Set to `true` to include zero.
                                   type: boolean
                                 label:
-                                  description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                                   type: string
                                 max:
-                                  description: Specifies maximum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 min:
-                                  description: Specifies minimum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 scale:
-                                  description: Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
                                   type: string
                             hide_total:
-                              description: Show the total value in this widget.
                               type: boolean
                             legend:
-                              description: Configuration of the legend.
                               type: object
                               properties:
                                 type:
-                                  description: Whether or not to show a table legend.
                                   type: string
                                   enum:
                                   - table
@@ -1512,30 +1222,20 @@ spec:
                                   - inline
                                   - automatic
                                 hide_percent:
-                                  description: Whether to hide the percentages of the groups.
                                   type: boolean
                                 hide_value:
-                                  description: Whether to hide the values of the groups.
                                   type: boolean
                               required:
                               - type
                             has_search_bar:
-                              description: Controls the display of the search bar.
                               type: string
                               enum:
                               - always
                               - never
                               - auto
                             events:
-                              description: List of widget events. Deprecated - Use `overlay` request type instead.
                               type: array
                               items:
-                                description: 'Event overlay control options.
-
-
-                                  See the dedicated [Events JSON schema documentation](https://docs.datadoghq.com/dashboards/graphing_json/widget_json/#events-schema)
-
-                                  to learn how to build the `<EVENTS_SCHEMA>`.'
                                 type: object
                                 properties:
                                   q:
@@ -1545,10 +1245,8 @@ spec:
                                 required:
                                 - q
                             legend_columns:
-                              description: Columns displayed in the legend.
                               type: array
                               items:
-                                description: Legend column.
                                 type: string
                                 enum:
                                 - value
@@ -1557,20 +1255,16 @@ spec:
                                 - min
                                 - max
                             legend_layout:
-                              description: Layout of the legend.
                               type: string
                               enum:
                               - auto
                               - horizontal
                               - vertical
                             legend_size:
-                              description: Available legend sizes for a widget. Should be one of "0", "2", "4", "8", "16", or "auto".
                               type: string
                             markers:
-                              description: List of markers.
                               type: array
                               items:
-                                description: Markers allow you to add visual conditional formatting for your graphs.
                                 type: object
                                 properties:
                                   display_type:
@@ -1584,41 +1278,31 @@ spec:
                                 required:
                                 - value
                             right_yaxis:
-                              description: Axis controls for the widget.
                               type: object
                               properties:
                                 include_zero:
-                                  description: Set to `true` to include zero.
                                   type: boolean
                                 label:
-                                  description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                                   type: string
                                 max:
-                                  description: Specifies maximum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 min:
-                                  description: Specifies minimum numeric value to show on the axis. Defaults to `auto`.
                                   type: string
                                 scale:
-                                  description: Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
                                   type: string
                             show_legend:
-                              description: (screenboard only) Show the legend for this widget.
                               type: boolean
                             color_by:
-                              description: (deprecated) The attribute formerly used to determine color in the widget.
                               type: string
                               enum:
                               - user
                             group_by:
-                              description: (deprecated) The attribute formerly used to group elements in the widget.
                               type: string
                               enum:
                               - user
                               - family
                               - process
                             size_by:
-                              description: (deprecated) The attribute formerly used to determine size in the widget.
                               type: string
                               enum:
                               - pct_cpu
@@ -1626,18 +1310,14 @@ spec:
                           required:
                           - requests
                         split_config:
-                          description: Encapsulates all user choices about how to split a graph.
                           type: object
                           properties:
                             limit:
-                              description: Maximum number of graphs to display in the widget.
                               type: integer
                             sort:
-                              description: Controls the order in which graphs appear in the split.
                               type: object
                               properties:
                                 compute:
-                                  description: Defines the metric and aggregation used as the sort value.
                                   type: object
                                   properties:
                                     aggregation:
@@ -1648,7 +1328,6 @@ spec:
                                   - aggregation
                                   - metric
                                 order:
-                                  description: Widget sorting methods.
                                   type: string
                                   enum:
                                   - asc
@@ -1656,10 +1335,8 @@ spec:
                               required:
                               - order
                             split_dimensions:
-                              description: The dimension(s) on which to split the graph
                               type: array
                               items:
-                                description: The property by which the graph splits
                                 type: object
                                 properties:
                                   one_graph_per:
@@ -1667,10 +1344,8 @@ spec:
                                 required:
                                 - one_graph_per
                             static_splits:
-                              description: Manual selection of tags making split graph widget static
                               type: array
                               items:
-                                description: The widget displays one graph for each entry in this parameter.
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
@@ -1679,20 +1354,16 @@ spec:
                           - sort
                           - split_dimensions
                         hide_total:
-                          description: Show the total value in this widget.
                           type: boolean
                         has_search_bar:
-                          description: Controls the display of the search bar.
                           type: string
                           enum:
                           - always
                           - never
                           - auto
                         legend_columns:
-                          description: Columns displayed in the legend.
                           type: array
                           items:
-                            description: Legend column.
                             type: string
                             enum:
                             - value
@@ -1701,63 +1372,49 @@ spec:
                             - min
                             - max
                         legend_layout:
-                          description: Layout of the legend.
                           type: string
                           enum:
                           - auto
                           - horizontal
                           - vertical
                         right_yaxis:
-                          description: Axis controls for the widget.
                           type: object
                           properties:
                             include_zero:
-                              description: Set to `true` to include zero.
                               type: boolean
                             label:
-                              description: The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
                               type: string
                             max:
-                              description: Specifies maximum numeric value to show on the axis. Defaults to `auto`.
                               type: string
                             min:
-                              description: Specifies minimum numeric value to show on the axis. Defaults to `auto`.
                               type: string
                             scale:
-                              description: Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
                               type: string
                         data:
-                          description: Static nodes and edges, stored in columns. Within a table, every column must have the same number of values and a unique `id`.
                           type: object
                           properties:
                             edges:
-                              description: Table of edges, one row per edge.
                               type: object
                               properties:
                                 columns:
-                                  description: Columns of the edges table. Must include one `source` column and one `target` column.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                               required:
                               - columns
                             nodes:
-                              description: Table of nodes, one row per node.
                               type: object
                               properties:
                                 columns:
-                                  description: Columns of the nodes table. Must include an `id` column, unless the list is empty (no nodes).
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                               required:
                               - columns
                         layout:
-                          description: Algorithm that positions nodes and edges. The `hierarchical` layout places nodes in ranks so edges flow in one direction.
                           type: object
                           properties:
                             direction:
-                              description: Direction of ranks. For example, `top-to-bottom` places first-rank nodes at the top and last-rank nodes at the bottom.
                               type: string
                               enum:
                               - top-to-bottom
@@ -1765,7 +1422,6 @@ spec:
                               - left-to-right
                               - right-to-left
                             type:
-                              description: Type of layout algorithm.
                               type: string
                               enum:
                               - hierarchical
@@ -1773,26 +1429,21 @@ spec:
                           required:
                           - direction
                         color_by:
-                          description: (deprecated) The attribute formerly used to determine color in the widget.
                           type: string
                           enum:
                           - user
                         size_by:
-                          description: (deprecated) The attribute formerly used to determine size in the widget.
                           type: string
                           enum:
                           - pct_cpu
                           - pct_mem
                         specification:
-                          description: Vega or Vega-Lite specification for custom visualization rendering. See https://vega.github.io/vega-lite/ for the full grammar reference.
                           type: object
                           properties:
                             contents:
-                              description: The Vega or Vega-Lite JSON specification object.
                               type: object
                               x-kubernetes-preserve-unknown-fields: true
                             type:
-                              description: Type of specification used by the wildcard widget.
                               type: string
                               enum:
                               - vega
@@ -1801,28 +1452,19 @@ spec:
                           - contents
                           - type
                     id:
-                      description: ID of the widget.
                       type: integer
                     layout:
-                      description: The layout for a widget on a `free` or **new dashboard layout** dashboard.
                       type: object
                       properties:
                         height:
-                          description: The height of the widget. Should be a non-negative integer.
                           type: integer
                         is_column_break:
-                          description: 'Whether the widget should be the first one on the second column in high density or not.
-
-                            **Note**: Only for the **new dashboard layout** and only one widget in the dashboard should have this property set to `true`.'
                           type: boolean
                         width:
-                          description: The width of the widget. Should be a non-negative integer.
                           type: integer
                         x:
-                          description: The position of the widget on the x (horizontal) axis. Should be a non-negative integer.
                           type: integer
                         "y":
-                          description: The position of the widget on the y (vertical) axis. Should be a non-negative integer.
                           type: integer
                       required:
                       - height

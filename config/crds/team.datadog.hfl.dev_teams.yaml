@@ -49,61 +49,45 @@ spec:
             type: object
             properties:
               attributes:
-                description: Team creation attributes
                 type: object
                 properties:
                   avatar:
-                    description: Unicode representation of the avatar for the team, limited to a single grapheme
                     nullable: true
                     type: string
                   banner:
-                    description: Banner selection for the team
                     nullable: true
                     type: integer
                   description:
-                    description: Free-form markdown description/content for the team's homepage
                     type: string
                   handle:
-                    description: The team's identifier
                     type: string
                   hidden_modules:
-                    description: Collection of hidden modules for the team
                     type: array
                     items:
-                      description: String identifier of the module
                       type: string
                   name:
-                    description: The name of the team
                     type: string
                   visible_modules:
-                    description: Collection of visible modules for the team
                     type: array
                     items:
-                      description: String identifier of the module
                       type: string
                 required:
                 - handle
                 - name
               relationships:
-                description: Relationships formed with the team on creation
                 type: object
                 properties:
                   users:
-                    description: Relationship to users.
                     type: object
                     properties:
                       data:
-                        description: Relationships to user objects.
                         type: array
                         items:
-                          description: Relationship to user object.
                           type: object
                           properties:
                             id:
-                              description: A unique identifier that represents the user.
                               type: string
                             type:
-                              description: Users resource type.
                               type: string
                               enum:
                               - users
@@ -113,7 +97,6 @@ spec:
                     required:
                     - data
               type:
-                description: Team type
                 type: string
                 enum:
                 - team

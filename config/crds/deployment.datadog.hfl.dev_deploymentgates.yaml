@@ -49,26 +49,20 @@ spec:
             type: object
             properties:
               attributes:
-                description: Parameters for creating a deployment gate.
                 type: object
                 properties:
                   dry_run:
-                    description: Whether this gate is run in dry-run mode.
                     type: boolean
                   env:
-                    description: The environment of the deployment gate.
                     type: string
                   identifier:
-                    description: The identifier of the deployment gate.
                     type: string
                   service:
-                    description: The service of the deployment gate.
                     type: string
                 required:
                 - env
                 - service
               type:
-                description: Deployment gate resource type.
                 type: string
                 enum:
                 - deployment_gate

@@ -49,20 +49,16 @@ spec:
             type: object
             properties:
               attributes:
-                description: Workflows Webhook handle attributes.
                 type: object
                 properties:
                   name:
-                    description: Workflows Webhook handle name.
                     type: string
                   url:
-                    description: Workflows Webhook URL.
                     type: string
                 required:
                 - name
                 - url
               type:
-                description: Specifies the Workflows webhook handle resource type.
                 type: string
                 enum:
                 - workflows-webhook-handle

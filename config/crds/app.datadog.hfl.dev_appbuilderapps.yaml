@@ -49,25 +49,19 @@ spec:
             type: object
             properties:
               attributes:
-                description: App definition attributes such as name, description, and components.
                 type: object
                 properties:
                   components:
-                    description: The UI components that make up the app.
                     type: array
                     items:
-                      description: A grid component. The grid component is the root canvas for an app and contains all other components.
                       type: object
                       properties:
                         events:
-                          description: Events to listen for on the grid component.
                           type: array
                           items:
-                            description: An event on a UI component that triggers a response or action in an app.
                             type: object
                             properties:
                               name:
-                                description: The triggering action for the event.
                                 type: string
                                 enum:
                                 - pageChange
@@ -81,7 +75,6 @@ spec:
                                 - open
                                 - executionFinished
                               type:
-                                description: The response to the event.
                                 type: string
                                 enum:
                                 - custom
@@ -93,23 +86,17 @@ spec:
                                 - downloadFile
                                 - setStateVariableValue
                         id:
-                          description: The ID of the grid component. This property is deprecated; use `name` to identify individual components instead.
                           type: string
                         name:
-                          description: A unique identifier for this grid component. This name is also visible in the app editor.
                           type: string
                         properties:
-                          description: Properties of a grid component.
                           type: object
                           properties:
                             backgroundColor:
-                              description: The background color of the grid.
                               type: string
                             children:
-                              description: The child components of the grid.
                               type: array
                               items:
-                                description: "[Definition of a UI component in the app](https://docs.datadoghq.com/service_management/app_builder/components/)"
                                 type: object
                                 properties:
                                   events:
@@ -128,9 +115,7 @@ spec:
                                 - type
                             isVisible:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: Whether the grid component and its children are visible. If a string, it must be a valid JavaScript expression that evaluates to a boolean.
                         type:
-                          description: The grid component type.
                           type: string
                           enum:
                           - grid
@@ -139,27 +124,20 @@ spec:
                       - name
                       - properties
                   description:
-                    description: A human-readable description for the app.
                     type: string
                   name:
-                    description: The name of the app.
                     type: string
                   queries:
-                    description: An array of queries, such as external actions and state variables, that the app uses.
                     type: array
                     items:
-                      description: A data query used by an app. This can take the form of an external action, a data transformation, or a state variable.
                       type: object
                       properties:
                         events:
-                          description: Events to listen for downstream of the action query.
                           type: array
                           items:
-                            description: An event on a UI component that triggers a response or action in an app.
                             type: object
                             properties:
                               name:
-                                description: The triggering action for the event.
                                 type: string
                                 enum:
                                 - pageChange
@@ -173,7 +151,6 @@ spec:
                                 - open
                                 - executionFinished
                               type:
-                                description: The response to the event.
                                 type: string
                                 enum:
                                 - custom
@@ -185,47 +162,33 @@ spec:
                                 - downloadFile
                                 - setStateVariableValue
                         id:
-                          description: The ID of the action query.
                           type: string
                         name:
-                          description: A unique identifier for this action query. This name is also used to access the query's result throughout the app.
                           type: string
                         properties:
-                          description: The properties of the action query.
                           type: object
                           properties:
                             condition:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: Whether to run this query. If specified, the query will only run if this condition evaluates to `true` in JavaScript and all other conditions are also met.
                             debounceInMs:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: The minimum time in milliseconds that must pass before the query can be triggered again. This is useful for preventing accidental double-clicks from triggering the query multiple times.
                             mockedOutputs:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: The mocked outputs of the action query. This is useful for testing the app without actually running the action.
                             onlyTriggerManually:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: Determines when this query is executed. If set to `false`, the query will run when the app loads and whenever any query arguments change. If set to `true`, the query will only run when manually triggered from elsewhere in the app.
                             outputs:
-                              description: The post-query transformation function, which is a JavaScript function that changes the query's `.outputs` property after the query's execution.
                               type: string
                             pollingIntervalInMs:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: If specified, the app will poll the query at the specified interval in milliseconds. The minimum polling interval is 15 seconds. The query will only poll when the app's browser tab is active.
                             requiresConfirmation:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: Whether to prompt the user to confirm this query before it runs.
                             showToastOnError:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: Whether to display a toast to the user when the query returns an error.
                             spec:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: The definition of the action query.
                             defaultValue:
-                              description: The default value of the state variable.
                               x-kubernetes-preserve-unknown-fields: true
                         type:
-                          description: The action query type.
                           type: string
                           enum:
                           - action
@@ -237,16 +200,12 @@ spec:
                       - name
                       - properties
                   rootInstanceName:
-                    description: The name of the root component of the app. This must be a `grid` component that contains all other components.
                     type: string
                   tags:
-                    description: A list of tags for the app, which can be used to filter apps.
                     type: array
                     items:
-                      description: An individual tag for the app.
                       type: string
               type:
-                description: The app definition type.
                 type: string
                 enum:
                 - appDefinitions

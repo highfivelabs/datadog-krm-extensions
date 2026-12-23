@@ -49,30 +49,22 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes object for creating a Fastly account.
                 type: object
                 properties:
                   api_key:
-                    description: The API key for the Fastly account.
                     type: string
                   name:
-                    description: The name of the Fastly account.
                     type: string
                   services:
-                    description: A list of services belonging to the parent account.
                     type: array
                     items:
-                      description: The schema representation of a Fastly service.
                       type: object
                       properties:
                         id:
-                          description: The ID of the Fastly service
                           type: string
                         tags:
-                          description: A list of tags for the Fastly service.
                           type: array
                           items:
-                            description: A tag for the Fastly service.
                             type: string
                       required:
                       - id
@@ -80,7 +72,6 @@ spec:
                 - api_key
                 - name
               type:
-                description: The JSON:API type for this API. Should always be `fastly-accounts`.
                 type: string
                 enum:
                 - fastly-accounts
