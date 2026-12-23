@@ -16,13 +16,10 @@ metadata:
   name: datadog-krm-extensions-manager
 rules:
 # BEGIN generated CRD rules (hack/gen/rbac.py)
-# ChildOrganization: read only, as it saves new keys in a Secret, which this role may not write.
+# ChildOrganization: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [child.datadog.hfl.dev]
   resources: [childorganizations]
-  verbs: [get, list, watch]
-- apiGroups: [child.datadog.hfl.dev]
-  resources: [childorganizations/status]
-  verbs: [update]
+  verbs: [list, watch]
 - apiGroups: [core.datadog.hfl.dev]
   resources: [connections]
   verbs: [get]
