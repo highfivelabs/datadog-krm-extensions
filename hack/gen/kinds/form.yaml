@@ -20,15 +20,10 @@ fields:
     type: object
     required: [data_definition, ui_definition]
     properties:
+      # Open, as a JSON schema can hold any keyword.
       data_definition:
         type: object
         additionalProperties: true
-        properties:
-          type: {type: string, enum: [object]}
-          title: {type: string}
-          description: {type: string}
-          required: {type: array, items: {type: string}}
-          properties: {type: object, additionalProperties: true}
       ui_definition:
         type: object
         additionalProperties: true

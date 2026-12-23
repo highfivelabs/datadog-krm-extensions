@@ -62,22 +62,7 @@ spec:
                 properties:
                   data_definition:
                     type: object
-                    properties:
-                      type:
-                        type: string
-                        enum:
-                        - object
-                      title:
-                        type: string
-                      description:
-                        type: string
-                      required:
-                        type: array
-                        items:
-                          type: string
-                      properties:
-                        type: object
-                        x-kubernetes-preserve-unknown-fields: true
+                    x-kubernetes-preserve-unknown-fields: true
                     description: The questions, as a JSON schema.
                   ui_definition:
                     type: object
