@@ -139,8 +139,8 @@ What to know before using some of them:
   drift repair. `last_revision.is_published` decides whether the rule is live.
 - **Base64.** Datadog takes the descriptions of static analysis rules and
   rulesets, and an AI rule's `content`, Base64-encoded. Its examples show a
-  custom rule's `code` both encoded and plain; which one it takes was not
-  checked.
+  custom rule's `code` and `tree_sitter_query` both encoded and plain; which
+  one it takes was not checked.
 - `Experiment` makes and changes the draft; it does not launch, pause or
   conclude it. `CostTagDescription` needs `cloud`, because a delete without it
   removes the tag key's description for every cloud. An `AiGatewayPolicy` is

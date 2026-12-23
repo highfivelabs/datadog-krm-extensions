@@ -130,7 +130,7 @@ spec:
                       - filename
                   tree_sitter_query:
                     type: string
-                    description: Datadog's examples show it Base64-encoded.
+                    description: Datadog's examples show it Base64-encoded in one place and plain in another.
                 required:
                 - arguments
                 - category

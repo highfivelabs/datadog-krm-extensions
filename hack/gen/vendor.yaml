@@ -81,7 +81,7 @@ describe:
     spec.last_revision.code: Datadog's examples show it Base64-encoded in one place and plain in another.
     spec.last_revision.description: Base64-encoded.
     spec.last_revision.short_description: Base64-encoded.
-    spec.last_revision.tree_sitter_query: Datadog's examples show it Base64-encoded.
+    spec.last_revision.tree_sitter_query: Datadog's examples show it Base64-encoded in one place and plain in another.
     spec.last_revision.language: The language the rule reads, in capitals (PYTHON).
   StaticAnalysisCustomRuleset:
     spec.name: The ruleset's name, which is its ID.
