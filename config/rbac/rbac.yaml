@@ -15,439 +15,423 @@ kind: ClusterRole
 metadata:
   name: datadog-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - action.datadog.hfl.dev
-  - api.datadog.hfl.dev
-  - apm.datadog.hfl.dev
-  - app.datadog.hfl.dev
-  - application.datadog.hfl.dev
-  - authn.datadog.hfl.dev
-  - aws.datadog.hfl.dev
-  - azure.datadog.hfl.dev
-  - dashboard.datadog.hfl.dev
-  - dataset.datadog.hfl.dev
-  - datastore.datadog.hfl.dev
-  - deployment.datadog.hfl.dev
-  - derived.datadog.hfl.dev
-  - domain.datadog.hfl.dev
-  - downtime.datadog.hfl.dev
-  - gcp.datadog.hfl.dev
-  - governance.datadog.hfl.dev
-  - incident.datadog.hfl.dev
-  - integration.datadog.hfl.dev
-  - ip.datadog.hfl.dev
-  - logs.datadog.hfl.dev
-  - monitor.datadog.hfl.dev
-  - on.datadog.hfl.dev
-  - openapi.datadog.hfl.dev
-  - org.datadog.hfl.dev
-  - powerpack.datadog.hfl.dev
-  - reference.datadog.hfl.dev
-  - role.datadog.hfl.dev
-  - rum.datadog.hfl.dev
-  - secure.datadog.hfl.dev
-  - security.datadog.hfl.dev
-  - service.datadog.hfl.dev
-  - slo.datadog.hfl.dev
-  - synthetics.datadog.hfl.dev
-  - tag.datadog.hfl.dev
-  - team.datadog.hfl.dev
-  - user.datadog.hfl.dev
-  - webhook.datadog.hfl.dev
-  resources:
-  - actionconnections
-  - actionexecutionpolicies
-  - apikeys
-  - apmretentionfilters
-  - appbuilderapps
-  - appkeyregistrations
-  - applicationkeys
-  - authnmappings
-  - awscurconfigs
-  - awswifintakemappings
-  - azureucconfigs
-  - dashboardlists
-  - dashboardv2s
-  - datasets
-  - datastores
-  - deploymentgates
-  - derivedmetrics
-  - domainallowlists
-  - downtimes
-  - gcpucconfigs
-  - governancecontrols
-  - incidentnotificationrules
-  - incidentnotificationtemplates
-  - incidentpostmortemtemplates
-  - incidenttypes
-  - incidentuserdefinedfields
-  - incidentuserdefinedroles
-  - integrationawsaccounts
-  - integrationcloudflareaccounts
-  - integrationconfluentaccounts
-  - integrationconfluentresources
-  - integrationdatabricksaccounts
-  - integrationelasticcloudaccounts
-  - integrationfastlyaccounts
-  - integrationfastlyservices
-  - integrationmsteamstenantbasedhandles
-  - integrationmsteamsworkflowswebhookhandles
-  - integrationpagerduties
-  - integrationslackchannels
-  - integrationsnowflakeaccounts
-  - integrationtwilioaccounts
-  - ipallowlists
-  - logsarchiveorders
-  - logsarchives
-  - logscustomdestinations
-  - logsindexes
-  - logsindexorders
-  - logsmetrics
-  - logspipelineorders
-  - logsrestrictionqueries
-  - monitorconfigpolicies
-  - monitornotificationrules
-  - oncallescalationpolicies
-  - oncallschedules
-  - oncallteamroutingruleses
-  - oncallusernotificationchannels
-  - oncallusernotificationrules
-  - openapiapis
-  - orggroupmemberships
-  - orggrouppolicies
-  - orggrouppolicyoverrides
-  - orggroups
-  - powerpacks
-  - referencetables
-  - roles
-  - rumapplications
-  - rumexclusionfilters
-  - rummetrics
-  - rumoperations
-  - rumretentionfilters
-  - rumretentionquotas
-  - secureembeddashboards
-  - securityfindingsduedaterules
-  - securityfindingsinboxrules
-  - securityfindingsmuterules
-  - securityfindingsseveritymodifierrules
-  - securityfindingsticketcreationrules
-  - securitymonitoringcriticalassets
-  - securitymonitoringfilters
-  - securitymonitoringrules
-  - securitymonitoringsuppressions
-  - securitynotificationrules
-  - serviceaccesstokens
-  - serviceaccountapplicationkeys
-  - slocorrections
-  - syntheticsprivatelocations
-  - tagindexingrules
-  - tagrules
-  - teamhierarchylinkses
-  - teamlinks
-  - teamnotificationrules
-  - teams
-  - users
-  - webhookcustomvariables
-  - webhookoauth2clientcredentialses
-  - webhooks
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - actionconnections/status
-  - actionexecutionpolicies/status
-  - apikeys/status
-  - apmretentionfilters/status
-  - appbuilderapps/status
-  - appkeyregistrations/status
-  - applicationkeys/status
-  - authnmappings/status
-  - awscurconfigs/status
-  - awswifintakemappings/status
-  - azureucconfigs/status
-  - dashboardlists/status
-  - dashboardv2s/status
-  - datasets/status
-  - datastores/status
-  - deploymentgates/status
-  - derivedmetrics/status
-  - domainallowlists/status
-  - downtimes/status
-  - gcpucconfigs/status
-  - governancecontrols/status
-  - incidentnotificationrules/status
-  - incidentnotificationtemplates/status
-  - incidentpostmortemtemplates/status
-  - incidenttypes/status
-  - incidentuserdefinedfields/status
-  - incidentuserdefinedroles/status
-  - integrationawsaccounts/status
-  - integrationcloudflareaccounts/status
-  - integrationconfluentaccounts/status
-  - integrationconfluentresources/status
-  - integrationdatabricksaccounts/status
-  - integrationelasticcloudaccounts/status
-  - integrationfastlyaccounts/status
-  - integrationfastlyservices/status
-  - integrationmsteamstenantbasedhandles/status
-  - integrationmsteamsworkflowswebhookhandles/status
-  - integrationpagerduties/status
-  - integrationslackchannels/status
-  - integrationsnowflakeaccounts/status
-  - integrationtwilioaccounts/status
-  - ipallowlists/status
-  - logsarchiveorders/status
-  - logsarchives/status
-  - logscustomdestinations/status
-  - logsindexes/status
-  - logsindexorders/status
-  - logsmetrics/status
-  - logspipelineorders/status
-  - logsrestrictionqueries/status
-  - monitorconfigpolicies/status
-  - monitornotificationrules/status
-  - oncallescalationpolicies/status
-  - oncallschedules/status
-  - oncallteamroutingruleses/status
-  - oncallusernotificationchannels/status
-  - oncallusernotificationrules/status
-  - openapiapis/status
-  - orggroupmemberships/status
-  - orggrouppolicies/status
-  - orggrouppolicyoverrides/status
-  - orggroups/status
-  - powerpacks/status
-  - referencetables/status
-  - roles/status
-  - rumapplications/status
-  - rumexclusionfilters/status
-  - rummetrics/status
-  - rumoperations/status
-  - rumretentionfilters/status
-  - rumretentionquotas/status
-  - secureembeddashboards/status
-  - securityfindingsduedaterules/status
-  - securityfindingsinboxrules/status
-  - securityfindingsmuterules/status
-  - securityfindingsseveritymodifierrules/status
-  - securityfindingsticketcreationrules/status
-  - securitymonitoringcriticalassets/status
-  - securitymonitoringfilters/status
-  - securitymonitoringrules/status
-  - securitymonitoringsuppressions/status
-  - securitynotificationrules/status
-  - serviceaccesstokens/status
-  - serviceaccountapplicationkeys/status
-  - slocorrections/status
-  - syntheticsprivatelocations/status
-  - tagindexingrules/status
-  - tagrules/status
-  - teamhierarchylinkses/status
-  - teamlinks/status
-  - teamnotificationrules/status
-  - teams/status
-  - users/status
-  - webhookcustomvariables/status
-  - webhookoauth2clientcredentialses/status
-  - webhooks/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - actionconnections/finalizers
-  - actionexecutionpolicies/finalizers
-  - apikeys/finalizers
-  - apmretentionfilters/finalizers
-  - appbuilderapps/finalizers
-  - appkeyregistrations/finalizers
-  - applicationkeys/finalizers
-  - authnmappings/finalizers
-  - awscurconfigs/finalizers
-  - awswifintakemappings/finalizers
-  - azureucconfigs/finalizers
-  - dashboardlists/finalizers
-  - dashboardv2s/finalizers
-  - datasets/finalizers
-  - datastores/finalizers
-  - deploymentgates/finalizers
-  - derivedmetrics/finalizers
-  - domainallowlists/finalizers
-  - downtimes/finalizers
-  - gcpucconfigs/finalizers
-  - governancecontrols/finalizers
-  - incidentnotificationrules/finalizers
-  - incidentnotificationtemplates/finalizers
-  - incidentpostmortemtemplates/finalizers
-  - incidenttypes/finalizers
-  - incidentuserdefinedfields/finalizers
-  - incidentuserdefinedroles/finalizers
-  - integrationawsaccounts/finalizers
-  - integrationcloudflareaccounts/finalizers
-  - integrationconfluentaccounts/finalizers
-  - integrationconfluentresources/finalizers
-  - integrationdatabricksaccounts/finalizers
-  - integrationelasticcloudaccounts/finalizers
-  - integrationfastlyaccounts/finalizers
-  - integrationfastlyservices/finalizers
-  - integrationmsteamstenantbasedhandles/finalizers
-  - integrationmsteamsworkflowswebhookhandles/finalizers
-  - integrationpagerduties/finalizers
-  - integrationslackchannels/finalizers
-  - integrationsnowflakeaccounts/finalizers
-  - integrationtwilioaccounts/finalizers
-  - ipallowlists/finalizers
-  - logsarchiveorders/finalizers
-  - logsarchives/finalizers
-  - logscustomdestinations/finalizers
-  - logsindexes/finalizers
-  - logsindexorders/finalizers
-  - logsmetrics/finalizers
-  - logspipelineorders/finalizers
-  - logsrestrictionqueries/finalizers
-  - monitorconfigpolicies/finalizers
-  - monitornotificationrules/finalizers
-  - oncallescalationpolicies/finalizers
-  - oncallschedules/finalizers
-  - oncallteamroutingruleses/finalizers
-  - oncallusernotificationchannels/finalizers
-  - oncallusernotificationrules/finalizers
-  - openapiapis/finalizers
-  - orggroupmemberships/finalizers
-  - orggrouppolicies/finalizers
-  - orggrouppolicyoverrides/finalizers
-  - orggroups/finalizers
-  - powerpacks/finalizers
-  - referencetables/finalizers
-  - roles/finalizers
-  - rumapplications/finalizers
-  - rumexclusionfilters/finalizers
-  - rummetrics/finalizers
-  - rumoperations/finalizers
-  - rumretentionfilters/finalizers
-  - rumretentionquotas/finalizers
-  - secureembeddashboards/finalizers
-  - securityfindingsduedaterules/finalizers
-  - securityfindingsinboxrules/finalizers
-  - securityfindingsmuterules/finalizers
-  - securityfindingsseveritymodifierrules/finalizers
-  - securityfindingsticketcreationrules/finalizers
-  - securitymonitoringcriticalassets/finalizers
-  - securitymonitoringfilters/finalizers
-  - securitymonitoringrules/finalizers
-  - securitymonitoringsuppressions/finalizers
-  - securitynotificationrules/finalizers
-  - serviceaccesstokens/finalizers
-  - serviceaccountapplicationkeys/finalizers
-  - slocorrections/finalizers
-  - syntheticsprivatelocations/finalizers
-  - tagindexingrules/finalizers
-  - tagrules/finalizers
-  - teamhierarchylinkses/finalizers
-  - teamlinks/finalizers
-  - teamnotificationrules/finalizers
-  - teams/finalizers
-  - users/finalizers
-  - webhookcustomvariables/finalizers
-  - webhookoauth2clientcredentialses/finalizers
-  - webhooks/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - metric.datadog.hfl.dev
-  resources:
-  - metrichistoricalconfigurations
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups:
-  - metric.datadog.hfl.dev
-  resources:
-  - metrichistoricalconfigurations/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups:
-  - metric.datadog.hfl.dev
-  resources:
-  - metrichistoricalconfigurations/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ai.datadog.hfl.dev
-  resources:
-  - aigatewaybudgets
-  - aigatewayratelimits
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups:
-  - ai.datadog.hfl.dev
-  resources:
-  - aigatewaybudgets/status
-  - aigatewayratelimits/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups:
-  - ai.datadog.hfl.dev
-  resources:
-  - aigatewaybudgets/finalizers
-  - aigatewayratelimits/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - oidc.datadog.hfl.dev
-  resources:
-  - oidcidentitymappings
-  - oidcintakemappings
-  - oidcproviders
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups:
-  - oidc.datadog.hfl.dev
-  resources:
-  - oidcidentitymappings/status
-  - oidcintakemappings/status
-  - oidcproviders/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups:
-  - oidc.datadog.hfl.dev
-  resources:
-  - oidcidentitymappings/finalizers
-  - oidcintakemappings/finalizers
-  - oidcproviders/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.datadog.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+# ChildOrganization: watched only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [child.datadog.hfl.dev]
+  resources: [childorganizations]
+  verbs: [list, watch]
+- apiGroups: [core.datadog.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+- apiGroups: [action.datadog.hfl.dev]
+  resources: [actionconnections, actionexecutionpolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [action.datadog.hfl.dev]
+  resources: [actionconnections/status, actionexecutionpolicies/status]
+  verbs: [update]
+- apiGroups: [agentless.datadog.hfl.dev]
+  resources: [agentlessscanningawsscanoptionses, agentlessscanningazurescanoptionses, agentlessscanninggcpscanoptionses]
+  verbs: [get, list, watch, update]
+- apiGroups: [agentless.datadog.hfl.dev]
+  resources: [agentlessscanningawsscanoptionses/status, agentlessscanningazurescanoptionses/status, agentlessscanninggcpscanoptionses/status]
+  verbs: [update]
+- apiGroups: [ai.datadog.hfl.dev]
+  resources: [aigatewaybudgets, aigatewaygovernances, aigatewaymodelgroups, aigatewaymodelpricings, aigatewayproviders, aigatewayratelimits]
+  verbs: [get, list, watch, update]
+- apiGroups: [ai.datadog.hfl.dev]
+  resources: [aigatewaybudgets/status, aigatewaygovernances/status, aigatewaymodelgroups/status, aigatewaymodelpricings/status, aigatewayproviders/status, aigatewayratelimits/status]
+  verbs: [update]
+- apiGroups: [api.datadog.hfl.dev]
+  resources: [apikeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [api.datadog.hfl.dev]
+  resources: [apikeys/status]
+  verbs: [update]
+- apiGroups: [apm.datadog.hfl.dev]
+  resources: [apmretentionfilterorders, apmretentionfilters]
+  verbs: [get, list, watch, update]
+- apiGroups: [apm.datadog.hfl.dev]
+  resources: [apmretentionfilterorders/status, apmretentionfilters/status]
+  verbs: [update]
+- apiGroups: [app.datadog.hfl.dev]
+  resources: [appbuilderapps, appkeyregistrations]
+  verbs: [get, list, watch, update]
+- apiGroups: [app.datadog.hfl.dev]
+  resources: [appbuilderapps/status, appkeyregistrations/status]
+  verbs: [update]
+- apiGroups: [application.datadog.hfl.dev]
+  resources: [applicationkeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [application.datadog.hfl.dev]
+  resources: [applicationkeys/status]
+  verbs: [update]
+- apiGroups: [appsec.datadog.hfl.dev]
+  resources: [appsecwafcustomrules, appsecwafexclusionfilters, appsecwafpolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [appsec.datadog.hfl.dev]
+  resources: [appsecwafcustomrules/status, appsecwafexclusionfilters/status, appsecwafpolicies/status]
+  verbs: [update]
+- apiGroups: [authn.datadog.hfl.dev]
+  resources: [authnmappings]
+  verbs: [get, list, watch, update]
+- apiGroups: [authn.datadog.hfl.dev]
+  resources: [authnmappings/status]
+  verbs: [update]
+- apiGroups: [aws.datadog.hfl.dev]
+  resources: [awscurconfigs, awswifidentitymappings, awswifintakemappings]
+  verbs: [get, list, watch, update]
+- apiGroups: [aws.datadog.hfl.dev]
+  resources: [awscurconfigs/status, awswifidentitymappings/status, awswifintakemappings/status]
+  verbs: [update]
+- apiGroups: [azure.datadog.hfl.dev]
+  resources: [azureucconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [azure.datadog.hfl.dev]
+  resources: [azureucconfigs/status]
+  verbs: [update]
+- apiGroups: [case.datadog.hfl.dev]
+  resources: [caseautomationrules, caseprojects, caseviews]
+  verbs: [get, list, watch, update]
+- apiGroups: [case.datadog.hfl.dev]
+  resources: [caseautomationrules/status, caseprojects/status, caseviews/status]
+  verbs: [update]
+- apiGroups: [cloud.datadog.hfl.dev]
+  resources: [cloudinventorysyncconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [cloud.datadog.hfl.dev]
+  resources: [cloudinventorysyncconfigs/status]
+  verbs: [update]
+- apiGroups: [compliance.datadog.hfl.dev]
+  resources: [compliancecustomframeworks, complianceresourceevaluationfilters]
+  verbs: [get, list, watch, update]
+- apiGroups: [compliance.datadog.hfl.dev]
+  resources: [compliancecustomframeworks/status, complianceresourceevaluationfilters/status]
+  verbs: [update]
+- apiGroups: [cost.datadog.hfl.dev]
+  resources: [costaccountfilters, costbudgets, costcustomforecasts, costunitcosts]
+  verbs: [get, list, watch, update]
+- apiGroups: [cost.datadog.hfl.dev]
+  resources: [costaccountfilters/status, costbudgets/status, costcustomforecasts/status, costunitcosts/status]
+  verbs: [update]
+- apiGroups: [csm.datadog.hfl.dev]
+  resources: [csmownershipconfigurations, csmthreatsagentrules, csmthreatspolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [csm.datadog.hfl.dev]
+  resources: [csmownershipconfigurations/status, csmthreatsagentrules/status, csmthreatspolicies/status]
+  verbs: [update]
+- apiGroups: [custom.datadog.hfl.dev]
+  resources: [customallocationruleorders, customallocationrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [custom.datadog.hfl.dev]
+  resources: [customallocationruleorders/status, customallocationrules/status]
+  verbs: [update]
+- apiGroups: [dashboard.datadog.hfl.dev]
+  resources: [dashboardlists, dashboardv2s]
+  verbs: [get, list, watch, update]
+- apiGroups: [dashboard.datadog.hfl.dev]
+  resources: [dashboardlists/status, dashboardv2s/status]
+  verbs: [update]
+- apiGroups: [dataset.datadog.hfl.dev]
+  resources: [datasets]
+  verbs: [get, list, watch, update]
+- apiGroups: [dataset.datadog.hfl.dev]
+  resources: [datasets/status]
+  verbs: [update]
+- apiGroups: [datastore.datadog.hfl.dev]
+  resources: [datastoreitems, datastores]
+  verbs: [get, list, watch, update]
+- apiGroups: [datastore.datadog.hfl.dev]
+  resources: [datastoreitems/status, datastores/status]
+  verbs: [update]
+- apiGroups: [deployment.datadog.hfl.dev]
+  resources: [deploymentgaterules, deploymentgates]
+  verbs: [get, list, watch, update]
+- apiGroups: [deployment.datadog.hfl.dev]
+  resources: [deploymentgaterules/status, deploymentgates/status]
+  verbs: [update]
+- apiGroups: [derived.datadog.hfl.dev]
+  resources: [derivedmetrics]
+  verbs: [get, list, watch, update]
+- apiGroups: [derived.datadog.hfl.dev]
+  resources: [derivedmetrics/status]
+  verbs: [update]
+- apiGroups: [digital.datadog.hfl.dev]
+  resources: [digitalexperiencejourneys]
+  verbs: [get, list, watch, update]
+- apiGroups: [digital.datadog.hfl.dev]
+  resources: [digitalexperiencejourneys/status]
+  verbs: [update]
+- apiGroups: [domain.datadog.hfl.dev]
+  resources: [domainallowlists]
+  verbs: [get, list, watch, update]
+- apiGroups: [domain.datadog.hfl.dev]
+  resources: [domainallowlists/status]
+  verbs: [update]
+- apiGroups: [downtime.datadog.hfl.dev]
+  resources: [downtimes]
+  verbs: [get, list, watch, update]
+- apiGroups: [downtime.datadog.hfl.dev]
+  resources: [downtimes/status]
+  verbs: [update]
+- apiGroups: [experiment.datadog.hfl.dev]
+  resources: [experimentmetriccollections, experimentmetrics, experimentsubjecttypes]
+  verbs: [get, list, watch, update]
+- apiGroups: [experiment.datadog.hfl.dev]
+  resources: [experimentmetriccollections/status, experimentmetrics/status, experimentsubjecttypes/status]
+  verbs: [update]
+- apiGroups: [feature.datadog.hfl.dev]
+  resources: [featureflagenvironments]
+  verbs: [get, list, watch, update]
+- apiGroups: [feature.datadog.hfl.dev]
+  resources: [featureflagenvironments/status]
+  verbs: [update]
+- apiGroups: [fleet.datadog.hfl.dev]
+  resources: [fleetschedules]
+  verbs: [get, list, watch, update]
+- apiGroups: [fleet.datadog.hfl.dev]
+  resources: [fleetschedules/status]
+  verbs: [update]
+- apiGroups: [gcp.datadog.hfl.dev]
+  resources: [gcpucconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [gcp.datadog.hfl.dev]
+  resources: [gcpucconfigs/status]
+  verbs: [update]
+- apiGroups: [github.datadog.hfl.dev]
+  resources: [githuboidcidentitymappings, githuboidcintakemappings]
+  verbs: [get, list, watch, update]
+- apiGroups: [github.datadog.hfl.dev]
+  resources: [githuboidcidentitymappings/status, githuboidcintakemappings/status]
+  verbs: [update]
+- apiGroups: [governance.datadog.hfl.dev]
+  resources: [governancecontrols]
+  verbs: [get, list, watch, update]
+- apiGroups: [governance.datadog.hfl.dev]
+  resources: [governancecontrols/status]
+  verbs: [update]
+- apiGroups: [idp.datadog.hfl.dev]
+  resources: [idpentityintegrations]
+  verbs: [get, list, watch, update]
+- apiGroups: [idp.datadog.hfl.dev]
+  resources: [idpentityintegrations/status]
+  verbs: [update]
+- apiGroups: [incident.datadog.hfl.dev]
+  resources: [incidentglobalconfigurations, incidentnotificationrules, incidentnotificationtemplates, incidentpostmortemtemplates, incidentrules, incidenttypes, incidentuserdefinedfields, incidentuserdefinedroles]
+  verbs: [get, list, watch, update]
+- apiGroups: [incident.datadog.hfl.dev]
+  resources: [incidentglobalconfigurations/status, incidentnotificationrules/status, incidentnotificationtemplates/status, incidentpostmortemtemplates/status, incidentrules/status, incidenttypes/status, incidentuserdefinedfields/status, incidentuserdefinedroles/status]
+  verbs: [update]
+- apiGroups: [integration.datadog.hfl.dev]
+  resources: [integrationawsaccountccmconfigs, integrationawsaccounts, integrationawseventbridges, integrationazures, integrationcloudflareaccounts, integrationconfluentaccounts, integrationconfluentresources, integrationdatabricksaccounts, integrationelasticcloudaccounts, integrationfastlyaccounts, integrationfastlyservices, integrationgcps, integrationgcpstses, integrationgooglechathandles, integrationgooglechattargetaudiences, integrationjiraissuetemplates, integrationmsteamstenantbasedhandles, integrationmsteamsworkflowswebhookhandles, integrationocitenancies, integrationoktaaccounts, integrationopsgenieserviceobjects, integrationpagerduties, integrationpagerdutysettingses, integrationservicenowtemplates, integrationslackchannels, integrationsnowflakeaccounts, integrationtemporalcloudaccounts, integrationtwilioaccounts, integrationwebaccounts]
+  verbs: [get, list, watch, update]
+- apiGroups: [integration.datadog.hfl.dev]
+  resources: [integrationawsaccountccmconfigs/status, integrationawsaccounts/status, integrationawseventbridges/status, integrationazures/status, integrationcloudflareaccounts/status, integrationconfluentaccounts/status, integrationconfluentresources/status, integrationdatabricksaccounts/status, integrationelasticcloudaccounts/status, integrationfastlyaccounts/status, integrationfastlyservices/status, integrationgcps/status, integrationgcpstses/status, integrationgooglechathandles/status, integrationgooglechattargetaudiences/status, integrationjiraissuetemplates/status, integrationmsteamstenantbasedhandles/status, integrationmsteamsworkflowswebhookhandles/status, integrationocitenancies/status, integrationoktaaccounts/status, integrationopsgenieserviceobjects/status, integrationpagerduties/status, integrationpagerdutysettingses/status, integrationservicenowtemplates/status, integrationslackchannels/status, integrationsnowflakeaccounts/status, integrationtemporalcloudaccounts/status, integrationtwilioaccounts/status, integrationwebaccounts/status]
+  verbs: [update]
+- apiGroups: [ip.datadog.hfl.dev]
+  resources: [ipallowlists]
+  verbs: [get, list, watch, update]
+- apiGroups: [ip.datadog.hfl.dev]
+  resources: [ipallowlists/status]
+  verbs: [update]
+- apiGroups: [llm.datadog.hfl.dev]
+  resources: [llmobsannotationlabelschemas, llmobscustomevaluators]
+  verbs: [get, list, watch, update]
+- apiGroups: [llm.datadog.hfl.dev]
+  resources: [llmobsannotationlabelschemas/status, llmobscustomevaluators/status]
+  verbs: [update]
+- apiGroups: [logs.datadog.hfl.dev]
+  resources: [logsarchiveorders, logsarchivereaders, logsarchives, logscustomdestinations, logscustompipelines, logsindexes, logsindexorders, logsintegrationpipelines, logsmetrics, logspipelineorders, logsrestrictionqueries, logsrestrictionqueryroles]
+  verbs: [get, list, watch, update]
+- apiGroups: [logs.datadog.hfl.dev]
+  resources: [logsarchiveorders/status, logsarchivereaders/status, logsarchives/status, logscustomdestinations/status, logscustompipelines/status, logsindexes/status, logsindexorders/status, logsintegrationpipelines/status, logsmetrics/status, logspipelineorders/status, logsrestrictionqueries/status, logsrestrictionqueryroles/status]
+  verbs: [update]
+- apiGroups: [metric.datadog.hfl.dev]
+  resources: [metrichistoricalconfigurations, metricmetadatas, metrictagconfigurations]
+  verbs: [get, list, watch, update]
+- apiGroups: [metric.datadog.hfl.dev]
+  resources: [metrichistoricalconfigurations/status, metricmetadatas/status, metrictagconfigurations/status]
+  verbs: [update]
+- apiGroups: [monitor.datadog.hfl.dev]
+  resources: [monitorconfigpolicies, monitornotificationrules, monitors, monitortemplates]
+  verbs: [get, list, watch, update]
+- apiGroups: [monitor.datadog.hfl.dev]
+  resources: [monitorconfigpolicies/status, monitornotificationrules/status, monitors/status, monitortemplates/status]
+  verbs: [update]
+- apiGroups: [notebook.datadog.hfl.dev]
+  resources: [notebooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [notebook.datadog.hfl.dev]
+  resources: [notebooks/status]
+  verbs: [update]
+- apiGroups: [observability.datadog.hfl.dev]
+  resources: [observabilitypipelines]
+  verbs: [get, list, watch, update]
+- apiGroups: [observability.datadog.hfl.dev]
+  resources: [observabilitypipelines/status]
+  verbs: [update]
+- apiGroups: [oidc.datadog.hfl.dev]
+  resources: [oidcidentitymappings, oidcintakemappings, oidcproviders]
+  verbs: [get, list, watch, update]
+- apiGroups: [oidc.datadog.hfl.dev]
+  resources: [oidcidentitymappings/status, oidcintakemappings/status, oidcproviders/status]
+  verbs: [update]
+- apiGroups: [on.datadog.hfl.dev]
+  resources: [oncallescalationpolicies, oncallschedules, oncallteamroutingruleses, oncallusernotificationchannels, oncallusernotificationrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [on.datadog.hfl.dev]
+  resources: [oncallescalationpolicies/status, oncallschedules/status, oncallteamroutingruleses/status, oncallusernotificationchannels/status, oncallusernotificationrules/status]
+  verbs: [update]
+- apiGroups: [openapi.datadog.hfl.dev]
+  resources: [openapiapis]
+  verbs: [get, list, watch, update]
+- apiGroups: [openapi.datadog.hfl.dev]
+  resources: [openapiapis/status]
+  verbs: [update]
+- apiGroups: [org.datadog.hfl.dev]
+  resources: [orgconnections, orggroupmemberships, orggrouppolicies, orggrouppolicyoverrides, orggroups]
+  verbs: [get, list, watch, update]
+- apiGroups: [org.datadog.hfl.dev]
+  resources: [orgconnections/status, orggroupmemberships/status, orggrouppolicies/status, orggrouppolicyoverrides/status, orggroups/status]
+  verbs: [update]
+- apiGroups: [organization.datadog.hfl.dev]
+  resources: [organizationconfigvalues, organizationsettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [organization.datadog.hfl.dev]
+  resources: [organizationconfigvalues/status, organizationsettingses/status]
+  verbs: [update]
+- apiGroups: [powerpack.datadog.hfl.dev]
+  resources: [powerpacks]
+  verbs: [get, list, watch, update]
+- apiGroups: [powerpack.datadog.hfl.dev]
+  resources: [powerpacks/status]
+  verbs: [update]
+- apiGroups: [reference.datadog.hfl.dev]
+  resources: [referencetables]
+  verbs: [get, list, watch, update]
+- apiGroups: [reference.datadog.hfl.dev]
+  resources: [referencetables/status]
+  verbs: [update]
+- apiGroups: [report.datadog.hfl.dev]
+  resources: [reportschedules]
+  verbs: [get, list, watch, update]
+- apiGroups: [report.datadog.hfl.dev]
+  resources: [reportschedules/status]
+  verbs: [update]
+- apiGroups: [restriction.datadog.hfl.dev]
+  resources: [restrictionpolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [restriction.datadog.hfl.dev]
+  resources: [restrictionpolicies/status]
+  verbs: [update]
+- apiGroups: [role.datadog.hfl.dev]
+  resources: [rolepermissions, roles]
+  verbs: [get, list, watch, update]
+- apiGroups: [role.datadog.hfl.dev]
+  resources: [rolepermissions/status, roles/status]
+  verbs: [update]
+- apiGroups: [rum.datadog.hfl.dev]
+  resources: [rumapplications, rumarchives, rumexclusionfilters, rummetrics, rumoperationjourneylinks, rumoperations, rumpermanentretentionfilters, rumremoteconfigurations, rumreplayplaylists, rumretentionfilters, rumretentionfiltersorders, rumretentionquotas, rumteamownershipmappings]
+  verbs: [get, list, watch, update]
+- apiGroups: [rum.datadog.hfl.dev]
+  resources: [rumapplications/status, rumarchives/status, rumexclusionfilters/status, rummetrics/status, rumoperationjourneylinks/status, rumoperations/status, rumpermanentretentionfilters/status, rumremoteconfigurations/status, rumreplayplaylists/status, rumretentionfilters/status, rumretentionfiltersorders/status, rumretentionquotas/status, rumteamownershipmappings/status]
+  verbs: [update]
+- apiGroups: [saml.datadog.hfl.dev]
+  resources: [samlconfigurations]
+  verbs: [get, list, watch, update]
+- apiGroups: [saml.datadog.hfl.dev]
+  resources: [samlconfigurations/status]
+  verbs: [update]
+- apiGroups: [scorecard.datadog.hfl.dev]
+  resources: [scorecardcampaigns]
+  verbs: [get, list, watch, update]
+- apiGroups: [scorecard.datadog.hfl.dev]
+  resources: [scorecardcampaigns/status]
+  verbs: [update]
+- apiGroups: [secure.datadog.hfl.dev]
+  resources: [secureembeddashboards]
+  verbs: [get, list, watch, update]
+- apiGroups: [secure.datadog.hfl.dev]
+  resources: [secureembeddashboards/status]
+  verbs: [update]
+- apiGroups: [security.datadog.hfl.dev]
+  resources: [securityfindingsdefaultinboxrules, securityfindingsduedaterules, securityfindingsduedaterulesorders, securityfindingsinboxrules, securityfindingsinboxrulesorders, securityfindingsmuterules, securityfindingsmuterulesorders, securityfindingsseveritymodifierrules, securityfindingsseveritymodifierrulesorders, securityfindingsticketcreationrules, securityfindingsticketcreationrulesorders, securitymonitoringcriticalassets, securitymonitoringdatasets, securitymonitoringdefaultrules, securitymonitoringfilters, securitymonitoringintegrationconfigs, securitymonitoringrules, securitymonitoringsuppressions, securitynotificationrules, securityvulnerabilitynotificationrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [security.datadog.hfl.dev]
+  resources: [securityfindingsdefaultinboxrules/status, securityfindingsduedaterules/status, securityfindingsduedaterulesorders/status, securityfindingsinboxrules/status, securityfindingsinboxrulesorders/status, securityfindingsmuterules/status, securityfindingsmuterulesorders/status, securityfindingsseveritymodifierrules/status, securityfindingsseveritymodifierrulesorders/status, securityfindingsticketcreationrules/status, securityfindingsticketcreationrulesorders/status, securitymonitoringcriticalassets/status, securitymonitoringdatasets/status, securitymonitoringdefaultrules/status, securitymonitoringfilters/status, securitymonitoringintegrationconfigs/status, securitymonitoringrules/status, securitymonitoringsuppressions/status, securitynotificationrules/status, securityvulnerabilitynotificationrules/status]
+  verbs: [update]
+- apiGroups: [sensitive.datadog.hfl.dev]
+  resources: [sensitivedatascannergrouporders, sensitivedatascannergroups, sensitivedatascannerrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [sensitive.datadog.hfl.dev]
+  resources: [sensitivedatascannergrouporders/status, sensitivedatascannergroups/status, sensitivedatascannerrules/status]
+  verbs: [update]
+- apiGroups: [service.datadog.hfl.dev]
+  resources: [serviceaccesstokens, serviceaccountapplicationkeys, serviceaccounts, servicedefinitionyamls]
+  verbs: [get, list, watch, update]
+- apiGroups: [service.datadog.hfl.dev]
+  resources: [serviceaccesstokens/status, serviceaccountapplicationkeys/status, serviceaccounts/status, servicedefinitionyamls/status]
+  verbs: [update]
+- apiGroups: [slo.datadog.hfl.dev]
+  resources: [slocorrections]
+  verbs: [get, list, watch, update]
+- apiGroups: [slo.datadog.hfl.dev]
+  resources: [slocorrections/status]
+  verbs: [update]
+- apiGroups: [software.datadog.hfl.dev]
+  resources: [softwarecatalogs]
+  verbs: [get, list, watch, update]
+- apiGroups: [software.datadog.hfl.dev]
+  resources: [softwarecatalogs/status]
+  verbs: [update]
+- apiGroups: [spans.datadog.hfl.dev]
+  resources: [spansmetrics]
+  verbs: [get, list, watch, update]
+- apiGroups: [spans.datadog.hfl.dev]
+  resources: [spansmetrics/status]
+  verbs: [update]
+- apiGroups: [status.datadog.hfl.dev]
+  resources: [statuspagecomponents, statuspagedegradationtemplates, statuspagemaintenancetemplates, statuspages]
+  verbs: [get, list, watch, update]
+- apiGroups: [status.datadog.hfl.dev]
+  resources: [statuspagecomponents/status, statuspagedegradationtemplates/status, statuspagemaintenancetemplates/status, statuspages/status]
+  verbs: [update]
+- apiGroups: [synthetics.datadog.hfl.dev]
+  resources: [syntheticsconcurrencycaps, syntheticsdowntimes, syntheticsglobalvariables, syntheticsprivatelocations, syntheticssuites]
+  verbs: [get, list, watch, update]
+- apiGroups: [synthetics.datadog.hfl.dev]
+  resources: [syntheticsconcurrencycaps/status, syntheticsdowntimes/status, syntheticsglobalvariables/status, syntheticsprivatelocations/status, syntheticssuites/status]
+  verbs: [update]
+- apiGroups: [tag.datadog.hfl.dev]
+  resources: [tagindexingruleexemptions, tagindexingruleorders, tagindexingrules, tagpipelinerulesetorders, tagpipelinerulesets, tagrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [tag.datadog.hfl.dev]
+  resources: [tagindexingruleexemptions/status, tagindexingruleorders/status, tagindexingrules/status, tagpipelinerulesetorders/status, tagpipelinerulesets/status, tagrules/status]
+  verbs: [update]
+- apiGroups: [team.datadog.hfl.dev]
+  resources: [teamconnections, teamhierarchylinkses, teamlinks, teammemberships, teamnotificationrules, teampermissionsettings, teams, teamsyncs]
+  verbs: [get, list, watch, update]
+- apiGroups: [team.datadog.hfl.dev]
+  resources: [teamconnections/status, teamhierarchylinkses/status, teamlinks/status, teammemberships/status, teamnotificationrules/status, teampermissionsettings/status, teams/status, teamsyncs/status]
+  verbs: [update]
+- apiGroups: [user.datadog.hfl.dev]
+  resources: [userroles, users]
+  verbs: [get, list, watch, update]
+- apiGroups: [user.datadog.hfl.dev]
+  resources: [userroles/status, users/status]
+  verbs: [update]
+- apiGroups: [webhook.datadog.hfl.dev]
+  resources: [webhookcustomvariables, webhookoauth2clientcredentialses, webhooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [webhook.datadog.hfl.dev]
+  resources: [webhookcustomvariables/status, webhookoauth2clientcredentialses/status, webhooks/status]
+  verbs: [update]
+- apiGroups: [workflow.datadog.hfl.dev]
+  resources: [workflowautomations]
+  verbs: [get, list, watch, update]
+- apiGroups: [workflow.datadog.hfl.dev]
+  resources: [workflowautomations/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:

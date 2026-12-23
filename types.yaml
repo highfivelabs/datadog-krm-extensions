@@ -4747,6 +4747,1549 @@ kinds:
   serverFields:
     relationships: {}
   readiness: live
+- kind: AiGatewayGovernance
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewaygovernances
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/governance
+  update:
+    method: PUT
+    path: /api/v2/governance
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: governance
+    attributes:
+      data_capture_mode: metadata_only
+  readiness: fake
+- kind: AiGatewayModelGroup
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewaymodelgroups
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/model-groups
+  read:
+    method: GET
+    path: /api/v2/model-groups/{id}
+  update:
+    method: PATCH
+    path: /api/v2/model-groups/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/model-groups/{id}
+  id:
+    param: id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.bindings
+  - attributes.routing_rule_slugs
+  createOnly:
+  - attributes.bindings
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: model-groups
+    attributes:
+      name: Coding models
+  readiness: fake
+- kind: AiGatewayModelPricing
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewaymodelpricings
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/providers/{provider_id}/models/{canonical}/pricing
+  update:
+    method: PUT
+    path: /api/v2/providers/{provider_id}/models/{canonical}/pricing
+  delete:
+    method: DELETE
+    path: /api/v2/providers/{provider_id}/models/{canonical}/pricing
+  params:
+  - name: provider_id
+    field: providerID
+  - name: canonical
+    field: canonical
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    providerID: example-provider-id
+    canonical: example-canonical
+    type: model-pricing
+    id: gpt-4o
+    attributes:
+      pricing_config:
+        source:
+          type: custom
+        version: 1
+  readiness: fake
+- kind: AiGatewayProvider
+  group: ai.datadog.hfl.dev
+  version: v1alpha1
+  plural: aigatewayproviders
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/providers
+  read:
+    method: GET
+    path: /api/v2/providers/{id}
+  update:
+    method: PATCH
+    path: /api/v2/providers/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/providers/{id}
+  id:
+    param: id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.initial_bindings
+  - attributes.models
+  createOnly:
+  - attributes.initial_bindings
+  - attributes.integration_account_id
+  - attributes.integration_config
+  - attributes.known_provider
+  - attributes.models
+  - attributes.slug
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: providers
+    attributes:
+      name: production-us
+      slug: prod-us
+  serverFields:
+    relationships:
+      models:
+        data: []
+  readiness: fake
+- kind: AppsecWafPolicy
+  group: appsec.datadog.hfl.dev
+  version: v1alpha1
+  plural: appsecwafpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/remote_config/products/asm/waf/policies
+  read:
+    method: GET
+    path: /api/v2/remote_config/products/asm/waf/policies/{policy_id}
+  update:
+    method: PUT
+    path: /api/v2/remote_config/products/asm/waf/policies/{policy_id}
+    carry:
+    - attributes.version
+  delete:
+    method: DELETE
+    path: /api/v2/remote_config/products/asm/waf/policies/{policy_id}
+  id:
+    param: policy_id
+    from: id
+  writeOnly:
+  - attributes.basedOn
+  createOnly:
+  - attributes.basedOn
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      name: Internal Network Policy
+      description: Policy applied to internal web applications.
+      basedOn: recommended
+    type: policy
+  serverFields:
+    meta: {}
+  readiness: fake
+- kind: CaseAutomationRule
+  group: case.datadog.hfl.dev
+  version: v1alpha1
+  plural: caseautomationrules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/cases/projects/{project_id}/rules
+  read:
+    method: GET
+    path: /api/v2/cases/projects/{project_id}/rules/{rule_id}
+  update:
+    method: PUT
+    path: /api/v2/cases/projects/{project_id}/rules/{rule_id}
+  delete:
+    method: DELETE
+    path: /api/v2/cases/projects/{project_id}/rules/{rule_id}
+  params:
+  - name: project_id
+    field: projectID
+  id:
+    param: rule_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    projectID: example-project-id
+    type: rule
+    attributes:
+      name: Auto-assign workflow
+      trigger:
+        type: CASE_CREATED
+      action:
+        type: EXECUTE_WORKFLOW
+        data: {}
+  serverFields:
+    relationships: {}
+  readiness: fake
+- kind: CaseProject
+  group: case.datadog.hfl.dev
+  version: v1alpha1
+  plural: caseprojects
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/cases/projects
+  read:
+    method: GET
+    path: /api/v2/cases/projects/{project_id}
+  update:
+    method: PATCH
+    path: /api/v2/cases/projects/{project_id}
+  delete:
+    method: DELETE
+    path: /api/v2/cases/projects/{project_id}
+  id:
+    param: project_id
+    from: id
+  writeOnly:
+  - attributes.team_uuid
+  createOnly:
+  - attributes.key
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      name: Security Investigation
+      key: SEC
+    type: project
+  serverFields:
+    relationships: {}
+  readiness: fake
+- kind: CaseView
+  group: case.datadog.hfl.dev
+  version: v1alpha1
+  plural: caseviews
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/cases/views
+  read:
+    method: GET
+    path: /api/v2/cases/views/{view_id}
+  update:
+    method: PUT
+    path: /api/v2/cases/views/{view_id}
+  delete:
+    method: DELETE
+    path: /api/v2/cases/views/{view_id}
+  id:
+    param: view_id
+    from: id
+  writeOnly:
+  - attributes.project_id
+  createOnly:
+  - attributes.project_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: view
+    attributes:
+      name: Open bugs
+      query: status:open type:bug
+      project_id: e555e290-ed65-49bd-ae18-8acbfcf18db7
+  serverFields:
+    relationships: {}
+  readiness: fake
+- kind: CostAccountFilter
+  group: cost.datadog.hfl.dev
+  version: v1alpha1
+  plural: costaccountfilters
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/cost/account_filters/{cloud_account_id}
+  update:
+    method: PATCH
+    path: /api/v2/cost/account_filters/{cloud_account_id}
+  params:
+  - name: cloud_account_id
+    field: cloudAccountID
+  writeOnly:
+  - type
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    cloudAccountID: example-cloud-account-id
+    attributes:
+      account_filters: {}
+    type: account_filters_patch_request
+  readiness: fake
+- kind: CostUnitCost
+  group: cost.datadog.hfl.dev
+  version: v1alpha1
+  plural: costunitcosts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/cost/unit_costs
+  read:
+    method: GET
+    path: /api/v2/cost/unit_costs/{unit_cost_id}
+  update:
+    method: PUT
+    path: /api/v2/cost/unit_costs/{unit_cost_id}
+  delete:
+    method: DELETE
+    path: /api/v2/cost/unit_costs/{unit_cost_id}
+  id:
+    param: unit_cost_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: unit_cost
+    attributes:
+      name: Cloud cost per active user
+      numerator_query:
+        queries: []
+        formulas: []
+      denominator_query:
+        queries: []
+        formulas: []
+      unit_label: user
+  readiness: fake
+- kind: CsmOwnershipConfiguration
+  group: csm.datadog.hfl.dev
+  version: v1alpha1
+  plural: csmownershipconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/csm/ownership/settings
+  update:
+    method: POST
+    path: /api/v2/csm/ownership/settings
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: ownership_settings
+    attributes:
+      auto_tag: true
+      confidence_level: high
+  readiness: fake
+- kind: DeploymentGateRule
+  group: deployment.datadog.hfl.dev
+  version: v1alpha1
+  plural: deploymentgaterules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/deployment_gates/{gate_id}/rules
+  read:
+    method: GET
+    path: /api/v2/deployment_gates/{gate_id}/rules/{id}
+  update:
+    method: PUT
+    path: /api/v2/deployment_gates/{gate_id}/rules/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/deployment_gates/{gate_id}/rules/{id}
+  params:
+  - name: gate_id
+    field: gateID
+  id:
+    param: id
+    from: id
+  createOnly:
+  - attributes.type
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    gateID: example-gate-id
+    type: deployment_rule
+    attributes:
+      name: no-alerting-monitors
+      type: monitor
+      dry_run: false
+      options:
+        query: service:checkout env:prod
+        duration: 600
+  readiness: fake
+- kind: DigitalExperienceJourney
+  group: digital.datadog.hfl.dev
+  version: v1alpha1
+  plural: digitalexperiencejourneys
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/dem/journeys
+  read:
+    method: GET
+    path: /api/v2/dem/journeys/{journey_id}
+  update:
+    method: PUT
+    path: /api/v2/dem/journeys/{journey_id}
+  delete:
+    method: DELETE
+    path: /api/v2/dem/journeys/{journey_id}
+  id:
+    param: journey_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: journeys
+    attributes:
+      name: Checkout Flow
+      tags: []
+      journey_rum:
+        rum_steps: []
+  readiness: fake
+- kind: ExperimentMetric
+  group: experiment.datadog.hfl.dev
+  version: v1alpha1
+  plural: experimentmetrics
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/experiments/metrics
+  read:
+    method: GET
+    path: /api/v2/experiments/metrics/{metric_id}
+  update:
+    method: PATCH
+    path: /api/v2/experiments/metrics/{metric_id}
+  delete:
+    method: DELETE
+    path: /api/v2/experiments/metrics/{metric_id}
+  id:
+    param: metric_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: metrics
+    attributes:
+      data_source_type: CUSTOMER_WAREHOUSE
+      desired_change: METRIC_INCREASES
+      name: Checkout conversion
+  readiness: fake
+- kind: ExperimentMetricCollection
+  group: experiment.datadog.hfl.dev
+  version: v1alpha1
+  plural: experimentmetriccollections
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/experiments/metric-collections
+  read:
+    method: GET
+    path: /api/v2/experiments/metric-collections/{metric_collection_id}
+  update:
+    method: PATCH
+    path: /api/v2/experiments/metric-collections/{metric_collection_id}
+  delete:
+    method: DELETE
+    path: /api/v2/experiments/metric-collections/{metric_collection_id}
+  id:
+    param: metric_collection_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      name: Checkout conversion
+    type: metric-collections
+  readiness: fake
+- kind: ExperimentSubjectType
+  group: experiment.datadog.hfl.dev
+  version: v1alpha1
+  plural: experimentsubjecttypes
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/experiments/subject-types
+  read:
+    method: GET
+    path: /api/v2/experiments/subject-types/{subject_type_id}
+  update:
+    method: PATCH
+    path: /api/v2/experiments/subject-types/{subject_type_id}
+  delete:
+    method: DELETE
+    path: /api/v2/experiments/subject-types/{subject_type_id}
+  id:
+    param: subject_type_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: subject-types
+    attributes:
+      name: User
+  readiness: fake
+- kind: FeatureFlagEnvironment
+  group: feature.datadog.hfl.dev
+  version: v1alpha1
+  plural: featureflagenvironments
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/feature-flags/environments
+  read:
+    method: GET
+    path: /api/v2/feature-flags/environments/{environment_id}
+  update:
+    method: PUT
+    path: /api/v2/feature-flags/environments/{environment_id}
+  delete:
+    method: DELETE
+    path: /api/v2/feature-flags/environments/{environment_id}
+  id:
+    param: environment_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: environments
+    attributes:
+      name: env-search-term
+      queries: []
+  readiness: fake
+- kind: IdpEntityIntegration
+  group: idp.datadog.hfl.dev
+  version: v1alpha1
+  plural: idpentityintegrations
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/idp/entity_integrations/{integration_id}
+  update:
+    method: PUT
+    path: /api/v2/idp/entity_integrations/{integration_id}
+  delete:
+    method: DELETE
+    path: /api/v2/idp/entity_integrations/{integration_id}
+  params:
+  - name: integration_id
+    field: integrationID
+  writeOnly:
+  - type
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    integrationID: example-integration-id
+    type: entity_integration_config_requests
+    attributes:
+      config: {}
+  readiness: fake
+- kind: IncidentGlobalConfiguration
+  group: incident.datadog.hfl.dev
+  version: v1alpha1
+  plural: incidentglobalconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/incidents/config/global/settings
+  update:
+    method: PATCH
+    path: /api/v2/incidents/config/global/settings
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: incidents_global_settings
+    attributes:
+      analytics_dashboard_id: abc-def-ghi
+  readiness: fake
+- kind: IncidentRule
+  group: incident.datadog.hfl.dev
+  version: v1alpha1
+  plural: incidentrules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/incidents/config/rules
+  read:
+    method: GET
+    path: /api/v2/incidents/config/rules/{rule_id}
+  update:
+    method: PATCH
+    path: /api/v2/incidents/config/rules/{rule_id}
+  delete:
+    method: DELETE
+    path: /api/v2/incidents/config/rules/{rule_id}
+  id:
+    param: rule_id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.incident_type_uuid
+  - type
+  createOnly:
+  - attributes.condition_table_type
+  - attributes.execution_type
+  - attributes.incident_type_uuid
+  - attributes.match_any_condition
+  - attributes.task_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: incident_rules
+    attributes:
+      execution_type: 1
+      condition_table_type: 1
+      condition: {}
+      task_id: notify-incident-handles-job
+      task_payload: "{}"
+      enabled: true
+  readiness: fake
+- kind: IntegrationGoogleChatHandle
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationgooglechathandles
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles
+    outer:
+      type: google-chat-organization-handle
+  read:
+    method: GET
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+    outer:
+      type: google-chat-organization-handle
+  delete:
+    method: DELETE
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+    outer:
+      type: google-chat-organization-handle
+  params:
+  - name: organization_binding_id
+    field: organizationBindingID
+  id:
+    param: handle_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    organizationBindingID: example-organization-binding-id
+    attributes:
+      name: fake-handle-name
+      space_resource_name: spaces/AAAAAAAAA
+  serverFields:
+    type: google-chat-organization-handle
+  readiness: fake
+- kind: IntegrationGoogleChatTargetAudience
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationgooglechattargetaudiences
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences
+  read:
+    method: GET
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  params:
+  - name: organization_binding_id
+    field: organizationBindingID
+  id:
+    param: target_audience_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    organizationBindingID: example-organization-binding-id
+    type: google-chat-target-audience
+    attributes:
+      audience_name: fake audience name 1
+      audience_id: fake-audience-id-1
+  readiness: fake
+- kind: IntegrationJiraIssueTemplate
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationjiraissuetemplates
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/jira/issue-templates
+  read:
+    method: GET
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  id:
+    param: issue_template_id
+    from: id
+  writeOnly:
+  - attributes.jira-account
+  createOnly:
+  - attributes.issue_type_id
+  - attributes.jira-account
+  - attributes.project_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: jira-issue-template
+    attributes:
+      name: incident-ticket
+      project_id: '10001'
+      issue_type_id: '10002'
+      jira-account:
+        id: 80f16d40-1fba-486e-b1fc-983e6ca19bec
+      fields: {}
+  serverFields:
+    relationships:
+      jira-account:
+        data:
+          id: account-1
+          type: jira-account
+          attributes:
+            consumer_key: consumer-key-1
+            instance_url: https://example.atlassian.net
+  readiness: fake
+- kind: IntegrationOciTenancy
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationocitenancies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/oci/tenancies
+  read:
+    method: GET
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  update:
+    method: PATCH
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  id:
+    param: tenancy_ocid
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.auth_credentials
+  createOnly:
+  - attributes.config_version
+  - attributes.dd_compartment_id
+  - attributes.dd_stack_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: oci_tenancy
+    id: ocid1.tenancy.oc1..example
+    attributes:
+      home_region: us-ashburn-1
+      user_ocid: ocid1.user.oc1..example
+      auth_credentials:
+        fingerprint: 00:11:22
+        private_key: example-private-key
+  readiness: fake
+- kind: IntegrationOktaAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationoktaaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integrations/okta/accounts
+  read:
+    method: GET
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  id:
+    param: account_id
+    from: id
+  writeOnly:
+  - attributes.api_key
+  - attributes.client_secret
+  createOnly:
+  - attributes.name
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      auth_method: oauth
+      domain: https://example.okta.com/
+      name: Okta-Prod
+    type: okta-accounts
+  readiness: fake
+- kind: IntegrationServicenowTemplate
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationservicenowtemplates
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/servicenow/handles
+  read:
+    method: GET
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  update:
+    method: PUT
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  id:
+    param: template_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: servicenow_templates
+    attributes:
+      instance_id: 65b3341b-0680-47f9-a6d4-134db45c603e
+      handle_name: incident-template
+      servicenow_tablename: incident
+  readiness: fake
+- kind: IntegrationTemporalCloudAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationtemporalcloudaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts
+  read:
+    method: GET
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  id:
+    param: account_id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.authentication.token
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: integration-account
+    attributes:
+      name: temporal-cloud-prod
+      authentication:
+        auth_type: bearer_token
+        token: your-token
+      settings: {}
+  readiness: fake
+- kind: IntegrationWebAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationwebaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/web-integrations/{integration_name}/accounts
+  read:
+    method: GET
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  params:
+  - name: integration_name
+    field: integrationName
+  id:
+    param: account_id
+    from: id
+  writeOnly:
+  - attributes.secrets
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    integrationName: example-integration-name
+    attributes:
+      name: my-databricks-account
+      settings: {}
+      secrets: {}
+    type: Account
+  readiness: fake
+- kind: LlmObsAnnotationLabelSchema
+  group: llm.datadog.hfl.dev
+  version: v1alpha1
+  plural: llmobsannotationlabelschemas
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/llm-obs/v1/annotation-queues/{queue_id}/label-schema
+  update:
+    method: PUT
+    path: /api/v2/llm-obs/v1/annotation-queues/{queue_id}/label-schema
+  params:
+  - name: queue_id
+    field: queueID
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    queueID: example-queue-id
+    type: queues
+    attributes:
+      annotation_schema:
+        label_schemas: []
+  readiness: fake
+- kind: LlmObsCustomEvaluator
+  group: llm.datadog.hfl.dev
+  version: v1alpha1
+  plural: llmobscustomevaluators
+  shape: upsert
+  read:
+    method: GET
+    path: /api/unstable/llm-obs/config/evaluators/custom/{eval_name}
+  update:
+    method: PUT
+    path: /api/unstable/llm-obs/config/evaluators/custom/{eval_name}
+  delete:
+    method: DELETE
+    path: /api/unstable/llm-obs/config/evaluators/custom/{eval_name}
+  params:
+  - name: eval_name
+    field: evalName
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    evalName: example-eval-name
+    type: evaluator_config
+    attributes:
+      target:
+        application_name: my-llm-app
+        enabled: true
+  readiness: fake
+- kind: LogsArchiveReader
+  group: logs.datadog.hfl.dev
+  version: v1alpha1
+  plural: logsarchivereaders
+  shape: assoc
+  create:
+    method: POST
+    path: /api/v2/logs/config/archives/{archive_id}/readers
+  read:
+    method: GET
+    path: /api/v2/logs/config/archives/{archive_id}/readers
+    find:
+      list: data
+  delete:
+    method: DELETE
+    path: /api/v2/logs/config/archives/{archive_id}/readers
+    sendBody: true
+  params:
+  - name: archive_id
+    field: archiveID
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    archiveID: example-archive-id
+    id: 3653d3c6-0c75-11ea-ad28-fb5701eabc7d
+    type: roles
+  serverFields:
+    attributes: {}
+    relationships: {}
+  readiness: fake
+- kind: LogsRestrictionQueryRole
+  group: logs.datadog.hfl.dev
+  version: v1alpha1
+  plural: logsrestrictionqueryroles
+  shape: assoc
+  create:
+    method: POST
+    path: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+  read:
+    method: GET
+    path: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+    query:
+      page[size]: '100'
+    find:
+      list: data
+  delete:
+    method: DELETE
+    path: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+    sendBody: true
+  params:
+  - name: restriction_query_id
+    field: restrictionQueryID
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    restrictionQueryID: example-restriction-query-id
+    id: 3653d3c6-0c75-11ea-ad28-fb5701eabc7d
+    type: roles
+  serverFields:
+    attributes: {}
+  readiness: fake
+- kind: MonitorTemplate
+  group: monitor.datadog.hfl.dev
+  version: v1alpha1
+  plural: monitortemplates
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/monitor/template
+  read:
+    method: GET
+    path: /api/v2/monitor/template/{template_id}
+  update:
+    method: PUT
+    path: /api/v2/monitor/template/{template_id}
+  delete:
+    method: DELETE
+    path: /api/v2/monitor/template/{template_id}
+  id:
+    param: template_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: monitor-user-template
+    attributes:
+      title: Postgres CPU Monitor
+      monitor_definition: {}
+      tags: []
+  readiness: fake
+- kind: Notebook
+  group: notebook.datadog.hfl.dev
+  version: v1alpha1
+  plural: notebooks
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/notebooks
+  read:
+    method: GET
+    path: /api/v1/notebooks/{notebook_id}
+  update:
+    method: PUT
+    path: /api/v1/notebooks/{notebook_id}
+  delete:
+    method: DELETE
+    path: /api/v1/notebooks/{notebook_id}
+  id:
+    param: notebook_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: notebooks
+    attributes:
+      name: Example Notebook
+      cells: []
+      time: {}
+  readiness: fake
+- kind: OrganizationConfigValue
+  group: organization.datadog.hfl.dev
+  version: v1alpha1
+  plural: organizationconfigvalues
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/org_configs/{org_config_name}
+  update:
+    method: PATCH
+    path: /api/v2/org_configs/{org_config_name}
+  params:
+  - name: org_config_name
+    field: orgConfigName
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    orgConfigName: example-org-config-name
+    type: org_configs
+    attributes:
+      value: example-value
+  readiness: fake
+- kind: ReportSchedule
+  group: report.datadog.hfl.dev
+  version: v1alpha1
+  plural: reportschedules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/reporting/schedule
+  read:
+    method: GET
+    path: /api/v2/reporting/schedule/{schedule_uuid}
+  update:
+    method: PATCH
+    path: /api/v2/reporting/schedule/{schedule_uuid}
+  delete:
+    method: DELETE
+    path: /api/v2/reporting/schedule/{schedule_uuid}
+  id:
+    param: schedule_uuid
+    from: id
+  createOnly:
+  - attributes.resource_id
+  - attributes.resource_type
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: schedule
+    attributes:
+      resource_id: abc-def-ghi
+      resource_type: dashboard
+      recipients: []
+      rrule: 'DTSTART;TZID=America/New_York:20260601T090000
+
+        RRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0'
+      timezone: America/New_York
+      template_variables: []
+      timeframe: 1w
+      title: Weekly Infrastructure Report
+      description: Weekly summary of infrastructure health.
+  serverFields:
+    relationships:
+      author:
+        data:
+          id: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+          type: users
+  readiness: fake
+- kind: RolePermission
+  group: role.datadog.hfl.dev
+  version: v1alpha1
+  plural: rolepermissions
+  shape: assoc
+  create:
+    method: POST
+    path: /api/v2/roles/{role_id}/permissions
+  read:
+    method: GET
+    path: /api/v2/roles/{role_id}/permissions
+    find:
+      list: data
+  delete:
+    method: DELETE
+    path: /api/v2/roles/{role_id}/permissions
+    sendBody: true
+  params:
+  - name: role_id
+    field: roleID
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    roleID: example-role-id
+    id: example-id
+    type: permissions
+  serverFields:
+    attributes: {}
+  readiness: fake
+- kind: RumArchive
+  group: rum.datadog.hfl.dev
+  version: v1alpha1
+  plural: rumarchives
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v2/rum/config/archive/{app_id}
+  update:
+    method: PUT
+    path: /api/v2/rum/config/archive/{app_id}
+  delete:
+    method: DELETE
+    path: /api/v2/rum/config/archive/{app_id}
+  params:
+  - name: app_id
+    field: appID
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    appID: example-app-id
+    id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+    type: rum_archive_config
+    attributes:
+      enabled: true
+  readiness: fake
+- kind: RumPermanentRetentionFilter
+  group: rum.datadog.hfl.dev
+  version: v1alpha1
+  plural: rumpermanentretentionfilters
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}
+  update:
+    method: PATCH
+    path: /api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}
+  params:
+  - name: app_id
+    field: appID
+  - name: permanent_rf_id
+    field: permanentRfID
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    appID: example-app-id
+    permanentRfID: example-permanent-rf-id
+    id: synthetics_sessions
+    type: permanent_retention_filters
+    attributes: {}
+  readiness: fake
+- kind: RumRemoteConfiguration
+  group: rum.datadog.hfl.dev
+  version: v1alpha1
+  plural: rumremoteconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/remote_config/products/rum/configs/{config_id}
+  update:
+    method: PUT
+    path: /api/v2/remote_config/products/rum/configs/{config_id}
+  params:
+  - name: config_id
+    field: configID
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    configID: example-config-id
+    id: abc12345-1234-5678-abcd-ef1234567890
+    type: rum_sdk_config
+    attributes:
+      rum:
+        session_sample_rate: 75
+        session_replay_sample_rate: 20
+        default_privacy_level: mask
+        enable_privacy_for_action_name: true
+  serverFields:
+    meta:
+      updated_at: '2024-01-15T09:30:00.000Z'
+      updated_by: user@datadoghq.com
+  readiness: fake
+- kind: RumReplayPlaylist
+  group: rum.datadog.hfl.dev
+  version: v1alpha1
+  plural: rumreplayplaylists
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/rum/replay/playlists
+  read:
+    method: GET
+    path: /api/v2/rum/replay/playlists/{playlist_id}
+  update:
+    method: PUT
+    path: /api/v2/rum/replay/playlists/{playlist_id}
+  delete:
+    method: DELETE
+    path: /api/v2/rum/replay/playlists/{playlist_id}
+  id:
+    param: playlist_id
+    from: id
+  updateID: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: rum_replay_playlist
+    attributes:
+      name: checkout-errors
+  readiness: fake
+- kind: RumTeamOwnershipMapping
+  group: rum.datadog.hfl.dev
+  version: v1alpha1
+  plural: rumteamownershipmappings
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/rum/config/teams-ownership/mappings
+  read:
+    method: GET
+    path: /api/v2/rum/config/teams-ownership/mappings/{id}
+  delete:
+    method: DELETE
+    path: /api/v2/rum/config/teams-ownership/mappings/{id}
+  id:
+    param: id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: teams_ownership_mappings
+    attributes:
+      team_handle: team-rum
+      view_name: /checkout
+  readiness: fake
+- kind: SamlConfiguration
+  group: saml.datadog.hfl.dev
+  version: v1alpha1
+  plural: samlconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /api/v2/saml_configurations/{saml_config_uuid}
+  update:
+    method: PATCH
+    path: /api/v2/saml_configurations/{saml_config_uuid}
+  params:
+  - name: saml_config_uuid
+    field: samlConfigUuid
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    samlConfigUuid: example-saml-config-uuid
+    id: 3653d3c6-0c75-11ea-ad28-fb5701eabc7d
+    type: saml_configurations
+    attributes:
+      idp_initiated: true
+  readiness: fake
+- kind: ScorecardCampaign
+  group: scorecard.datadog.hfl.dev
+  version: v1alpha1
+  plural: scorecardcampaigns
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/scorecard/campaigns
+  read:
+    method: GET
+    path: /api/v2/scorecard/campaigns/{campaign_id}
+  update:
+    method: PUT
+    path: /api/v2/scorecard/campaigns/{campaign_id}
+  delete:
+    method: DELETE
+    path: /api/v2/scorecard/campaigns/{campaign_id}
+  id:
+    param: campaign_id
+    from: id
+  writeOnly:
+  - attributes.owner_id
+  - attributes.rule_ids
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: campaign
+    attributes:
+      name: Q1 Security Campaign
+      key: q1-security-2024
+      owner_id: 550e8400-e29b-41d4-a716-446655440000
+      start_date: '2024-01-01T00:00:00Z'
+      rule_ids: []
+  readiness: fake
+- kind: SecurityMonitoringDataset
+  group: security.datadog.hfl.dev
+  version: v1alpha1
+  plural: securitymonitoringdatasets
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/security_monitoring/datasets
+  read:
+    method: GET
+    path: /api/v2/security_monitoring/datasets/{dataset_id}
+  update:
+    method: PATCH
+    path: /api/v2/security_monitoring/datasets/{dataset_id}
+    body:
+      type: datasetUpdate
+    carry:
+    - attributes.version
+  delete:
+    method: DELETE
+    path: /api/v2/security_monitoring/datasets/{dataset_id}
+  id:
+    param: dataset_id
+    from: id
+  writeOnly:
+  - type
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: datasetCreate
+    attributes:
+      definition:
+        data_source: logs
+        name: sample_dataset
+  readiness: fake
+- kind: SecurityMonitoringIntegrationConfig
+  group: security.datadog.hfl.dev
+  version: v1alpha1
+  plural: securitymonitoringintegrationconfigs
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/security_monitoring/configuration/integration_config
+  read:
+    method: GET
+    path: /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}
+  update:
+    method: PATCH
+    path: /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}
+  delete:
+    method: DELETE
+    path: /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}
+  id:
+    param: integration_config_id
+    from: id
+  writeOnly:
+  - attributes.secrets
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: integration_config
+    attributes:
+      domain: siem-test.com
+      integration_type: GOOGLE_WORKSPACE
+      name: My GWS Integration
+  readiness: fake
+- kind: SecurityVulnerabilityNotificationRule
+  group: security.datadog.hfl.dev
+  version: v1alpha1
+  plural: securityvulnerabilitynotificationrules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/security/vulnerabilities/notification_rules
+  read:
+    method: GET
+    path: /api/v2/security/vulnerabilities/notification_rules/{id}
+  update:
+    method: PATCH
+    path: /api/v2/security/vulnerabilities/notification_rules/{id}
+    carry:
+    - attributes.version
+  delete:
+    method: DELETE
+    path: /api/v2/security/vulnerabilities/notification_rules/{id}
+  id:
+    param: id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.routing
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      selectors:
+        trigger_source: security_findings
+      name: Rule 1
+      targets: []
+    type: notification_rules
+  readiness: fake
+- kind: SyntheticsDowntime
+  group: synthetics.datadog.hfl.dev
+  version: v1alpha1
+  plural: syntheticsdowntimes
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/synthetics/downtimes
+  read:
+    method: GET
+    path: /api/v2/synthetics/downtimes/{downtime_id}
+  update:
+    method: PUT
+    path: /api/v2/synthetics/downtimes/{downtime_id}
+  delete:
+    method: DELETE
+    path: /api/v2/synthetics/downtimes/{downtime_id}
+  id:
+    param: downtime_id
+    from: id
+  writeOnly:
+  - attributes.timeSlots
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: downtime
+    attributes:
+      name: Weekly maintenance
+      isEnabled: true
+      timeSlots: []
+      testIds: []
+  readiness: fake
 - kind: ApmRetentionFilterOrder
   group: apm.datadog.hfl.dev
   version: v1alpha1

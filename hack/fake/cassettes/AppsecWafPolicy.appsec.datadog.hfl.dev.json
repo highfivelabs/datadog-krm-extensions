@@ -1,0 +1,112 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/remote_config/products/asm/waf/policies",
+      "body": "{\"data\":{\"attributes\":{\"basedOn\":\"recommended\",\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\"},\"type\":\"policy\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000116\"},\"id\":270000115,\"meta\":{},\"type\":\"policy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000116\"},\"id\":270000115,\"meta\":{},\"type\":\"policy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000116\"},\"id\":270000115,\"meta\":{},\"type\":\"policy\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000116\"},\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000117\"},\"id\":270000115,\"meta\":{},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000117\"},\"id\":270000115,\"meta\":{},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000117\"},\"id\":270000115,\"meta\":{},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "body": "{\"data\":{\"attributes\":{\"version\":\"270000117\"},\"type\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000118\"},\"id\":270000115,\"meta\":{},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000118\"},\"id\":270000115,\"meta\":{},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000118\"},\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000119\"},\"id\":270000115,\"meta\":{},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"Policy applied to internal web applications.\",\"name\":\"Internal Network Policy\",\"version\":\"270000119\"},\"id\":270000115,\"meta\":{},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/remote_config/products/asm/waf/policies/270000115",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
