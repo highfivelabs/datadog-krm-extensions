@@ -63,8 +63,10 @@ spec:
                       properties:
                         name:
                           type: string
+                          description: Datadog documents it as Base64-encoded, and its example shows it plain.
                         description:
                           type: string
+                          description: Datadog documents it as Base64-encoded, and its example shows it plain.
                       required:
                       - description
                       - name

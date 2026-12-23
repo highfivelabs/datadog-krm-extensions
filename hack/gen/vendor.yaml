@@ -78,6 +78,8 @@ describe:
     spec.ruleset_name: The StaticAnalysisCustomRuleset the rule is in.
     spec.name: The rule's name, which is its ID.
     spec.last_revision: The rule as its newest revision has it. A change adds a revision.
+    "spec.last_revision.arguments[].name": Datadog documents it as Base64-encoded, and its example shows it plain.
+    "spec.last_revision.arguments[].description": Datadog documents it as Base64-encoded, and its example shows it plain.
     spec.last_revision.code: Datadog's examples show it Base64-encoded in one place and plain in another.
     spec.last_revision.description: Base64-encoded.
     spec.last_revision.short_description: Base64-encoded.

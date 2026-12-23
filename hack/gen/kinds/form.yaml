@@ -22,6 +22,7 @@ fields:
     properties:
       data_definition:
         type: object
+        additionalProperties: true
         properties:
           type: {type: string, enum: [object]}
           title: {type: string}
