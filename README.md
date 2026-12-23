@@ -66,9 +66,11 @@ and pass `--groups` to the manager.
 
 `AiGatewayBudget` sets spending capacity in microcents over a time window.
 `AiGatewayRateLimit` sets per-minute request, token or spend limits. Supply
-at least one limit in its attributes. Use notification or alert mode to
-get a signal before enabling blocking or enforcement. Scope and window
-fields that Datadog accepts only on create require a new budget to change.
+at least one limit in its attributes. Set `spec.type` to `budgets` for a
+budget or `rate-limits` for a rate limit; neither has a default. Use
+notification or alert mode to get a signal before enabling blocking or
+enforcement. Scope and window fields that Datadog accepts only on create
+require a new budget to change.
 
 ## Custom OIDC federation
 

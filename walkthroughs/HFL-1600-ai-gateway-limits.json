@@ -23,7 +23,7 @@
         {
           "kind": "code",
           "language": "yaml",
-          "code": "apiVersion: ai.datadog.hfl.dev/v1alpha1\nkind: AiGatewayRateLimit\nmetadata:\n  name: gateway-request-limit\nspec:\n  attributes:\n    name: Gateway request limit\n    mode: ALERT\n    requests_per_minute: 600"
+          "code": "apiVersion: ai.datadog.hfl.dev/v1alpha1\nkind: AiGatewayRateLimit\nmetadata:\n  name: gateway-request-limit\nspec:\n  type: rate-limits\n  attributes:\n    name: Gateway request limit\n    mode: ALERT\n    requests_per_minute: 600"
         }
       ]
     },
