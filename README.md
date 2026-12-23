@@ -391,6 +391,9 @@ whose body names it.
   name cannot be changed (a new name is a new organization). The API and
   application keys the create answers (`api_key.key`,
   `application_key.hash`) go to `spec.writeSecretRef`, answered only then.
+  `config/rbac` does not let the manager write Secrets, so it only reads this
+  kind and makes no organization. To use it, add `create` and `update` to the
+  role's Secrets rule and run `hack/gen/rbac.py`.
 - `DatastoreItem` is one item of a datastore, named by `item_key`; each call
   builds its own body from the spec: added with `POST .../items/bulk`
   (`values: [value]`, failing on a conflict), changed with `PATCH .../items`
