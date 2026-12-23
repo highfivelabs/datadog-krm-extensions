@@ -46,7 +46,7 @@ apm,/api/v2/apm/config/metrics/{metric_id},crud,datadog_spans_metric,,SpansMetri
 apm,/api/v2/apm/config/retention-filters/{filter_id},crud,datadog_apm_retention_filter,,ApmRetentionFilter
 app-builder,/api/v2/app-builder/apps/{app_id},crud,datadog_app_builder_app,,AppBuilderApp
 authn_mappings,/api/v2/authn_mappings/{authn_mapping_id},crud,datadog_authn_mapping,,AuthnMapping
-budgets,/api/v2/budgets/{id},crud,,,
+budgets,/api/v2/budgets/{id},crud,datadog_ai_gateway_budget,,AiGatewayBudget
 cases,/api/v2/cases/projects/{project_id},crud,,,
 cases,/api/v2/cases/projects/{project_id}/rules/{rule_id},crud,,,
 cases,/api/v2/cases/views/{view_id},crud,,,
@@ -143,7 +143,7 @@ logs,/api/v2/logs/config/metrics/{metric_id},crud,datadog_logs_metric,,LogsMetri
 logs,/api/v2/logs/config/restriction_queries/{restriction_query_id},crud,datadog_logs_restriction_query,,LogsRestrictionQuery
 logs,/api/v2/logs/config/restriction_queries/{restriction_query_id}/roles,upsert,,,
 metrics,/api/v2/metrics/derived-metrics/{metric_name},crud,datadog_derived_metric,,DerivedMetric
-metrics,/api/v2/metrics/historical-metrics-configurations/{metric_name},crud,,,
+metrics,/api/v2/metrics/historical-metrics-configurations/{metric_name},crud,datadog_historical_metrics_configuration,,MetricHistoricalConfiguration
 metrics,/api/v2/metrics/tag-indexing-rules/{id},crud,datadog_tag_indexing_rule,,TagIndexingRule
 metrics,/api/v2/metrics/{metric_name}/tag-indexing-rule-exemptions,upsert,datadog_tag_indexing_rule_exemption,,TagIndexingRuleExemption
 metrics,/api/v2/metrics/{metric_name}/tags,upsert,datadog_metric_tag_configuration,,MetricTagConfiguration
@@ -171,7 +171,7 @@ policies,/api/v2/policies/{inbound},crud,,,
 powerpacks,/api/v2/powerpacks/{powerpack_id},crud,datadog_powerpack;datadog_powerpack_v2,,Powerpack
 providers,/api/v2/providers/{id},crud,,,
 providers,/api/v2/providers/{provider_id}/models/{canonical}/pricing,upsert,,,
-rate-limits,/api/v2/rate-limits/{id},crud,,,
+rate-limits,/api/v2/rate-limits/{id},crud,datadog_ai_gateway_rate_limit,,AiGatewayRateLimit
 reference-tables,/api/v2/reference-tables/tables/{id},crud,datadog_reference_table,,ReferenceTable
 reference-tables,/api/v2/reference-tables/tables/{id}/rows,upsert,,,
 remote_config,/api/v2/remote_config/products/asm/waf/custom_rules/{custom_rule_id},crud,datadog_appsec_waf_custom_rule,,AppsecWafCustomRule
@@ -251,6 +251,7 @@ wif,/api/v2/wif/aws/intake_mapping/{intake_mapping_id},crud,datadog_aws_wif_inta
 wif,/api/v2/wif/aws/persona_mapping/{persona_mapping_id},crud,datadog_aws_wif_identity_mapping,,AwsWifIdentityMapping
 wif,/api/v2/wif/github/intake_mapping/{intake_mapping_id},crud,datadog_github_oidc_intake_mapping,,GithubOidcIntakeMapping
 wif,/api/v2/wif/github/persona_mapping/{persona_mapping_id},crud,datadog_github_oidc_identity_mapping,,GithubOidcIdentityMapping
-wif,/api/v2/wif/oidc/persona_mapping/{persona_mapping_id},crud,,,
-wif,/api/v2/wif/oidc/provider/{provider_id},crud,,,
+wif,/api/v2/wif/oidc/intake_mapping/{intake_mapping_id},crud,datadog_oidc_intake_mapping,,OidcIntakeMapping
+wif,/api/v2/wif/oidc/persona_mapping/{persona_mapping_id},crud,datadog_oidc_identity_mapping,,OidcIdentityMapping
+wif,/api/v2/wif/oidc/provider/{provider_id},crud,datadog_oidc_provider,,OidcProvider
 workflows,/api/v2/workflows/{workflow_id},crud,datadog_workflow_automation,,WorkflowAutomation

@@ -908,6 +908,8 @@ kinds:
   skip: Workload Protection (CSM Threats) configuration; a paid product, not to be turned on in the trial
 - kind: ObservabilityPipeline
   skip: Observability Pipelines is a paid product; not to be turned on in the trial
+- kind: MetricHistoricalConfiguration
+  skip: needs an existing custom metric with no tag configuration and preview API access
 - kind: MetricMetadata
   skip: a metric's metadata; the metric must have been submitted, and this organization submits no metrics
 - kind: MetricTagConfiguration
@@ -979,3 +981,40 @@ kinds:
   spec: {datastore_id: "{{var:itemStore}}", item_key: "{{name}}", value: {id: "{{name}}", note: first}}
   change: {value: {id: "{{name}}", note: second}}
   noDrift: the value is a free-form object; the update step covers it
+
+- kind: AiGatewayBudget
+  skip: needs an account with AI Gateway and an isolated budget scope
+  spec: {type: budgets, attributes: {name: "{{name}}", capacity_microcents: 100000000, window_policy: MONTHLY, enforcement: NOTIFY}}
+  change: {type: budgets, attributes: {name: "{{name}}", capacity_microcents: 120000000, window_policy: MONTHLY, enforcement: NOTIFY}}
+  drift: {name: "{{name}}", capacity_microcents: 130000000, enforcement: NOTIFY}
+  driftFull: true
+  driftOmit: [window_policy]
+- kind: AiGatewayRateLimit
+  skip: needs an account with AI Gateway and an isolated rate limit scope
+  spec: {type: rate-limits, attributes: {name: "{{name}}", requests_per_minute: 600, mode: ALERT}}
+  change: {type: rate-limits, attributes: {name: "{{name}}", requests_per_minute: 800, mode: ALERT}}
+  drift: {name: "{{name}}", requests_per_minute: 1000, mode: ALERT}
+  driftFull: true
+- kind: OidcProvider
+  skip: requires an isolated organization and a dedicated OIDC issuer
+  replaceSample: true
+  spec:
+    type: custom_oidc_provider_config
+    attributes: {provider_name: example-cluster, discovery_type: oidc_discovery, issuer_url: "https://issuer.example.com", audiences: ["datadog/00000000-0000-0000-0000-000000000001"]}
+- kind: OidcIdentityMapping
+  skip: needs an isolated OIDC provider and a Datadog service account
+  replaceSample: true
+  spec:
+    type: custom_oidc_identity_mapping
+    attributes:
+      account_uuid: "00000000-0000-0000-0000-000000000003"
+      provider_id: "00000000-0000-0000-0000-000000000002"
+      claim_matchers: [{claim: sub, mode: exact, values: ["system:serviceaccount:monitoring:example-controller"]}]
+- kind: OidcIntakeMapping
+  skip: needs an isolated OIDC provider with intake federation
+  replaceSample: true
+  spec:
+    type: custom_oidc_intake_mapping
+    attributes:
+      provider_id: "00000000-0000-0000-0000-000000000002"
+      claim_matchers: [{claim: sub, mode: exact, values: ["system:serviceaccount:monitoring:example-agent"]}]

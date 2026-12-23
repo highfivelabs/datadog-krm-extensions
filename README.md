@@ -25,6 +25,14 @@ shape, keeps those that stand in for a Terraform resource in the gap list
 - `config/crds/`: one CRD per kind, its spec the API's request body
 - `zz_generated.report.md`: the full list
 
+The gap inventory records its baseline provider version in `tf_version`.
+The `additions_since_tf_version` entries identify later Terraform types
+added individually, with the first release that contains each type.
+
+`MetricHistoricalConfiguration` enables historical ingestion for an existing
+custom metric named by `spec.id`. Deleting the object disables historical
+ingestion. Datadog exposes these operations as a preview API.
+
 One generic manager (`cmd/manager`) runs every kind on krm-rest-runtime's
 reconciler: it creates the resource, reads it back every 10 minutes and
 puts back anything changed outside Kubernetes, and deletes it with the
@@ -54,6 +62,27 @@ secret values) go in a Kubernetes Secret, not the spec:
 To run only some API groups, install those groups' CRDs from `config/crds`
 and pass `--groups` to the manager.
 
+## AI Gateway limits
+
+`AiGatewayBudget` sets spending capacity in microcents over a time window.
+`AiGatewayRateLimit` sets per-minute request, token or spend limits. Supply
+at least one limit in its attributes. Set `spec.type` to `budgets` for a
+budget or `rate-limits` for a rate limit; neither has a default. Use
+notification or alert mode to get a signal before enabling blocking or
+enforcement. Scope and window fields that Datadog accepts only on create
+require a new budget to change.
+
+## Custom OIDC federation
+
+`OidcProvider` registers an issuer and its accepted audiences.
+`OidcIdentityMapping` binds matching claims to a Datadog account, while
+`OidcIntakeMapping` grants matching workloads access to intake. Set
+`attributes.provider_id` on a mapping or resolve it through
+`spec.fieldRefs["attributes.provider_id"]` from an `OidcProvider`. Use
+exact claim matchers for individual workloads. Datadog's API creates,
+reads and deletes these resources. A configuration change requires
+deliberate replacement of the affected object.
+
 ## Kinds
 
 | Kind | Terraform equivalent | Shape | Read |
@@ -63,6 +92,8 @@ and pass `--groups` to the manager.
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningAwsScanOptions` | `datadog_agentless_scanning_aws_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/aws/{account_id}` |
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningAzureScanOptions` | `datadog_agentless_scanning_azure_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/azure/{subscription_id}` |
 | `agentless.datadog.hfl.dev/v1alpha1` `AgentlessScanningGcpScanOptions` | `datadog_agentless_scanning_gcp_scan_options` | crud | `GET /api/v2/agentless_scanning/accounts/gcp/{project_id}` |
+| `ai.datadog.hfl.dev/v1alpha1` `AiGatewayBudget` | `datadog_ai_gateway_budget` | crud | `GET /api/v2/budgets/{id}` |
+| `ai.datadog.hfl.dev/v1alpha1` `AiGatewayRateLimit` | `datadog_ai_gateway_rate_limit` | crud | `GET /api/v2/rate-limits/{id}` |
 | `api.datadog.hfl.dev/v1alpha1` `ApiKey` | `datadog_api_key` | crud | `GET /api/v1/api_key/{key}` |
 | `apm.datadog.hfl.dev/v1alpha1` `ApmRetentionFilter` | `datadog_apm_retention_filter` | crud | `GET /api/v2/apm/config/retention-filters/{filter_id}` |
 | `apm.datadog.hfl.dev/v1alpha1` `ApmRetentionFilterOrder` | `datadog_apm_retention_filter_order` | settings | `GET /api/v2/apm/config/retention-filters` |
@@ -144,6 +175,9 @@ and pass `--groups` to the manager.
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorConfigPolicy` | `datadog_monitor_config_policy` | crud | `GET /api/v2/monitor/policy/{policy_id}` |
 | `monitor.datadog.hfl.dev/v1alpha1` `MonitorNotificationRule` | `datadog_monitor_notification_rule` | crud | `GET /api/v2/monitor/notification_rule/{rule_id}` |
 | `observability.datadog.hfl.dev/v1alpha1` `ObservabilityPipeline` | `datadog_observability_pipeline` | crud | `GET /api/v2/obs-pipelines/pipelines/{pipeline_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcIdentityMapping` | `datadog_oidc_identity_mapping` | crud | `GET /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcIntakeMapping` | `datadog_oidc_intake_mapping` | crud | `GET /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}` |
+| `oidc.datadog.hfl.dev/v1alpha1` `OidcProvider` | `datadog_oidc_provider` | crud | `GET /api/v2/wif/oidc/provider/{provider_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallEscalationPolicy` | `datadog_on_call_escalation_policy` | crud | `GET /api/v2/on-call/escalation-policies/{policy_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallSchedule` | `datadog_on_call_schedule` | crud | `GET /api/v2/on-call/schedules/{schedule_id}` |
 | `on.datadog.hfl.dev/v1alpha1` `OnCallTeamRoutingRules` | `datadog_on_call_team_routing_rules` | settings | `GET /api/v2/on-call/teams/{team_id}/routing-rules` |
@@ -247,7 +281,7 @@ whose body names it.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-2 of the 173 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 179 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

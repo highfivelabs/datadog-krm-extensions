@@ -27,6 +27,7 @@ specs:
 - file: supplement/organization-settings.yaml
 - file: supplement/service-accounts.yaml
 - file: supplement/pagerduty-integration.yaml
+- file: supplement/oidc-intake-mapping.yaml
 envelope:
   response:
   - data
@@ -44,6 +45,8 @@ handwritten:
   dir: kinds
 overrides:
   map:
+    datadog_ai_gateway_budget: /api/v2/budgets/{id}
+    datadog_ai_gateway_rate_limit: /api/v2/rate-limits/{id}
     datadog_agentless_scanning_aws_scan_options: /api/v2/agentless_scanning/accounts/aws/{account_id}
     datadog_agentless_scanning_azure_scan_options: /api/v2/agentless_scanning/accounts/azure/{subscription_id}
     datadog_agentless_scanning_gcp_scan_options: /api/v2/agentless_scanning/accounts/gcp/{project_id}
@@ -55,6 +58,9 @@ overrides:
     datadog_aws_wif_identity_mapping: /api/v2/wif/aws/persona_mapping/{persona_mapping_id}
     datadog_github_oidc_identity_mapping: /api/v2/wif/github/persona_mapping/{persona_mapping_id}
     datadog_github_oidc_intake_mapping: /api/v2/wif/github/intake_mapping/{intake_mapping_id}
+    datadog_oidc_identity_mapping: /api/v2/wif/oidc/persona_mapping/{persona_mapping_id}
+    datadog_oidc_intake_mapping: /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}
+    datadog_oidc_provider: /api/v2/wif/oidc/provider/{provider_id}
     datadog_csm_threats_agent_rule: /api/v2/remote_config/products/cws/agent_rules/{agent_rule_id}
     # Deprecated by the provider in favour of datadog_csm_threats_agent_rule; the old
     # cloud_workload_security agent rule API is read-only in the spec now.
@@ -74,6 +80,7 @@ overrides:
     datadog_tag_pipeline_ruleset: /api/v2/tags/enrichment/{ruleset_id}
     datadog_workflow_automation: /api/v2/workflows/{workflow_id}
     datadog_metric_metadata: /api/v1/metrics/{metric_name}
+    datadog_historical_metrics_configuration: /api/v2/metrics/historical-metrics-configurations/{metric_name}
     # Read and deleted at .../budget/{budget_id}/custom-forecast, made and
     # replaced by UpsertCustomForecast (overrides.updates below).
     datadog_cost_custom_forecast: /api/v2/cost/budget/{budget_id}/custom-forecast
@@ -136,6 +143,7 @@ overrides:
     /api/v2/fleet/schedules/{id}: /api/unstable/fleet/schedules/{id}
   # Keep existing kinds' names (and their live records) where more Terraform types share the path.
   kindNames:
+    /api/v2/metrics/historical-metrics-configurations/{metric_name}: MetricHistoricalConfiguration
     /api/v1/dashboard/{dashboard_id}: DashboardV2
     /api/v1/monitor/{monitor_id}: Monitor
     /api/v2/security_monitoring/rules/{rule_id}: SecurityMonitoringRule
@@ -192,6 +200,8 @@ overrides:
     /api/v2/dashboard/{dashboard_id}/shared/secure-embed/{token}: attributes/token
   # Live runs (HFL-618): fields a read never returns.
   writeOnly:
+    # The budget accepts track_existing as a write option and omits it on read.
+    /api/v2/budgets/{id}: [attributes.track_existing]
     # Credentials a read never answers (the provider's sensitive attributes).
     /api/v1/integration/azure: [client_secret]
     /api/v1/integration/gcp: [private_key, private_key_id]
@@ -209,6 +219,9 @@ overrides:
     # Written as attributes.ccm_config.data_export_configs, read back as attributes.data_export_configs.
     /api/v2/integration/aws/accounts/{aws_account_config_id}/ccm_config: [attributes.ccm_config]
   createOnly:
+    # The budget update can change its limit and enforcement, but has no scope or window fields.
+    /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]
+    /api/v2/rate-limits/{id}: [attributes.selector]
     # UpdateRUMOperationStrongLink takes the status only.
     /api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}: [attributes.application_id, attributes.feature_id, attributes.operation_id, attributes.operation_name, attributes.tags]
     # The provider replaces a GCP STS account whose client_email changes.

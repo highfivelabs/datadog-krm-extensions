@@ -1,0 +1,213 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Intake mapping operations from Datadog OpenAPI v2 at 3de5b4313c364adb180e565626306bdd008460aa.
+# Remove this supplement when the main Datadog spec includes these paths.
+# https://github.com/DataDog/datadog-api-client-go/blob/3de5b4313c364adb180e565626306bdd008460aa/.generator/schemas/v2/openapi.yaml
+openapi: 3.0.0
+info:
+  title: Datadog OIDC intake mapping
+  version: '2'
+paths:
+  /api/v2/wif/oidc/intake_mapping:
+    post:
+      operationId: CreateOIDCCloudAuthIntakeMapping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingCreateRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingResponse'
+          description: Success
+  /api/v2/wif/oidc/intake_mapping/{intake_mapping_id}:
+    get:
+      operationId: GetOIDCCloudAuthIntakeMapping
+      parameters:
+      - in: path
+        name: intake_mapping_id
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingResponse'
+          description: Success
+    delete:
+      operationId: DeleteOIDCCloudAuthIntakeMapping
+      parameters:
+      - in: path
+        name: intake_mapping_id
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        '204':
+          description: OK
+components:
+  schemas:
+    OIDCCloudAuthIntakeMappingCreateRequest:
+      properties:
+        data:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingCreateData'
+      required:
+      - data
+      type: object
+    OIDCCloudAuthIntakeMappingCreateData:
+      properties:
+        attributes:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingCreateAttributes'
+        type:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingType'
+      required:
+      - type
+      - attributes
+      type: object
+    OIDCCloudAuthIntakeMappingCreateAttributes:
+      properties:
+        capabilities:
+          $ref: '#/components/schemas/WorkloadIdentityFederationCapabilities'
+        claim_matchers:
+          items:
+            $ref: '#/components/schemas/OIDCCloudAuthClaimMatcherCreate'
+          type: array
+        identity_pattern:
+          example: system:serviceaccount:agents:example-agent
+          maxLength: 500
+          type: string
+        provider_id:
+          example: 00000000-0000-0000-0000-000000000002
+          format: uuid
+          type: string
+      required:
+      - provider_id
+      type: object
+    WorkloadIdentityFederationCapabilities:
+      example:
+      - par_enrollment
+      - remote_config
+      items:
+        maxLength: 64
+        minLength: 1
+        pattern: ^[a-z0-9_]+$
+        type: string
+      type: array
+      uniqueItems: true
+    OIDCCloudAuthClaimMatcherCreate:
+      properties:
+        claim:
+          example: sub
+          type: string
+        mode:
+          $ref: '#/components/schemas/OIDCCloudAuthClaimMatchMode'
+        values:
+          example:
+          - system:serviceaccount:controllers:example-controller
+          items:
+            maxLength: 500
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - claim
+      - values
+      type: object
+    OIDCCloudAuthClaimMatchMode:
+      default: exact
+      enum:
+      - exact
+      - glob
+      example: exact
+      type: string
+      x-enum-varnames:
+      - EXACT
+      - GLOB
+    OIDCCloudAuthIntakeMappingType:
+      default: custom_oidc_intake_mapping
+      enum:
+      - custom_oidc_intake_mapping
+      example: custom_oidc_intake_mapping
+      type: string
+      x-enum-varnames:
+      - CUSTOM_OIDC_INTAKE_MAPPING
+    OIDCCloudAuthIntakeMappingResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingDataResponse'
+      required:
+      - data
+      type: object
+    OIDCCloudAuthIntakeMappingDataResponse:
+      properties:
+        attributes:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingAttributesResponse'
+        id:
+          example: 00000000-0000-0000-0000-000000000004
+          format: uuid
+          type: string
+        type:
+          $ref: '#/components/schemas/OIDCCloudAuthIntakeMappingType'
+      required:
+      - id
+      - type
+      - attributes
+      type: object
+    OIDCCloudAuthIntakeMappingAttributesResponse:
+      properties:
+        capabilities:
+          $ref: '#/components/schemas/WorkloadIdentityFederationCapabilities'
+        claim_matchers:
+          items:
+            $ref: '#/components/schemas/OIDCCloudAuthClaimMatcher'
+          type: array
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        created_by:
+          format: uuid
+          readOnly: true
+          type: string
+        identity_pattern:
+          example: system:serviceaccount:agents:example-agent
+          type: string
+        provider_id:
+          example: 00000000-0000-0000-0000-000000000002
+          format: uuid
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          format: uuid
+          readOnly: true
+          type: string
+      type: object
+    OIDCCloudAuthClaimMatcher:
+      properties:
+        claim:
+          example: sub
+          type: string
+        mode:
+          $ref: '#/components/schemas/OIDCCloudAuthClaimMatchMode'
+        values:
+          example:
+          - system:serviceaccount:controllers:example-controller
+          items:
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - claim
+      - values
+      type: object

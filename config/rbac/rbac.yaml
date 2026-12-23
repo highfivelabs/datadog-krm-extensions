@@ -360,6 +360,87 @@ rules:
   verbs:
   - update
 - apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - metric.datadog.hfl.dev
+  resources:
+  - metrichistoricalconfigurations/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets
+  - aigatewayratelimits
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets/status
+  - aigatewayratelimits/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - ai.datadog.hfl.dev
+  resources:
+  - aigatewaybudgets/finalizers
+  - aigatewayratelimits/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings
+  - oidcintakemappings
+  - oidcproviders
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings/status
+  - oidcintakemappings/status
+  - oidcproviders/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - oidc.datadog.hfl.dev
+  resources:
+  - oidcidentitymappings/finalizers
+  - oidcintakemappings/finalizers
+  - oidcproviders/finalizers
+  verbs:
+  - update
+- apiGroups:
   - core.datadog.hfl.dev
   resources:
   - connections

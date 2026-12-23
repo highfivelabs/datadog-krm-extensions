@@ -1,0 +1,48 @@
+{
+  "summary": "Manage historical ingestion for a Datadog metric with a Kubernetes object and grant the controller access to that kind.",
+  "questions": [],
+  "primer": {
+    "question": "How does Kubernetes manage historical ingestion for one existing Datadog metric?",
+    "use_cases": [
+      {
+        "name": "Move historical ingestion configuration to Kubernetes",
+        "teams": ["Platform operators"],
+        "resources": ["Datadog custom metric", "MetricHistoricalConfiguration", "Datadog manager ClusterRole"],
+        "decided": ["The metric name identifies the configuration.", "The manager has the standard reconciliation permissions for this resource and its subresources."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Manage historical ingestion by metric name",
+      "rationale": "Datadog represents enabled ingestion by the existence of a configuration. Its API creates, reads and deletes that configuration using the metric name as the identifier.",
+      "example": "An operator creates a MetricHistoricalConfiguration with spec.id set to example.late.events. The manager enables historical ingestion for that existing metric. Deleting the Kubernetes object disables ingestion.",
+      "eli5": "The Kubernetes object keeps late data turned on for one named metric while it exists.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: metric.datadog.hfl.dev/v1alpha1\nkind: MetricHistoricalConfiguration\nmetadata:\n  name: late-events\nspec:\n  id: example.late.events"
+        }
+      ]
+    },
+    {
+      "title": "Scope Kubernetes permissions to the new resource",
+      "rationale": "The manager watches the object, updates reconciliation metadata and status, and uses a finalizer to disable historical ingestion on deletion.",
+      "example": "The manager can patch a MetricHistoricalConfiguration status in the metric.datadog.hfl.dev API group and update its finalizer.",
+      "eli5": "Kubernetes lets the manager look after this type of object and record whether its work succeeded.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiGroups: [metric.datadog.hfl.dev]\nresources: [metrichistoricalconfigurations/status]\nverbs: [get, update, patch]"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The Datadog endpoint is in preview. The fake API exercises the contract without a real Datadog organization.",
+    "The new Kubernetes permissions name the resource and its status and finalizers. The deployment keeps its existing named Secret access and uses the existing Datadog Connection."
+  ]
+}
