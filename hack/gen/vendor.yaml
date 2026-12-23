@@ -53,6 +53,46 @@ overrides:
     /api/v2/integration/servicenow/handles/{template_id}: IntegrationServicenowTemplate
     /api/v2/integrations/okta/accounts/{account_id}: IntegrationOktaAccount
     /api/v2/web-integrations/{integration_name}/accounts/{account_id}: IntegrationWebAccount
+    /api/v1/notebooks/{notebook_id}: Notebook
+    /api/v2/cases/projects/{project_id}: CaseProject
+    /api/v2/cases/projects/{project_id}/rules/{rule_id}: CaseAutomationRule
+    /api/v2/cases/views/{view_id}: CaseView
+    /api/v2/dem/journeys/{journey_id}: DigitalExperienceJourney
+    /api/v2/deployment_gates/{gate_id}/rules/{id}: DeploymentGateRule
+    /api/v2/incidents/config/global/settings: IncidentGlobalConfiguration
+    /api/v2/incidents/config/rules/{rule_id}: IncidentRule
+    /api/v2/monitor/template/{template_id}: MonitorTemplate
+    /api/v2/reporting/schedule/{schedule_uuid}: ReportSchedule
+    /api/v2/scorecard/campaigns/{campaign_id}: ScorecardCampaign
+    /api/v2/synthetics/downtimes/{downtime_id}: SyntheticsDowntime
+    /api/unstable/llm-obs/config/evaluators/custom/{eval_name}: LlmObsCustomEvaluator
+    /api/v2/cost/account_filters/{cloud_account_id}: CostAccountFilter
+    /api/v2/cost/unit_costs/{unit_cost_id}: CostUnitCost
+    /api/v2/csm/ownership/settings: CsmOwnershipConfiguration
+    /api/v2/experiments/metric-collections/{metric_collection_id}: ExperimentMetricCollection
+    /api/v2/experiments/metrics/{metric_id}: ExperimentMetric
+    /api/v2/experiments/subject-types/{subject_type_id}: ExperimentSubjectType
+    /api/v2/feature-flags/environments/{environment_id}: FeatureFlagEnvironment
+    /api/v2/governance: AiGatewayGovernance
+    /api/v2/idp/entity_integrations/{integration_id}: IdpEntityIntegration
+    /api/v2/llm-obs/v1/annotation-queues/{queue_id}/label-schema: LlmObsAnnotationLabelSchema
+    /api/v2/logs/config/archives/{archive_id}/readers: LogsArchiveReader
+    /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles: LogsRestrictionQueryRole
+    /api/v2/model-groups/{id}: AiGatewayModelGroup
+    /api/v2/org_configs/{org_config_name}: OrganizationConfigValue
+    /api/v2/providers/{id}: AiGatewayProvider
+    /api/v2/providers/{provider_id}/models/{canonical}/pricing: AiGatewayModelPricing
+    /api/v2/remote_config/products/asm/waf/policies/{policy_id}: AppsecWafPolicy
+    /api/v2/remote_config/products/rum/configs/{config_id}: RumRemoteConfiguration
+    /api/v2/roles/{role_id}/permissions: RolePermission
+    /api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}: RumPermanentRetentionFilter
+    /api/v2/rum/config/archive/{app_id}: RumArchive
+    /api/v2/rum/config/teams-ownership/mappings/{id}: RumTeamOwnershipMapping
+    /api/v2/rum/replay/playlists/{playlist_id}: RumReplayPlaylist
+    /api/v2/saml_configurations/{saml_config_uuid}: SamlConfiguration
+    /api/v2/security/vulnerabilities/notification_rules/{id}: SecurityVulnerabilityNotificationRule
+    /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}: SecurityMonitoringIntegrationConfig
+    /api/v2/security_monitoring/datasets/{dataset_id}: SecurityMonitoringDataset
   apiSamples:
     /api/v2/integration/jira/issue-templates/{issue_template_id}:
       type: jira-issue-template
@@ -64,6 +104,17 @@ overrides:
         home_region: us-ashburn-1
         user_ocid: ocid1.user.oc1..example
         auth_credentials: {fingerprint: "00:11:22", private_key: example-private-key}
+    /api/v2/incidents/config/global/settings:
+      attributes: {analytics_dashboard_id: abc-def-ghi}
+    /api/v2/deployment_gates/{gate_id}/rules/{id}:
+      attributes: {name: no-alerting-monitors, type: monitor, dry_run: false, options: {query: "service:checkout env:prod", duration: 600}}
+    /api/v2/rum/replay/playlists/{playlist_id}:
+      attributes: {name: checkout-errors}
+    /api/v2/saml_configurations/{saml_config_uuid}:
+      attributes: {idp_initiated: true}
+  carry:
+    # UpdateApplicationSecurityWafPolicy takes the version it replaces.
+    /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.version]
   map:
     datadog_ai_gateway_budget: /api/v2/budgets/{id}
     datadog_ai_gateway_rate_limit: /api/v2/rate-limits/{id}
@@ -201,11 +252,29 @@ overrides:
     delete: /api/v2/roles/{role_id}/users
     deleteMethod: delete
     list: data
+  # Links of a role: made by a POST naming it, listed there, undone by a
+  # DELETE naming it, as UserRole's (above).
+  - create: /api/v2/roles/{role_id}/permissions
+    read: /api/v2/roles/{role_id}/permissions
+    delete: /api/v2/roles/{role_id}/permissions
+    deleteMethod: delete
+    list: data
+  - create: /api/v2/logs/config/archives/{archive_id}/readers
+    read: /api/v2/logs/config/archives/{archive_id}/readers
+    delete: /api/v2/logs/config/archives/{archive_id}/readers
+    deleteMethod: delete
+    list: data
+  - create: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+    read: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+    delete: /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles
+    deleteMethod: delete
+    list: data
   readQuery:
     # The operation's links only, 200 a page (the most it answers).
     /api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}: {operation_id: "{attributes.operation_id}", "page[limit]": 200}
     # 10 users a page unless asked; the link is looked for on every page.
     /api/v2/roles/{role_id}/users: {"page[size]": 100}
+    /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles: {"page[size]": 100}
     # 10 a page unless asked (the provider asks for 100 and pages on); the runtime reads one page.
     /api/v2/team/{team_id}/memberships/{user_id}: {"page[size]": 100}
   # Live runs (HFL-618): where a create answers the item's key.
@@ -244,6 +313,22 @@ overrides:
     /api/v2/integration/oci/tenancies/{tenancy_ocid}: [attributes.auth_credentials]
     /api/v2/integrations/okta/accounts/{account_id}: [attributes.api_key, attributes.client_secret]
     /api/v2/web-integrations/{integration_name}/accounts/{account_id}: [attributes.secrets]
+    # A project's read names its team as a relationship.
+    /api/v2/cases/projects/{project_id}: [attributes.team_uuid]
+    /api/v2/cases/views/{view_id}: [attributes.project_id]
+    # Written as type incident_rules, read as incidents_rules.
+    /api/v2/incidents/config/rules/{rule_id}: [type, attributes.incident_type_uuid]
+    # A campaign's read names its owner in another form and leaves out its rules.
+    /api/v2/scorecard/campaigns/{campaign_id}: [attributes.owner_id, attributes.rule_ids]
+    # Written as one type, read as another.
+    /api/v2/cost/account_filters/{cloud_account_id}: [type]
+    /api/v2/idp/entity_integrations/{integration_id}: [type]
+    /api/v2/security_monitoring/datasets/{dataset_id}: [type]
+    /api/v2/model-groups/{id}: [attributes.bindings, attributes.routing_rule_slugs]
+    /api/v2/providers/{id}: [attributes.initial_bindings, attributes.models]
+    /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.basedOn]
+    /api/v2/security/vulnerabilities/notification_rules/{id}: [attributes.routing]
+    /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}: [attributes.secrets]
   createOnly:
     # The budget update can change its limit and enforcement, but has no scope or window fields.
     /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]
@@ -264,6 +349,15 @@ overrides:
     /api/v2/integration/jira/issue-templates/{issue_template_id}: [attributes.issue_type_id, attributes.jira-account, attributes.project_id]
     /api/v2/integration/oci/tenancies/{tenancy_ocid}: [attributes.config_version, attributes.dd_compartment_id, attributes.dd_stack_id]
     /api/v2/integrations/okta/accounts/{account_id}: [attributes.name]
+    # Fields the update request does not take.
+    /api/v2/cases/projects/{project_id}: [attributes.key]
+    /api/v2/cases/views/{view_id}: [attributes.project_id]
+    /api/v2/deployment_gates/{gate_id}/rules/{id}: [attributes.type]
+    /api/v2/incidents/config/rules/{rule_id}: [attributes.condition_table_type, attributes.execution_type, attributes.incident_type_uuid, attributes.match_any_condition, attributes.task_id]
+    /api/v2/reporting/schedule/{schedule_uuid}: [attributes.resource_id, attributes.resource_type]
+    /api/v2/model-groups/{id}: [attributes.bindings]
+    /api/v2/providers/{id}: [attributes.initial_bindings, attributes.integration_account_id, attributes.integration_config, attributes.known_provider, attributes.models, attributes.slug]
+    /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.basedOn]
   # The order of other objects: a settings kind whose spec lists their IDs,
   # read from their list and written whole by a reorder call (the provider's
   # *_order resources; deleting one leaves the order as it is, as the
@@ -411,6 +505,7 @@ overrides:
     /api/v2/security/findings/automation/default_inbox_rules/{rule_id}: {response: data/attributes}
   updateBody:
     /api/v2/rum/applications/{id}: {type: rum_application_update}
+    /api/v2/security_monitoring/datasets/{dataset_id}: {type: datasetUpdate}
 # Terraform gap types no kind will cover, and why: no draft kind is made for them
 # (krm-rest-runtime's README, "Draft kinds"). The README's "Not covered" table is
 # generated from these and draftNotes.

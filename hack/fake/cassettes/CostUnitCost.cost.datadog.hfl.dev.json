@@ -1,0 +1,105 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/cost/unit_costs",
+      "body": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"type\":\"unit_cost\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":270000123,\"type\":\"unit_cost\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":270000123,\"type\":\"unit_cost\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":270000123,\"type\":\"unit_cost\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "body": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "body": "{\"data\":{\"id\":\"270000123\",\"type\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "body": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"denominator_query\":{\"formulas\":[],\"queries\":[]},\"name\":\"Cloud cost per active user\",\"numerator_query\":{\"formulas\":[],\"queries\":[]},\"unit_label\":\"user\"},\"id\":\"270000123\",\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/cost/unit_costs/270000123",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

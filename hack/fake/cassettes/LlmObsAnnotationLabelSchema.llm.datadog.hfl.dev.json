@@ -1,0 +1,115 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "body": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"queues\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"queues\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"queues\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"queues\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "body": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "body": "{\"data\":{\"type\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "body": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/annotation-queues/example-queue-id/label-schema",
+      "body": "{\"data\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"annotation_schema\":{\"label_schemas\":[]}},\"type\":\"changed-type\"}}\n"
+    }
+  ]
+}
