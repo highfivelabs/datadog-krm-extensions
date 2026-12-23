@@ -6169,6 +6169,8 @@ kinds:
     path: /api/v2/security_monitoring/datasets/{dataset_id}
     body:
       type: datasetUpdate
+    carry:
+    - attributes.version
   delete:
     method: DELETE
     path: /api/v2/security_monitoring/datasets/{dataset_id}
@@ -6233,6 +6235,8 @@ kinds:
   update:
     method: PATCH
     path: /api/v2/security/vulnerabilities/notification_rules/{id}
+    carry:
+    - attributes.version
   delete:
     method: DELETE
     path: /api/v2/security/vulnerabilities/notification_rules/{id}
@@ -6273,6 +6277,8 @@ kinds:
   id:
     param: downtime_id
     from: id
+  writeOnly:
+  - attributes.timeSlots
   envelope: data
   bodyEnvelope: data
   terraform: []

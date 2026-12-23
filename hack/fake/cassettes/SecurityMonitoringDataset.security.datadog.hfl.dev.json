@@ -28,14 +28,14 @@
       "body": "{\"data\":{\"attributes\":{\"definition\":{\"data_source\":\"logs\",\"name\":\"sample_dataset\"}},\"type\":\"datasetCreate\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"definition\":{\"data_source\":\"logs\",\"name\":\"sample_dataset\"}},\"id\":270000144}}\n"
+      "response": "{\"data\":{\"attributes\":{\"definition\":{\"data_source\":\"logs\",\"name\":\"sample_dataset\"},\"version\":\"270000145\"},\"id\":270000144}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/security_monitoring/datasets/270000144",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"definition\":{\"data_source\":\"logs\",\"name\":\"sample_dataset\"}},\"id\":270000144}}\n"
+      "response": "{\"data\":{\"attributes\":{\"definition\":{\"data_source\":\"logs\",\"name\":\"sample_dataset\"},\"version\":\"270000145\"},\"id\":270000144}}\n"
     },
     {
       "method": "DELETE",

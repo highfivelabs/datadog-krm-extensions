@@ -117,6 +117,8 @@ What to know before using some of them:
   `CostAccountFilter`, `RumRemoteConfiguration`, `RumPermanentRetentionFilter`
   and `LlmObsAnnotationLabelSchema` change something that already exists.
   Deleting the object leaves it as it is.
+- A `SyntheticsDowntime`'s `timeSlots` are sent when the spec changes and not
+  compared: Datadog reads a recurring slot's end back under another name.
 - `CaseProject` does not set the project's `settings` or `columns_config`,
   which only an update takes.
 - `IntegrationWebAccount` is an account of the web integration

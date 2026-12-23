@@ -115,6 +115,9 @@ overrides:
   carry:
     # UpdateApplicationSecurityWafPolicy takes the version it replaces.
     /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.version]
+    # The update takes the version it replaces.
+    /api/v2/security/vulnerabilities/notification_rules/{id}: [attributes.version]
+    /api/v2/security_monitoring/datasets/{dataset_id}: [attributes.version]
   map:
     datadog_ai_gateway_budget: /api/v2/budgets/{id}
     datadog_ai_gateway_rate_limit: /api/v2/rate-limits/{id}
@@ -329,6 +332,8 @@ overrides:
     /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.basedOn]
     /api/v2/security/vulnerabilities/notification_rules/{id}: [attributes.routing]
     /api/v2/security_monitoring/configuration/integration_config/{integration_config_id}: [attributes.secrets]
+    # A recurring slot's end is written as end and read as until.
+    /api/v2/synthetics/downtimes/{downtime_id}: [attributes.timeSlots]
   createOnly:
     # The budget update can change its limit and enforcement, but has no scope or window fields.
     /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]

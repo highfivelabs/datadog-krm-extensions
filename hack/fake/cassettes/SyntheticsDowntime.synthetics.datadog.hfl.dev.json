@@ -28,75 +28,75 @@
       "body": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"type\":\"downtime\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"downtime\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"downtime\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"downtime\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"downtime\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"downtime\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"downtime\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "body": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "body": "{\"data\":{\"type\":\"hfl-live-drift\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "body": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"type\":\"changed-type\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[],\"timeSlots\":[]},\"id\":270000147,\"type\":\"changed-type\"}}\n"
+      "response": "{\"data\":{\"attributes\":{\"isEnabled\":true,\"name\":\"Weekly maintenance\",\"testIds\":[]},\"id\":270000152,\"type\":\"changed-type\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/api/v2/synthetics/downtimes/270000147",
+      "path": "/api/v2/synthetics/downtimes/270000152",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
