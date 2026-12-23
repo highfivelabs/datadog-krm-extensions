@@ -52,21 +52,16 @@ spec:
                 type: string
                 description: Fills {page_id} in /api/v2/statuspages/{page_id}/degradation_templates/{template_id}.
               attributes:
-                description: The attributes for creating a degradation template.
                 type: object
                 properties:
                   components_affected:
-                    description: The components affected by a degradation created from this template.
                     type: array
                     items:
-                      description: A component affected by a degradation created from this template.
                       type: object
                       properties:
                         id:
-                          description: The ID of the component. Must be a component of type `component`.
                           type: string
                         status:
-                          description: The status of the component.
                           type: string
                           enum:
                           - operational
@@ -77,23 +72,17 @@ spec:
                       - id
                       - status
                   degradation_title:
-                    description: The title used for a degradation created from this template.
                     type: string
                   name:
-                    description: The name of the degradation template.
                     type: string
                   updates:
-                    description: The pre-filled updates for a degradation created from this template.
                     type: array
                     items:
-                      description: A pre-filled update for a degradation created from this template.
                       type: object
                       properties:
                         message:
-                          description: The message of the update.
                           type: string
                         status:
-                          description: The status of the degradation.
                           type: string
                           enum:
                           - investigating
@@ -105,7 +94,6 @@ spec:
                 required:
                 - name
               type:
-                description: Degradation templates resource type.
                 type: string
                 enum:
                 - degradation_templates

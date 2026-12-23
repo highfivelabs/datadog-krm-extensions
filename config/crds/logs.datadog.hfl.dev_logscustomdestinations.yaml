@@ -49,72 +49,43 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes associated with the custom destination.
                 type: object
                 properties:
                   enabled:
-                    description: Whether logs matching this custom destination should be forwarded or not.
                     type: boolean
                   forward_tags:
-                    description: Whether tags from the forwarded logs should be forwarded or not.
                     type: boolean
                   forward_tags_restriction_list:
-                    description: 'List of [keys of tags](https://docs.datadoghq.com/getting_started/tagging/#define-tags) to be filtered.
-
-
-                      An empty list represents no restriction is in place and either all or no tags will be
-
-                      forwarded depending on `forward_tags_restriction_list_type` parameter.'
                     type: array
                     items:
-                      description: The [key part of a tag](https://docs.datadoghq.com/getting_started/tagging/#define-tags).
                       type: string
                   forward_tags_restriction_list_type:
-                    description: 'How `forward_tags_restriction_list` parameter should be interpreted.
-
-                      If `ALLOW_LIST`, then only tags whose keys on the forwarded logs match the ones on the restriction list
-
-                      are forwarded.
-
-
-                      `BLOCK_LIST` works the opposite way. It does not forward the tags matching the ones on the list.'
                     type: string
                     enum:
                     - ALLOW_LIST
                     - BLOCK_LIST
                   forwarder_destination:
-                    description: A custom destination's location to forward logs.
                     type: object
                     properties:
                       auth:
-                        description: Authentication method of the HTTP requests.
                         type: object
                         properties:
                           password:
-                            description: The password of the authentication. This field is not returned by the API.
                             type: string
                           type:
-                            description: Type of the basic access authentication.
                             type: string
                             enum:
                             - basic
                             - custom_header
                           username:
-                            description: The username of the authentication. This field is not returned by the API.
                             type: string
                           header_name:
-                            description: The header name of the authentication.
                             type: string
                           header_value:
-                            description: The header value of the authentication. This field is not returned by the API.
                             type: string
                       endpoint:
-                        description: 'The destination for which logs will be forwarded to.
-
-                          Must have HTTPS scheme and forwarding back to Datadog is not allowed.'
                         type: string
                       type:
-                        description: Type of the HTTP destination.
                         type: string
                         enum:
                         - http
@@ -123,61 +94,32 @@ spec:
                         - microsoft_sentinel
                         default: http
                       access_token:
-                        description: Access token of the Splunk HTTP Event Collector. This field is not returned by the API.
                         type: string
                       sourcetype:
-                        description: 'The Splunk sourcetype for the events sent to this Splunk destination.
-
-
-                          If the field is absent from the request and no sourcetype has been previously set on this destination, the default sourcetype `_json` is used.
-
-                          On update, if the field is absent from the request but a sourcetype was previously set, the previous value is kept.
-
-                          If set to `null`, the sourcetype field is omitted from the forwarded e'
                         nullable: true
                         type: string
                       index_name:
-                        description: Name of the Elasticsearch index (must follow [Elasticsearch's criteria](https://www.elastic.co/guide/en/elasticsearch/reference/8.11/indices-create-index.html#indices-create-api-path-params)).
                         type: string
                       index_rotation:
-                        description: 'Date pattern with US locale and UTC timezone to be appended to the index name after adding `-`
-
-                          (that is, `${index_name}-${indexPattern}`).
-
-                          You can customize the index rotation naming pattern by choosing one of these options:
-
-                          - Hourly: `yyyy-MM-dd-HH` (as an example, it would render: `2022-10-19-09`)
-
-                          - Daily: `yyyy-MM-dd` (as an example, it would render: `2022-10-19`)
-
-                          - Weekly: `yyyy-''W''ww` (as an '
                         type: string
                       client_id:
-                        description: Client ID from the Datadog Azure integration.
                         type: string
                       data_collection_endpoint:
-                        description: Azure data collection endpoint.
                         type: string
                       data_collection_rule_id:
-                        description: Azure data collection rule ID.
                         type: string
                       stream_name:
-                        description: Azure stream name.
                         type: string
                       tenant_id:
-                        description: Tenant ID from the Datadog Azure integration.
                         type: string
                   name:
-                    description: The custom destination name.
                     type: string
                   query:
-                    description: The custom destination query and filter. Logs matching this query are forwarded to the destination.
                     type: string
                 required:
                 - forwarder_destination
                 - name
               type:
-                description: The type of the resource. The value should always be `custom_destination`.
                 type: string
                 enum:
                 - custom_destination

@@ -49,86 +49,53 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a tag indexing rule.
                 type: object
                 properties:
                   exclude_tags_mode:
-                    description: When true, the rule excludes the listed tags and indexes all others. When false (default), the rule includes only the listed tags.
                     type: boolean
                   ignored_metric_name_matches:
-                    description: Metric name prefixes excluded from the rule's scope.
                     type: array
                     items:
                       type: string
                   metric_name_matches:
-                    description: Metric name prefixes (glob patterns) this rule applies to. At most 50 patterns, each at most 200 characters.
                     type: array
                     items:
                       type: string
                   name:
-                    description: Human-readable name for the rule. At most 200 characters.
                     type: string
                   options:
-                    description: Versioned configuration options for a tag indexing rule.
                     type: object
                     properties:
                       data:
-                        description: Data payload for tag indexing rule options.
                         type: object
                         properties:
                           dynamic_tags:
-                            description: 'Options for dynamic tag indexing applied per metric, such as tags filtered by query usage.
-
-
-                              Before a tag key is dropped by this rule, two grace period conditions must be met:
-
-
-                              1. The metric must be submitted for at least as long as the selected window.
-
-                              2. A tag key must have been submitted for at least 15 days.
-
-
-                              Any metric or tag key that does not meet these conditions are excluded from this
-
-                              index'
                             type: object
                             properties:
                               exclude_not_queried_window_seconds:
-                                description: Tags that have not been queried within this window are excluded from indexing. Maximum of `7776000` (90 days).
                                 type: integer
                               exclude_not_used_in_assets:
-                                description: Tags not used in any dashboards,  monitors, notebooks, or SLOs are excluded from indexing.
                                 type: boolean
                           manage_preexisting_metrics:
-                            description: When true, the rule applies to metrics that were ingested before the rule was created.
                             type: boolean
                           metric_match:
-                            description: Criteria for matching metrics based on query state.
                             type: object
                             properties:
                               is_queried:
-                                description: Match metrics that are being queried.
                                 type: boolean
                               not_queried:
-                                description: Match metrics that are not being queried.
                                 type: boolean
                               not_used_in_assets:
-                                description: Match metrics not used in any dashboards or monitors.
                                 type: boolean
                               queried_window_seconds:
-                                description: Window in seconds for evaluating query state.
                                 type: integer
                               used_in_assets:
-                                description: Match metrics used in dashboards or monitors.
                                 type: boolean
                           override_previous_rules:
-                            description: When true, this rule's tag list overrides tags configured by earlier rules for the same metric. When false (default), tags from all matching rules are combined.
                             type: boolean
                       version:
-                        description: Options schema version. Only `1` is supported.
                         type: integer
                   tags:
-                    description: Tag keys managed by this rule.
                     type: array
                     items:
                       type: string
@@ -136,7 +103,6 @@ spec:
                 - metric_name_matches
                 - name
               type:
-                description: The tag indexing rule resource type.
                 type: string
                 enum:
                 - tag_indexing_rules

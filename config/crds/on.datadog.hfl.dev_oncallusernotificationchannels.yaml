@@ -52,37 +52,29 @@ spec:
                 type: string
                 description: Fills {user_id} in /api/v2/on-call/users/{user_id}/notification-channels/{channel_id}.
               attributes:
-                description: Attributes for creating an on-call notification channel.
                 type: object
                 properties:
                   config:
-                    description: Defines the configuration for creating an On-Call notification channel
                     type: object
                     properties:
                       number:
-                        description: The E-164 formatted phone number (e.g. +3371234567)
                         type: string
                       type:
-                        description: Indicates that the notification channel is a phone
                         type: string
                         enum:
                         - phone
                         - email
                         default: phone
                       address:
-                        description: The e-mail address to be notified
                         type: string
                       formats:
-                        description: Preferred content formats for notifications.
                         type: array
                         items:
-                          description: Specifies the format of the e-mail that is sent for On-Call notifications
                           type: string
                           enum:
                           - html
                           - text
               type:
-                description: Indicates that the resource is of type `notification_channels`.
                 type: string
                 enum:
                 - notification_channels

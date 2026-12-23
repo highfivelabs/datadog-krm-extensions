@@ -49,15 +49,10 @@ spec:
             type: object
             properties:
               is_secret:
-                description: 'Make custom variable is secret or not.
-
-                  If the custom variable is secret, the value is not returned in the response payload.'
                 type: boolean
               name:
-                description: The name of the variable. It corresponds with `<CUSTOM_VARIABLE_NAME>`.
                 type: string
               value:
-                description: Value of the custom variable.
                 type: string
               connectionRef:
                 type: object

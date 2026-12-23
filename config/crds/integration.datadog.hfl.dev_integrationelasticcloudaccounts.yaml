@@ -49,93 +49,69 @@ spec:
             type: object
             properties:
               attributes:
-                description: Writable attributes used to create an Elastic Cloud integration account.
                 type: object
                 properties:
                   authentication:
-                    description: Authentication for creating the Elastic Cloud integration account. Exactly one method is set.
                     type: object
                     properties:
                       auth_type:
-                        description: The authentication method type.
                         type: string
                         enum:
                         - basic
                         default: basic
                       password:
-                        description: Secret password or private key.
                         type: string
                       username:
-                        description: Non-secret username or public identifier for the credential pair.
                         type: string
                     required:
                     - password
                     - username
                   dataflows:
-                    description: Data Datadog collects from Elastic Cloud, keyed by dataflow id. Node-level cluster statistics are always collected; each dataflow here adds a further set of metrics on top of that baseline, so set `enabled` to start or stop it. Defaults listed on each dataflow apply when the account is created; on update, omitted fields keep their current values. Every dataflow queries the deployment as the user i
                     type: object
                     properties:
                       elastic-cloud-detailed-index-stats:
-                        description: Primary shard metrics broken down per index, rather than aggregated across the cluster.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                       elastic-cloud-index-stats:
-                        description: Metrics for individual indices. Only the indices granted to the role of the user in `authentication` are collected.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                       elastic-cloud-pending-task-stats:
-                        description: Metrics for cluster-level changes that have been submitted but not yet executed.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                       elastic-cloud-primary-shard-graceful-timeout:
-                        description: Tolerance for slow primary shard requests. Primary shard metrics can grow large enough for the request to time out; enabling this keeps the rest of the collection running when that happens instead of failing the run. Only has an effect alongside `elastic-cloud-primary-shard-stats`.
                         type: object
                         properties:
                           enabled:
-                            description: Whether this tolerance is applied. Defaults to `false`; set to `true` to apply it.
                             type: boolean
                       elastic-cloud-primary-shard-stats:
-                        description: Metrics covering only the cluster's primary shards.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                       elastic-cloud-shard-allocation-stats:
-                        description: Metrics for how many shards are allocated to each data node, and the disk space they use.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                       elastic-cloud-slm-stats:
-                        description: Metrics about the actions taken by snapshot lifecycle management. Requires the `read_slm` Elasticsearch cluster privilege on the role of the user in `authentication`; without it this dataflow collects no data.
                         type: object
                         properties:
                           enabled:
-                            description: Whether Datadog collects this data. Defaults to `false`; set to `true` to start collection.
                             type: boolean
                   name:
-                    description: Human-readable name of the Elastic Cloud integration account.
                     type: string
                   settings:
-                    description: Settings for creating the Elastic Cloud integration account.
                     type: object
                     properties:
                       tags:
-                        description: Comma-separated list of custom tags for this Elastic Cloud deployment.
                         type: string
                       url:
-                        description: Elastic Cloud deployment URL.
                         type: string
                     required:
                     - url
@@ -144,7 +120,6 @@ spec:
                 - name
                 - settings
               type:
-                description: The type of the integration account resource. Always `integration-account`.
                 type: string
                 enum:
                 - integration-account

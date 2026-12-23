@@ -49,38 +49,29 @@ spec:
             type: object
             properties:
               attributes:
-                description: Object containing the attributes of the security filter to be created.
                 type: object
                 properties:
                   exclusion_filters:
-                    description: Exclusion filters to exclude some logs from the security filter.
                     type: array
                     items:
-                      description: Exclusion filter for the security filter.
                       type: object
                       properties:
                         name:
-                          description: Exclusion filter name.
                           type: string
                         query:
-                          description: Exclusion filter query. Logs that match this query are excluded from the security filter.
                           type: string
                       required:
                       - name
                       - query
                   filtered_data_type:
-                    description: The filtered data type.
                     type: string
                     enum:
                     - logs
                   is_enabled:
-                    description: Whether the security filter is enabled.
                     type: boolean
                   name:
-                    description: The name of the security filter.
                     type: string
                   query:
-                    description: The query of the security filter.
                     type: string
                 required:
                 - exclusion_filters
@@ -89,7 +80,6 @@ spec:
                 - name
                 - query
               type:
-                description: The type of the resource. The value should always be `security_filters`.
                 type: string
                 enum:
                 - security_filters

@@ -49,20 +49,15 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes for creating a notification template.
                 type: object
                 properties:
                   category:
-                    description: The category of the notification template.
                     type: string
                   content:
-                    description: The content body of the notification template.
                     type: string
                   name:
-                    description: The name of the notification template.
                     type: string
                   subject:
-                    description: The subject line of the notification template.
                     type: string
                 required:
                 - category
@@ -70,22 +65,17 @@ spec:
                 - name
                 - subject
               relationships:
-                description: The definition of `NotificationTemplateCreateDataRelationships` object.
                 type: object
                 properties:
                   incident_type:
-                    description: Relationship to an incident type.
                     type: object
                     properties:
                       data:
-                        description: Relationship to incident type object.
                         type: object
                         properties:
                           id:
-                            description: The incident type's ID.
                             type: string
                           type:
-                            description: Incident type resource type.
                             type: string
                             enum:
                             - incident_types
@@ -95,7 +85,6 @@ spec:
                     required:
                     - data
               type:
-                description: Notification templates resource type.
                 type: string
                 enum:
                 - notification_templates

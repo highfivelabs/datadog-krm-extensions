@@ -49,22 +49,17 @@ spec:
             type: object
             properties:
               relationships:
-                description: The related teams that will be connected by the team hierarchy link
                 type: object
                 properties:
                   parent_team:
-                    description: Data about each team that will be connected by the team hierarchy link
                     type: object
                     properties:
                       data:
-                        description: This schema defines the attributes about each team that has to be provided when creating a team hierarchy link
                         type: object
                         properties:
                           id:
-                            description: The team's identifier
                             type: string
                           type:
-                            description: Team type
                             type: string
                             enum:
                             - team
@@ -74,18 +69,14 @@ spec:
                     required:
                     - data
                   sub_team:
-                    description: Data about each team that will be connected by the team hierarchy link
                     type: object
                     properties:
                       data:
-                        description: This schema defines the attributes about each team that has to be provided when creating a team hierarchy link
                         type: object
                         properties:
                           id:
-                            description: The team's identifier
                             type: string
                           type:
-                            description: Team type
                             type: string
                             enum:
                             - team
@@ -98,7 +89,6 @@ spec:
                 - parent_team
                 - sub_team
               type:
-                description: Team hierarchy link type
                 type: string
                 enum:
                 - team_hierarchy_links

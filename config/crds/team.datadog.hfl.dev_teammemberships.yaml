@@ -52,32 +52,25 @@ spec:
                 type: string
                 description: Fills {team_id} in /api/v2/team/{team_id}/memberships/{user_id}.
               attributes:
-                description: Team membership attributes
                 type: object
                 properties:
                   role:
-                    description: The user's role within the team. A value of `null` represents a regular member.
                     nullable: true
                     type: string
                     enum:
                     - admin
               relationships:
-                description: Relationship between membership and a user
                 type: object
                 properties:
                   team:
-                    description: Relationship between team membership and team
                     type: object
                     properties:
                       data:
-                        description: The team associated with the membership
                         type: object
                         properties:
                           id:
-                            description: The ID of the team associated with the membership
                             type: string
                           type:
-                            description: User team team type
                             type: string
                             enum:
                             - team
@@ -87,18 +80,14 @@ spec:
                     required:
                     - data
                   user:
-                    description: Relationship between team membership and user
                     type: object
                     properties:
                       data:
-                        description: A user's relationship with a team
                         type: object
                         properties:
                           id:
-                            description: The ID of the user associated with the team
                             type: string
                           type:
-                            description: User team user type
                             type: string
                             enum:
                             - users
@@ -108,7 +97,6 @@ spec:
                     required:
                     - data
               type:
-                description: Team membership type
                 type: string
                 enum:
                 - team_memberships

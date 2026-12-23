@@ -49,53 +49,39 @@ spec:
             type: object
             properties:
               attributes:
-                description: Incident type's attributes.
                 type: object
                 properties:
                   configuration:
-                    description: The incident-type-scoped behavior settings. All fields are optional on update. Any field omitted from a PATCH request keeps its current value. This object is read-only on the incident type resource itself and is only mutated through the update (PATCH) endpoint.
                     type: object
                     properties:
                       allow_incident_deletion:
-                        description: Whether incidents of this type can be deleted.
                         type: boolean
                       allow_workflows:
-                        description: Whether automation workflows can be triggered for incidents of this type.
                         type: boolean
                       create_message:
-                        description: An optional message shown to users when they declare an incident of this type.
                         type: string
                       editable_timestamps:
-                        description: Whether responders can edit incident timestamps for incidents of this type.
                         type: boolean
                       private_incidents:
-                        description: Whether responders can create private incidents of this type. This is an opt-in setting, distinct from `private_incidents_by_default`, which controls whether incidents are created private automatically.
                         type: boolean
                       private_incidents_by_default:
-                        description: Whether incidents of this type are created as private by default.
                         type: boolean
                       slug_source:
-                        description: When set to `servicenow`, incidents will display the ServiceNow record ID instead of the public ID. If no ServiceNow integration exists, the public ID will be displayed.
                         type: string
                         enum:
                         - default
                         - servicenow
                       test_incidents:
-                        description: Whether incidents of this type are treated as test incidents.
                         type: boolean
                   description:
-                    description: Text that describes the incident type.
                     type: string
                   is_default:
-                    description: If true, this incident type will be used as the default incident type if a type is not specified during the creation of incident resources.
                     type: boolean
                   name:
-                    description: The name of the incident type.
                     type: string
                 required:
                 - name
               type:
-                description: Incident type resource type.
                 type: string
                 enum:
                 - incident_types

@@ -49,27 +49,21 @@ spec:
             type: object
             properties:
               attributes:
-                description: Configuration and metadata to create a new datastore.
                 type: object
                 properties:
                   description:
-                    description: A human-readable description about the datastore.
                     type: string
                   name:
-                    description: The display name for the new datastore.
                     type: string
                   org_access:
-                    description: The organization access level for the datastore. For example, 'contributor'.
                     type: string
                     enum:
                     - contributor
                     - viewer
                     - manager
                   primary_column_name:
-                    description: "The name of the primary key column for this datastore. Primary column names:\n  - Must abide by both [PostgreSQL naming conventions](https://www.postgresql.org/docs/7.0/syntax525.htm)\n  - Cannot exceed 63 characters"
                     type: string
                   primary_key_generation_strategy:
-                    description: Can be set to `uuid` to automatically generate primary keys when new items are added. Default value is `none`, which requires you to supply a primary key for each new item.
                     type: string
                     enum:
                     - none
@@ -78,10 +72,8 @@ spec:
                 - name
                 - primary_column_name
               id:
-                description: Optional ID for the new datastore. If not provided, one will be generated automatically.
                 type: string
               type:
-                description: The resource type for datastores.
                 type: string
                 enum:
                 - datastores

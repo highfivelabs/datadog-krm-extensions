@@ -49,27 +49,20 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for Azure config Post Request.
                 type: object
                 properties:
                   account_id:
-                    description: The tenant ID of the Azure account.
                     type: string
                   actual_bill_config:
-                    description: Bill config.
                     type: object
                     properties:
                       export_name:
-                        description: The name of the configured Azure Export.
                         type: string
                       export_path:
-                        description: The path where the Azure Export is saved.
                         type: string
                       storage_account:
-                        description: The name of the storage account where the Azure Export is saved.
                         type: string
                       storage_container:
-                        description: The name of the storage container where the Azure Export is saved.
                         type: string
                     required:
                     - export_name
@@ -77,20 +70,15 @@ spec:
                     - storage_account
                     - storage_container
                   amortized_bill_config:
-                    description: Bill config.
                     type: object
                     properties:
                       export_name:
-                        description: The name of the configured Azure Export.
                         type: string
                       export_path:
-                        description: The path where the Azure Export is saved.
                         type: string
                       storage_account:
-                        description: The name of the storage account where the Azure Export is saved.
                         type: string
                       storage_container:
-                        description: The name of the storage container where the Azure Export is saved.
                         type: string
                     required:
                     - export_name
@@ -98,19 +86,14 @@ spec:
                     - storage_account
                     - storage_container
                   client_id:
-                    description: The client ID of the Azure account.
                     type: string
                   scope:
-                    description: The scope of your observed subscription.
                     type: string
                 required:
-                - account_id
                 - actual_bill_config
                 - amortized_bill_config
-                - client_id
                 - scope
               type:
-                description: Type of Azure config Post Request.
                 type: string
                 enum:
                 - azure_uc_config_post_request
@@ -154,6 +137,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+            x-kubernetes-validations:
+            - rule: "!has(self.attributes) || has(self.attributes.account_id) || (has(self.fieldRefs) && 'attributes.account_id' in self.fieldRefs)"
+              message: spec.attributes.account_id is required (or set it from spec.fieldRefs.attributes.account_id)
+            - rule: "!has(self.attributes) || has(self.attributes.client_id) || (has(self.fieldRefs) && 'attributes.client_id' in self.fieldRefs)"
+              message: spec.attributes.client_id is required (or set it from spec.fieldRefs.attributes.client_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

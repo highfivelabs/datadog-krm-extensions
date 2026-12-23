@@ -49,25 +49,20 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating an org group policy. If `policy_type` is not provided, it defaults to `org_config`. `enforcement_tier` is optional; if not provided, the resulting value depends on `policy_type` and is otherwise unspecified.
                 type: object
                 properties:
                   content:
-                    description: "The policy content as key-value pairs. For `org_config` policies, an arbitrary key-value map (for example, `{\"value\": \"UTC\"}`). For `role` policies, a `permissions` key containing an array of permission UUIDs (for example, `{\"permissions\": [\"<uuid>\", ...]}`)."
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   enforcement_tier:
-                    description: The enforcement tier of the policy. `OVERRIDE_ALLOWED` means the policy is set but member orgs may mutate it. `GROUP_MANAGED` means the policy is strictly controlled and mutations are blocked for affected orgs. `DELEGATE` means each member org controls its own value. `role` policies only support `GROUP_MANAGED` and `DELEGATE` — `OVERRIDE_ALLOWED` is rejected for this policy type. Transitioning a `
                     type: string
                     enum:
                     - OVERRIDE_ALLOWED
                     - GROUP_MANAGED
                     - DELEGATE
                   policy_name:
-                    description: The name of the policy. This becomes the name of the resource created across orgs in the group (for example, for `role` policies, the name of the created role).
                     type: string
                   policy_type:
-                    description: The type of the policy. `org_config` indicates a policy backed by an organization configuration setting. `role` indicates a policy backed by a Datadog custom role.
                     type: string
                     enum:
                     - org_config
@@ -76,22 +71,17 @@ spec:
                 - content
                 - policy_name
               relationships:
-                description: Relationships for creating a policy.
                 type: object
                 properties:
                   org_group:
-                    description: Relationship to a single org group.
                     type: object
                     properties:
                       data:
-                        description: A reference to an org group.
                         type: object
                         properties:
                           id:
-                            description: The ID of the org group.
                             type: string
                           type:
-                            description: Org groups resource type.
                             type: string
                             enum:
                             - org_groups
@@ -103,7 +93,6 @@ spec:
                 required:
                 - org_group
               type:
-                description: Org group policies resource type.
                 type: string
                 enum:
                 - org_group_policies

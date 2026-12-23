@@ -49,147 +49,105 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes of a budget.
                 type: object
                 properties:
                   costs:
-                    description: Aggregated cost data for the budget over the requested period.
                     type: object
                     properties:
                       actual:
-                        description: The total actual cost. Present only when `actual=true` is requested.
                         nullable: true
                         type: number
                       amount:
-                        description: The total budgeted amount over the requested period.
                         nullable: true
                         type: number
                       forecast:
-                        description: The total forecast cost, with any custom forecast overrides applied. Present only when `forecast=true` is requested.
                         nullable: true
                         type: number
                       ootb_forecast:
-                        description: The out-of-the-box ML forecast before custom overrides. Present only when `forecast=true` is requested.
                         nullable: true
                         type: number
                   costs_period_end:
-                    description: The end of the period used to compute cost data, in milliseconds since epoch.
                     type: integer
                   costs_period_start:
-                    description: The start of the period used to compute cost data, in milliseconds since epoch.
                     type: integer
                   costs_unit:
-                    description: The unit used for all cost values in the response.
                     type: object
                     properties:
                       family:
-                        description: The unit family (for example, `currency`).
                         type: string
                       id:
-                        description: The unique identifier for the unit.
                         type: integer
                       name:
-                        description: The full name of the unit.
                         type: string
                       plural:
-                        description: The plural form of the unit name.
                         type: string
                       scale_factor:
-                        description: The scale factor applied to raw cost values.
                         type: number
                       short_name:
-                        description: The abbreviated unit name.
                         type: string
                   created_at:
-                    description: The timestamp when the budget was created.
                     type: integer
                   created_by:
-                    description: The id of the user that created the budget.
                     type: string
                   end_month:
-                    description: The month when the budget ends.
                     type: integer
                   entries:
-                    description: The list of monthly budget entries.
                     type: array
                     items:
-                      description: A single monthly budget entry defining the allocated amount and optional tag filters for a specific month.
                       type: object
                       properties:
                         amount:
-                          description: The budgeted amount for this entry.
                           type: number
                         costs:
-                          description: Cost data for a single budget entry.
                           type: object
                           properties:
                             actual:
-                              description: The actual cost for this entry. Present only when `actual=true` is requested.
                               nullable: true
                               type: number
                             amount:
-                              description: The budgeted amount for this entry.
                               nullable: true
                               type: number
                             custom_forecast:
-                              description: The custom forecast override for this entry. `null` when `forecast=true` is requested but no custom forecast has been set for this entry's month. A numeric value, including `0`, indicates an explicit custom forecast override. Omitted when `forecast=false` or the feature is not available for the organization.
                               nullable: true
                               type: number
                             forecast:
-                              description: The final forecast for this entry, with any custom forecast override applied. Present only when `forecast=true` is requested.
                               nullable: true
                               type: number
                             ootb_forecast:
-                              description: The out-of-the-box ML forecast for this entry, before custom overrides. Present only when `forecast=true` is requested.
                               nullable: true
                               type: number
                         month:
-                          description: The month this budget entry applies to, in YYYYMM format.
                           type: integer
                         tag_filters:
-                          description: The list of tag filters that scope this budget entry to specific resources.
                           type: array
                           items:
-                            description: A tag filter used to scope a budget entry to specific resource tags.
                             type: object
                             properties:
                               tag_key:
-                                description: The tag key to filter on.
                                 type: string
                               tag_value:
-                                description: The tag value to filter on.
                                 type: string
                   metrics_query:
-                    description: The cost query used to track against the budget.
                     type: string
                   name:
-                    description: The name of the budget.
                     type: string
                   org_id:
-                    description: The id of the org the budget belongs to.
                     type: integer
                   start_month:
-                    description: The month when the budget starts.
                     type: integer
                   tags:
-                    description: The tag keys used to group costs for the budget.
                     type: array
                     items:
                       type: string
                   total_amount:
-                    description: The sum of all budget entries' amounts.
                     type: number
                   updated_at:
-                    description: The timestamp when the budget was last updated.
                     type: integer
                   updated_by:
-                    description: The id of the user that created the budget.
                     type: string
               id:
-                description: The `BudgetWithEntriesData` `id`.
                 type: string
               type:
-                description: The type of the object, must be `budget`.
                 type: string
               connectionRef:
                 type: object

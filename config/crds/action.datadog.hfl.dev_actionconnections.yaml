@@ -49,22 +49,17 @@ spec:
             type: object
             properties:
               attributes:
-                description: The definition of `ActionConnectionAttributes` object.
                 type: object
                 properties:
                   external_secrets_manager:
-                    description: AWS Secrets Manager settings shared by the credential references on a `DATACENTER` connection. These settings are required whenever a field uses an AWS Secrets Manager reference.
                     nullable: true
                     type: object
                     properties:
                       connection_id:
-                        description: ID of the AWS connection used to retrieve secrets. This connection must be in the same Datadog organization.
                         type: string
                       region:
-                        description: AWS region containing the referenced secrets.
                         type: string
                       type:
-                        description: AWS Secrets Manager secret backend.
                         type: string
                         enum:
                         - aws_secrets_manager
@@ -73,21 +68,16 @@ spec:
                     - region
                     - type
                   integration:
-                    description: The definition of `ActionConnectionIntegration` object.
                     type: object
                     properties:
                       credentials:
-                        description: The definition of `AWSCredentials` object.
                         type: object
                         properties:
                           account_id:
-                            description: AWS account the connection is created for
                             type: string
                           role:
-                            description: Role to assume
                             type: string
                           type:
-                            description: The definition of `AWSAssumeRoleType` object.
                             type: string
                             enum:
                             - AWSAssumeRole
@@ -119,144 +109,103 @@ spec:
                             - VirusTotalAPIKey
                           api_token:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `AnthropicAPIKey` `api_token`.
                           access_token:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `AsanaAccessToken` `access_token`.
                           app_client_id:
-                            description: The Client ID, also known as the Application ID in Azure, is a unique identifier for an application. It's used to identify the application during the authentication process. Your Application (client) ID is listed in the application's overview page. You can navigate to your application via the Azure Directory.
                             type: string
                           client_secret:
-                            description: The Client Secret is a confidential piece of information known only to the application and Azure AD. It's used to prove the application's identity. Your Client Secret is available from the application’s secrets page. You can navigate to your application via the Azure Directory.
                             type: string
                           custom_scopes:
-                            description: If provided, the custom scope to be requested from Microsoft when acquiring an OAuth 2 access token. This custom scope is used only in conjunction with the HTTP action. A resource's scope is constructed by using the identifier URI for the resource and .default, separated by a forward slash (/) as follows:{identifierURI}/.default.
                             type: string
                           tenant_id:
-                            description: The Tenant ID, also known as the Directory ID in Azure, is a unique identifier that represents an Azure AD instance. Your Tenant ID (Directory ID) is listed in your Active Directory overview page under the 'Tenant information' section.
                             type: string
                           auth_email:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `CloudflareGlobalAPIToken` `auth_email`.
                           global_api_key:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `CloudflareGlobalAPIToken` `global_api_key`.
                           api_password:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ConfigCatSDKKey` `api_password`.
                           api_username:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ConfigCatSDKKey` `api_username`.
                           sdk_key:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ConfigCatSDKKey` `sdk_key`.
                           api_key:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `DatadogAPIKey` `api_key`.
                           app_key:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `DatadogAPIKey` `app_key`.
                           datacenter:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `DatadogAPIKey` `datacenter`.
                           subdomain:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: Custom subdomain used for Datadog URLs generated with this Connection. For example, if this org uses `https://acme.datadoghq.com` to access Datadog, set this field to `acme`. If this field is omitted, generated URLs will use the default site URL for its datacenter (see [https://docs.datadoghq.com/getting_started/site](https://docs.datadoghq.com/getting_started/site)).
                           domain:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `FreshserviceAPIKey` `domain`.
                           private_key:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `GCPServiceAccount` `private_key`.
                           service_account_email:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `GCPServiceAccount` `service_account_email`.
                           github_app_id:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The numeric ID of the GitHub App.
                           github_installation_id:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The installation ID of the GitHub App.
                           hostname:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: Hostname of the GitHub Enterprise Server. Omit this field for github.com.
                           body:
-                            description: The definition of `HTTPBody` object.
                             type: object
                             properties:
                               content:
-                                description: Serialized body content
                                 type: string
                               content_type:
-                                description: Content type of the body
                                 type: string
                           headers:
-                            description: The `HTTPTokenAuth` `headers`.
                             type: array
                             items:
-                              description: The definition of `HTTPHeader` object.
                               type: object
                               properties:
                                 name:
-                                  description: The `HTTPHeader` `name`.
                                   type: string
                                 value:
-                                  description: The `HTTPHeader` `value`.
                                   type: string
                               required:
                               - name
                               - value
                           tokens:
-                            description: The `HTTPTokenAuth` `tokens`.
                             type: array
                             items:
-                              description: The definition of `HTTPToken` object.
                               type: object
                               properties:
                                 name:
-                                  description: The `HTTPToken` `name`.
                                   type: string
                                 type:
-                                  description: The definition of `TokenType` object.
                                   type: string
                                   enum:
                                   - SECRET
                                 value:
                                   x-kubernetes-preserve-unknown-fields: true
-                                  description: The `HTTPToken` `value`.
                               required:
                               - name
                               - type
                               - value
                           url_parameters:
-                            description: The `HTTPTokenAuth` `url_parameters`.
                             type: array
                             items:
-                              description: The definition of `UrlParam` object.
                               type: object
                               properties:
                                 name:
-                                  description: Name for tokens.
                                   type: string
                                 value:
-                                  description: The `UrlParam` `value`.
                                   type: string
                               required:
                               - name
                               - value
                           instance:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ServiceNowBasicAuth` `instance`.
                           password:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ServiceNowBasicAuth` `password`.
                           username:
                             x-kubernetes-preserve-unknown-fields: true
-                            description: The `ServiceNowBasicAuth` `username`.
                         required:
                         - type
                       type:
-                        description: The definition of `AWSIntegrationType` object.
                         type: string
                         enum:
                         - AWS
@@ -285,27 +234,20 @@ spec:
                         - Statsig
                         - VirusTotal
                       base_url:
-                        description: Base HTTP url for the integration
                         type: string
                     required:
                     - credentials
                     - type
                   name:
-                    description: Name of the connection
                     type: string
                   tags:
-                    description: 'Tags associated with the connection. Each tag must follow the `key:value` format.
-
-                      The `default` tag key is reserved.'
                     type: array
                     items:
-                      description: A non-reserved tag in `key:value` format.
                       type: string
                 required:
                 - integration
                 - name
               type:
-                description: The definition of `ActionConnectionDataType` object.
                 type: string
                 enum:
                 - action_connection
