@@ -20,7 +20,7 @@ fields:
   account_id: {type: string}
   integration_provider: {type: string}
   model_name: {type: string}
-required: [name, evp_query, hierarchy_depth, num_records, sampling_ratio]
+required: [name, evp_query, hierarchy_depth, num_records, sampling_ratio, min_cluster_size]
 id: data/id
 updateID: id
 sample: {name: Support chatbot topics, evp_query: "@ml_app:support-bot", hierarchy_depth: 2, num_records: 1000, sampling_ratio: 0.1, min_cluster_size: 15}

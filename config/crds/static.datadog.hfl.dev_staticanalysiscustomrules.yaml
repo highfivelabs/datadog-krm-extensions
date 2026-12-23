@@ -78,6 +78,7 @@ spec:
                     - PERFORMANCE
                   code:
                     type: string
+                    description: Datadog's examples show it Base64-encoded in one place and plain in another.
                   creation_message:
                     type: string
                   cve:
@@ -86,6 +87,7 @@ spec:
                     type: string
                   description:
                     type: string
+                    description: Base64-encoded.
                   documentation_url:
                     type: string
                   is_published:
@@ -104,6 +106,7 @@ spec:
                     - NONE
                   short_description:
                     type: string
+                    description: Base64-encoded.
                   should_use_ai_fix:
                     type: boolean
                   tags:
@@ -127,6 +130,7 @@ spec:
                       - filename
                   tree_sitter_query:
                     type: string
+                    description: Datadog's examples show it Base64-encoded.
                 required:
                 - arguments
                 - category

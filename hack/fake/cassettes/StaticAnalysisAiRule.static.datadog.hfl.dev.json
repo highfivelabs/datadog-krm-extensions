@@ -40,24 +40,24 @@
     {
       "method": "POST",
       "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset/rules/example-rule/revisions",
-      "body": "{\"data\":{\"attributes\":{\"category\":\"SECURITY\",\"content\":\"Flag SQL built by joining strings.\",\"description\":\"Finds SQL built from unescaped input.\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"SQL built from strings\"},\"type\":\"ai_rule_revision\"}}",
+      "body": "{\"data\":{\"attributes\":{\"category\":\"SECURITY\",\"content\":\"RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==\",\"description\":\"RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==\"},\"type\":\"ai_rule_revision\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"Flag SQL built by joining strings.\",\"description\":\"Finds SQL built from unescaped input.\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"SQL built from strings\"},\"name\":\"example-rule\"}}}\n"
+      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==\",\"description\":\"RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==\"},\"name\":\"example-rule\"}}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset/rules/example-rule",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"Flag SQL built by joining strings.\",\"description\":\"Finds SQL built from unescaped input.\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"SQL built from strings\"},\"name\":\"example-rule\"}}}\n"
+      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==\",\"description\":\"RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==\"},\"name\":\"example-rule\"}}}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset/rules/example-rule",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"Flag SQL built by joining strings.\",\"description\":\"Finds SQL built from unescaped input.\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"SQL built from strings\"},\"name\":\"example-rule\"}}}\n"
+      "response": "{\"data\":{\"attributes\":{\"last_revision\":{\"category\":\"SECURITY\",\"content\":\"RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==\",\"description\":\"RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==\",\"directories\":[],\"execution_mode\":\"auto\",\"globs\":[\"**/*.py\"],\"is_published\":false,\"is_testing\":true,\"severity\":\"WARNING\",\"short_description\":\"U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==\"},\"name\":\"example-rule\"}}}\n"
     },
     {
       "method": "DELETE",

@@ -5454,13 +5454,14 @@ kinds:
     field: hostName
   compare:
     tags: unordered
+  protect: Datadog removes every tag people set on the host, including any set before this object.
   terraform: []
   sample:
     hostName: example-host-name
-    host: example-host-name
     tags:
     - env:prod
     - team:checkout
+    host: example-host-name
   readiness: fake
 - kind: IdpEntityIntegration
   group: idp.datadog.hfl.dev
@@ -7485,8 +7486,8 @@ kinds:
     name: example-rule
     last_revision:
       category: SECURITY
-      content: Flag SQL built by joining strings.
-      description: Finds SQL built from unescaped input.
+      content: RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==
+      description: RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==
       directories: []
       execution_mode: auto
       globs:
@@ -7494,7 +7495,7 @@ kinds:
       is_published: false
       is_testing: true
       severity: WARNING
-      short_description: SQL built from strings
+      short_description: U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==
   readiness: fake
 - kind: StaticAnalysisAiRuleset
   group: static.datadog.hfl.dev
@@ -7521,9 +7522,9 @@ kinds:
     request:
       data:
         type: ai_ruleset
-        id: "{name}"
+        id: "{id}"
         attributes:
-          name: "{name}"
+          name: "{id}"
           description: "{description}"
           short_description: "{short_description}"
   delete:
@@ -7539,8 +7540,8 @@ kinds:
   terraform: []
   sample:
     name: example-ruleset
-    description: Rules for the example service.
-    short_description: Example rules
+    description: UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu
+    short_description: RXhhbXBsZSBydWxlcw==
   readiness: fake
 - kind: StaticAnalysisCustomRule
   group: static.datadog.hfl.dev
@@ -7595,12 +7596,12 @@ kinds:
       category: BEST_PRACTICES
       code: ZnVuY3Rpb24gdmlzaXQoKSB7fQ==
       creation_message: First version
-      description: Finds calls the team has retired.
+      description: RmluZHMgY2FsbHMgdGhlIHRlYW0gaGFzIHJldGlyZWQu
       is_published: false
       is_testing: true
       language: PYTHON
       severity: NOTICE
-      short_description: Retired call
+      short_description: UmV0aXJlZCBjYWxs
       should_use_ai_fix: false
       tags:
       - example
@@ -7635,9 +7636,9 @@ kinds:
     request:
       data:
         type: custom_ruleset
-        id: "{name}"
+        id: "{id}"
         attributes:
-          name: "{name}"
+          name: "{id}"
           description: "{description}"
           short_description: "{short_description}"
   delete:
@@ -7653,8 +7654,8 @@ kinds:
   terraform: []
   sample:
     name: example-ruleset
-    description: Rules for the example service.
-    short_description: Example rules
+    description: UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu
+    short_description: RXhhbXBsZSBydWxlcw==
   readiness: fake
 - kind: TeamConnection
   group: team.datadog.hfl.dev

@@ -66,11 +66,12 @@ spec:
                     - PERFORMANCE
                   content:
                     type: string
-                    description: The rule's prompt.
+                    description: The rule's prompt, Base64-encoded.
                   cwe:
                     type: string
                   description:
                     type: string
+                    description: Base64-encoded.
                   directories:
                     type: array
                     items:
@@ -98,6 +99,7 @@ spec:
                     - NONE
                   short_description:
                     type: string
+                    description: Base64-encoded.
                 required:
                 - category
                 - content

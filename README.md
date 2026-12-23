@@ -125,18 +125,22 @@ What to know before using some of them:
   exists. Deleting the object leaves it as it is.
 - **Tags are the whole set.** `HostTagSet` (the tags people set on a host,
   never those the Agent or an integration reports), `NdmDeviceTagSet` and
-  `NdmInterfaceTagSet` replace the tags that are there. Deleting a
-  `HostTagSet` removes all of the host's tags of that kind, including any set
-  before the object.
-- **Kept unless you say so.** Deleting a `Form` can delete the datastore with
-  its responses, and deleting a `StaticAnalysisCustomRuleset` or
-  `StaticAnalysisAiRuleset` deletes its rules. The object goes only once it is
+  `NdmInterfaceTagSet` replace the tags that are there.
+- **Kept unless you say so.** Deleting a `HostTagSet` removes every tag people
+  set on the host, including any set before the object. Deleting a `Form` can
+  delete the datastore with its responses, and deleting a
+  `StaticAnalysisCustomRuleset` or `StaticAnalysisAiRuleset` deletes its rules.
+  The object goes only once it is
   annotated `krm.hfl.dev/deletion-policy: delete`, or `abandon` to keep what
   Datadog has.
 - **A change publishes.** Creating a `Form` publishes it, and a change to
   `version` publishes a new version. A change to a `StaticAnalysisCustomRule`'s
   or `StaticAnalysisAiRule`'s `last_revision` adds a revision, and so does
   drift repair. `last_revision.is_published` decides whether the rule is live.
+- **Base64.** Datadog takes the descriptions of static analysis rules and
+  rulesets, and an AI rule's `content`, Base64-encoded. Its examples show a
+  custom rule's `code` both encoded and plain; which one it takes was not
+  checked.
 - `Experiment` makes and changes the draft; it does not launch, pause or
   conclude it. `CostTagDescription` needs `cloud`, because a delete without it
   removes the tag key's description for every cloud. An `AiGatewayPolicy` is

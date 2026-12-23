@@ -15,18 +15,19 @@ required: [name, description, short_description]
 createOnly: [name]
 id: name
 protect: Datadog deletes the ruleset's rules with it.
-sample: {name: example-ruleset, description: Rules for the example service., short_description: Example rules}
+sample: {name: example-ruleset, description: UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu, short_description: RXhhbXBsZSBydWxlcw==}
 create:
   method: PUT
   path: /api/v2/static-analysis/custom/rulesets
-  request: &body {data: {type: custom_ruleset, id: "{name}", attributes: {name: "{name}", description: "{description}", short_description: "{short_description}"}}}
+  request: {data: {type: custom_ruleset, id: "{name}", attributes: {name: "{name}", description: "{description}", short_description: "{short_description}"}}}
 read:
   method: GET
   path: /api/v2/static-analysis/custom/rulesets/{id}
 update:
   method: PATCH
   path: /api/v2/static-analysis/custom/rulesets/{id}
-  request: *body
+  # The ID and the name must both be sent and match, or Datadog refuses it.
+  request: {data: {type: custom_ruleset, id: "{id}", attributes: {name: "{id}", description: "{description}", short_description: "{short_description}"}}}
 delete:
   method: DELETE
   path: /api/v2/static-analysis/custom/rulesets/{id}

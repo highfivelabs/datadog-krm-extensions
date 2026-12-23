@@ -60,6 +60,7 @@ spec:
                 type: number
               min_cluster_size:
                 type: integer
+                description: At least 2.
               scope:
                 type: string
               template:
@@ -114,6 +115,8 @@ spec:
               message: spec.evp_query is required (or set it from spec.fieldRefs.evp_query or spec.secretRefs.evp_query)
             - rule: has(self.hierarchy_depth) || (has(self.fieldRefs) && 'hierarchy_depth' in self.fieldRefs) || (has(self.secretRefs) && 'hierarchy_depth' in self.secretRefs)
               message: spec.hierarchy_depth is required (or set it from spec.fieldRefs.hierarchy_depth or spec.secretRefs.hierarchy_depth)
+            - rule: has(self.min_cluster_size) || (has(self.fieldRefs) && 'min_cluster_size' in self.fieldRefs) || (has(self.secretRefs) && 'min_cluster_size' in self.secretRefs)
+              message: spec.min_cluster_size is required (or set it from spec.fieldRefs.min_cluster_size or spec.secretRefs.min_cluster_size)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.num_records) || (has(self.fieldRefs) && 'num_records' in self.fieldRefs) || (has(self.secretRefs) && 'num_records' in self.secretRefs)

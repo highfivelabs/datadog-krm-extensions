@@ -47,12 +47,12 @@ sample:
     category: BEST_PRACTICES
     code: ZnVuY3Rpb24gdmlzaXQoKSB7fQ==
     creation_message: First version
-    description: Finds calls the team has retired.
+    description: RmluZHMgY2FsbHMgdGhlIHRlYW0gaGFzIHJldGlyZWQu
     is_published: false
     is_testing: true
     language: PYTHON
     severity: NOTICE
-    short_description: Retired call
+    short_description: UmV0aXJlZCBjYWxs
     should_use_ai_fix: false
     tags: [example]
     tests: [{annotation_count: 1, code: b2xkX2NhbGwoKQ==, filename: test.py}]

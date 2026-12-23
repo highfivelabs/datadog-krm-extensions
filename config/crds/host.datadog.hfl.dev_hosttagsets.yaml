@@ -98,6 +98,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.hostName) || (has(self.fieldRefs) && 'hostName' in self.fieldRefs)
               message: spec.hostName is required (or set it from spec.fieldRefs.hostName)
+            - rule: has(self.tags) || (has(self.fieldRefs) && 'tags' in self.fieldRefs) || (has(self.secretRefs) && 'tags' in self.secretRefs)
+              message: spec.tags is required (or set it from spec.fieldRefs.tags or spec.secretRefs.tags)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

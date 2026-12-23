@@ -34,15 +34,15 @@ sample:
   name: example-rule
   last_revision:
     category: SECURITY
-    content: Flag SQL built by joining strings.
-    description: Finds SQL built from unescaped input.
+    content: RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==
+    description: RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==
     directories: []
     execution_mode: auto
     globs: ["**/*.py"]
     is_published: false
     is_testing: true
     severity: WARNING
-    short_description: SQL built from strings
+    short_description: U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==
 update:
   method: POST
   path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules

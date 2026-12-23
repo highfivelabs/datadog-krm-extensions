@@ -60,25 +60,38 @@ describe:
     spec.version.ui_definition: "How the questions are shown: ui:order and ui:theme."
   LlmObsPatternsConfig:
     spec.evp_query: The query that picks the spans to sample.
+    spec.min_cluster_size: At least 2.
   OauthClientScopesRestriction:
     spec.client_uuid: The OAuth2 client's UUID.
   StaticAnalysisAiRule:
     spec.ruleset_name: The StaticAnalysisAiRuleset the rule is in.
     spec.name: The rule's name, which is its ID.
     spec.last_revision: The rule as its newest revision has it. A change adds a revision.
-    spec.last_revision.content: The rule's prompt.
+    spec.last_revision.content: The rule's prompt, Base64-encoded.
+    spec.last_revision.description: Base64-encoded.
+    spec.last_revision.short_description: Base64-encoded.
   StaticAnalysisAiRuleset:
     spec.name: The ruleset's name, which is its ID.
+    spec.description: Base64-encoded.
+    spec.short_description: Base64-encoded.
   StaticAnalysisCustomRule:
     spec.ruleset_name: The StaticAnalysisCustomRuleset the rule is in.
     spec.name: The rule's name, which is its ID.
     spec.last_revision: The rule as its newest revision has it. A change adds a revision.
+    spec.last_revision.code: Datadog's examples show it Base64-encoded in one place and plain in another.
+    spec.last_revision.description: Base64-encoded.
+    spec.last_revision.short_description: Base64-encoded.
+    spec.last_revision.tree_sitter_query: Datadog's examples show it Base64-encoded.
     spec.last_revision.language: The language the rule reads, in capitals (PYTHON).
   StaticAnalysisCustomRuleset:
     spec.name: The ruleset's name, which is its ID.
+    spec.description: Base64-encoded.
+    spec.short_description: Base64-encoded.
   FeatureFlagSavedFilter:
     spec.attributes.last_updated_at: Leave unset. A time kept here is refused as stale once the filter changes.
 overrides:
+  protect:
+    /api/v1/tags/hosts/{host_name}: Datadog removes every tag people set on the host, including any set before this object.
   # Datadog answers a set of tags in its own order.
   compare:
     /api/v1/tags/hosts/{host_name}: {tags: unordered}
@@ -171,6 +184,9 @@ overrides:
       attributes: {name: checkout-errors}
     /api/v2/saml_configurations/{saml_config_uuid}:
       attributes: {idp_initiated: true}
+  extraFields:
+    /api/v1/tags/hosts/{host_name}:
+      tags: {type: array, items: {type: string}, required: true}
   carry:
     # UpdateApplicationSecurityWafPolicy takes the version it replaces.
     /api/v2/remote_config/products/asm/waf/policies/{policy_id}: [attributes.version]
