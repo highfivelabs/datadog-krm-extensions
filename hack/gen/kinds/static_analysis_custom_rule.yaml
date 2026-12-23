@@ -1,0 +1,77 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml CreateCustomRule (a name only),
+# CreateCustomRuleRevision (everything else), GetCustomRule and
+# DeleteCustomRule. A rule is made empty and given its first revision; a
+# change adds a revision, as the API has no other update.
+kind: StaticAnalysisCustomRule
+group: static
+shape: upsert
+envelope: data/attributes
+params:
+  ruleset_name: {type: string}
+  rule_name: {field: name}
+fields:
+  name: {type: string}
+  last_revision:
+    type: object
+    required: [arguments, category, code, creation_message, description, is_published, is_testing, language, severity, short_description, should_use_ai_fix, tags, tests, tree_sitter_query]
+    properties:
+      arguments:
+        type: array
+        items: {type: object, required: [name, description], properties: {name: {type: string}, description: {type: string}}}
+      category: {type: string, enum: [SECURITY, BEST_PRACTICES, CODE_STYLE, ERROR_PRONE, PERFORMANCE]}
+      code: {type: string}
+      creation_message: {type: string}
+      cve: {type: string}
+      cwe: {type: string}
+      description: {type: string}
+      documentation_url: {type: string}
+      is_published: {type: boolean}
+      is_testing: {type: boolean}
+      language: {type: string}
+      severity: {type: string, enum: [ERROR, WARNING, NOTICE, NONE]}
+      short_description: {type: string}
+      should_use_ai_fix: {type: boolean}
+      tags: {type: array, items: {type: string}}
+      tests:
+        type: array
+        items: {type: object, required: [annotation_count, code, filename], properties: {annotation_count: {type: integer, format: int64}, code: {type: string}, filename: {type: string}}}
+      tree_sitter_query: {type: string}
+required: [name, last_revision]
+sample:
+  ruleset_name: example-ruleset
+  name: example-rule
+  last_revision:
+    arguments: []
+    category: BEST_PRACTICES
+    code: ZnVuY3Rpb24gdmlzaXQoKSB7fQ==
+    creation_message: First version
+    description: RmluZHMgY2FsbHMgdGhlIHRlYW0gaGFzIHJldGlyZWQu
+    is_published: false
+    is_testing: true
+    language: PYTHON
+    severity: NOTICE
+    short_description: UmV0aXJlZCBjYWxs
+    should_use_ai_fix: false
+    tags: [example]
+    tests: [{annotation_count: 1, code: b2xkX2NhbGwoKQ==, filename: test.py}]
+    tree_sitter_query: KGNhbGwpIEBjYWxs
+update:
+  method: PUT
+  path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules
+  request: {data: {type: custom_rule, id: "{name}", attributes: {name: "{name}"}}}
+  then: &revise
+    method: PUT
+    path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+    request: {data: {type: custom_rule_revision, attributes: "{last_revision}"}}
+actions:
+- fields: [last_revision]
+  calls:
+  - *revise
+read:
+  method: GET
+  path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}
+delete:
+  method: DELETE
+  path: /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}

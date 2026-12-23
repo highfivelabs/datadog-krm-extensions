@@ -1,0 +1,105 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "body": "{\"data\":{\"attributes\":{\"evp_query\":\"@ml_app:support-bot\",\"hierarchy_depth\":2,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1},\"type\":\"topic_discovery_configs\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"data\":{\"id\":270000155},\"evp_query\":\"@ml_app:support-bot\",\"hierarchy_depth\":2,\"id\":270000155,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[{\"data\":{\"id\":270000155},\"evp_query\":\"@ml_app:support-bot\",\"hierarchy_depth\":2,\"id\":270000155,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}]}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[{\"data\":{\"id\":270000155},\"evp_query\":\"@ml_app:support-bot\",\"hierarchy_depth\":2,\"id\":270000155,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}]}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "body": "{\"data\":{\"attributes\":{\"config_id\":\"270000155\",\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1},\"type\":\"topic_discovery_configs\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"data\":{\"id\":270000155},\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[{\"data\":{\"id\":270000155},\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}]}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "body": "{\"data\":{\"attributes\":{\"config_id\":\"270000155\",\"evp_query\":\"hfl-live-drift\"},\"type\":\"topic_discovery_configs\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"data\":{\"id\":270000155},\"evp_query\":\"hfl-live-drift\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[{\"data\":{\"id\":270000155},\"evp_query\":\"hfl-live-drift\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}]}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "body": "{\"data\":{\"attributes\":{\"config_id\":\"270000155\",\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1},\"type\":\"topic_discovery_configs\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"data\":{\"id\":270000155},\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[{\"data\":{\"id\":270000155},\"evp_query\":\"changed-evp_query\",\"hierarchy_depth\":2,\"id\":\"270000155\",\"min_cluster_size\":15,\"name\":\"Support chatbot topics\",\"num_records\":1000,\"sampling_ratio\":0.1}]}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs/270000155",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/llm-obs/v1/topic-discovery-configs",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"configs\":[]}}}\n"
+    }
+  ]
+}

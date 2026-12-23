@@ -1,0 +1,105 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/static-analysis/ai/rulesets",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"},\"id\":\"example-ruleset\",\"type\":\"ai_ruleset\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"UnVsZXMgZm9yIHRoZSBleGFtcGxlIHNlcnZpY2Uu\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"},\"id\":\"example-ruleset\",\"type\":\"ai_ruleset\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"hfl-live-drift\",\"name\":\"example-ruleset\"},\"id\":\"example-ruleset\",\"type\":\"ai_ruleset\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"hfl-live-drift\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"hfl-live-drift\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "body": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"},\"id\":\"example-ruleset\",\"type\":\"ai_ruleset\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"description\":\"changed-description\",\"id\":\"example-ruleset\",\"name\":\"example-ruleset\",\"short_description\":\"RXhhbXBsZSBydWxlcw==\"}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/static-analysis/ai/rulesets/example-ruleset",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

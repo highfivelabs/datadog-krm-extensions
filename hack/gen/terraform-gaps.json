@@ -19,6 +19,13 @@
    "datadog_service_level_objective",
    "datadog_synthetics_test"
   ],
+  "covered": [
+   "datadog_dashboard",
+   "datadog_downtime_schedule",
+   "datadog_monitor",
+   "datadog_service_level_objective",
+   "datadog_synthetics_test"
+  ],
   "gaps": [
    "datadog_action_connection",
    "datadog_action_execution_policy",

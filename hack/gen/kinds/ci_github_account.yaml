@@ -1,0 +1,32 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml ListCIAppGitHubAccounts and UpdateCIAppGitHubAccount.
+# An account is there once Datadog's GitHub App is installed on it; the PATCH
+# names it in the body and the list is the only read. The same PATCH can turn
+# one repository on or off, which this kind does not do.
+kind: CiGithubAccount
+group: ci
+shape: settings
+bodyEnvelope: data
+params:
+  account: {field: attributes.account}
+fields:
+  type: {type: string, enum: [ci_github_account]}
+  attributes:
+    type: object
+    required: [account, enabled]
+    properties:
+      account: {type: string}
+      enabled: {type: boolean}
+required: [type, attributes]
+sample:
+  type: ci_github_account
+  attributes: {account: example-org, enabled: true}
+read:
+  method: GET
+  path: /api/v2/ci/github/accounts
+  find: {list: data, field: attributes.account, param: account}
+update:
+  method: PATCH
+  path: /api/v2/ci/github/accounts
+  envelope: data

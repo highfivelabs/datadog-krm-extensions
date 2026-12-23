@@ -1,0 +1,30 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml Upsert, Get and DeleteScopesRestriction. The write
+# takes the scopes as attributes and every answer nests them under
+# attributes.scopes_restriction.
+kind: OauthClientScopesRestriction
+group: oauth
+shape: upsert
+envelope: data/attributes/scopes_restriction
+params:
+  client_uuid: {type: string}
+fields:
+  oidc_scopes: {type: array, items: {type: string}}
+  permission_scopes: {type: array, items: {type: string}}
+required: [oidc_scopes, permission_scopes]
+compare: {oidc_scopes: unordered, permission_scopes: unordered}
+sample:
+  client_uuid: 11111111-2222-3333-4444-555555555555
+  oidc_scopes: [openid, email]
+  permission_scopes: [dashboards_read]
+update:
+  method: POST
+  path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction
+  request: {data: {type: upsert_scopes_restriction, attributes: {oidc_scopes: "{oidc_scopes}", permission_scopes: "{permission_scopes}"}}}
+read:
+  method: GET
+  path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction
+delete:
+  method: DELETE
+  path: /api/v2/oauth2/clients/{client_uuid}/scopes_restriction

@@ -11,6 +11,7 @@ resources:
 - ai.datadog.hfl.dev_aigatewaygovernances.yaml
 - ai.datadog.hfl.dev_aigatewaymodelgroups.yaml
 - ai.datadog.hfl.dev_aigatewaymodelpricings.yaml
+- ai.datadog.hfl.dev_aigatewaypolicies.yaml
 - ai.datadog.hfl.dev_aigatewayproviders.yaml
 - ai.datadog.hfl.dev_aigatewayratelimits.yaml
 - api.datadog.hfl.dev_apikeys.yaml
@@ -31,6 +32,7 @@ resources:
 - case.datadog.hfl.dev_caseprojects.yaml
 - case.datadog.hfl.dev_caseviews.yaml
 - child.datadog.hfl.dev_childorganizations.yaml
+- ci.datadog.hfl.dev_cigithubaccounts.yaml
 - cloud.datadog.hfl.dev_cloudinventorysyncconfigs.yaml
 - compliance.datadog.hfl.dev_compliancecustomframeworks.yaml
 - compliance.datadog.hfl.dev_complianceresourceevaluationfilters.yaml
@@ -38,6 +40,7 @@ resources:
 - cost.datadog.hfl.dev_costaccountfilters.yaml
 - cost.datadog.hfl.dev_costbudgets.yaml
 - cost.datadog.hfl.dev_costcustomforecasts.yaml
+- cost.datadog.hfl.dev_costtagdescriptions.yaml
 - cost.datadog.hfl.dev_costunitcosts.yaml
 - csm.datadog.hfl.dev_csmownershipconfigurations.yaml
 - csm.datadog.hfl.dev_csmthreatsagentrules.yaml
@@ -55,15 +58,22 @@ resources:
 - digital.datadog.hfl.dev_digitalexperiencejourneys.yaml
 - domain.datadog.hfl.dev_domainallowlists.yaml
 - downtime.datadog.hfl.dev_downtimes.yaml
+- experiment.datadog.hfl.dev_experimentanalysisplans.yaml
 - experiment.datadog.hfl.dev_experimentmetriccollections.yaml
 - experiment.datadog.hfl.dev_experimentmetrics.yaml
+- experiment.datadog.hfl.dev_experiments.yaml
 - experiment.datadog.hfl.dev_experimentsubjecttypes.yaml
 - feature.datadog.hfl.dev_featureflagenvironments.yaml
+- feature.datadog.hfl.dev_featureflagsavedfilters.yaml
 - fleet.datadog.hfl.dev_fleetschedules.yaml
+- form.datadog.hfl.dev_forms.yaml
 - gcp.datadog.hfl.dev_gcpucconfigs.yaml
 - github.datadog.hfl.dev_githuboidcidentitymappings.yaml
 - github.datadog.hfl.dev_githuboidcintakemappings.yaml
+- governance.datadog.hfl.dev_governancecontrolnotificationsettingses.yaml
 - governance.datadog.hfl.dev_governancecontrols.yaml
+- governance.datadog.hfl.dev_governancenotificationsettingses.yaml
+- host.datadog.hfl.dev_hosttagsets.yaml
 - idp.datadog.hfl.dev_idpentityintegrations.yaml
 - incident.datadog.hfl.dev_incidentglobalconfigurations.yaml
 - incident.datadog.hfl.dev_incidentnotificationrules.yaml
@@ -105,6 +115,7 @@ resources:
 - ip.datadog.hfl.dev_ipallowlists.yaml
 - llm.datadog.hfl.dev_llmobsannotationlabelschemas.yaml
 - llm.datadog.hfl.dev_llmobscustomevaluators.yaml
+- llm.datadog.hfl.dev_llmobspatternsconfigs.yaml
 - logs.datadog.hfl.dev_logsarchiveorders.yaml
 - logs.datadog.hfl.dev_logsarchivereaders.yaml
 - logs.datadog.hfl.dev_logsarchives.yaml
@@ -124,7 +135,10 @@ resources:
 - monitor.datadog.hfl.dev_monitornotificationrules.yaml
 - monitor.datadog.hfl.dev_monitors.yaml
 - monitor.datadog.hfl.dev_monitortemplates.yaml
+- ndm.datadog.hfl.dev_ndmdevicetagsets.yaml
+- ndm.datadog.hfl.dev_ndminterfacetagsets.yaml
 - notebook.datadog.hfl.dev_notebooks.yaml
+- oauth.datadog.hfl.dev_oauthclientscopesrestrictions.yaml
 - observability.datadog.hfl.dev_observabilitypipelines.yaml
 - oidc.datadog.hfl.dev_oidcidentitymappings.yaml
 - oidc.datadog.hfl.dev_oidcintakemappings.yaml
@@ -194,6 +208,10 @@ resources:
 - slo.datadog.hfl.dev_slocorrections.yaml
 - software.datadog.hfl.dev_softwarecatalogs.yaml
 - spans.datadog.hfl.dev_spansmetrics.yaml
+- static.datadog.hfl.dev_staticanalysisairules.yaml
+- static.datadog.hfl.dev_staticanalysisairulesets.yaml
+- static.datadog.hfl.dev_staticanalysiscustomrules.yaml
+- static.datadog.hfl.dev_staticanalysiscustomrulesets.yaml
 - status.datadog.hfl.dev_statuspagecomponents.yaml
 - status.datadog.hfl.dev_statuspagedegradationtemplates.yaml
 - status.datadog.hfl.dev_statuspagemaintenancetemplates.yaml

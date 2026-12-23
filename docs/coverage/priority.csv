@@ -1,0 +1,36 @@
+scope,resource,tier,category,rationale
+api,/api/v1/application_key/{key},5,same-object,ApplicationKey manages the same keys through the v2 API.
+api,/api/v1/dashboard/public/{token},3,needs-decision,The token is a link anyone can open and would be kept in status.
+api,/api/v1/dashboard/public/{token}/invitation,5,action,Sends invitations to a shared dashboard by email.
+api,/api/v1/integration/aws/event_bridge,5,retired-api,The older AWS integration API; the AWS account and EventBridge kinds use the current one.
+api,/api/v1/integration/aws/filtering,5,retired-api,The older AWS integration API; the AWS account kind holds the tag filters.
+api,/api/v1/integration/aws/logs,5,retired-api,The older AWS integration API; the AWS account kind holds the log settings.
+api,/api/v1/integration/aws/logs/services,5,retired-api,The older AWS integration API; the AWS account kind holds the log settings.
+api,/api/v1/slo/{slo_id},5,operator-covered,The Datadog operator's DatadogSLO manages service level objectives.
+api,/api/v1/synthetics/tests/{public_id},5,operator-covered,The Datadog operator's DatadogGenericResource manages synthetic tests.
+api,/api/v1/user/{user_handle},5,same-object,User manages the same users through the v2 API.
+api,/api/v2/api_keys/{api_key_id},5,same-object,ApiKey manages the same keys through /api/v1/api_key/{key}.
+api,/api/v2/cost/custom_costs,5,runtime-record,Uploaded files of cost data rather than configuration.
+api,/api/v2/current_user,5,no-stable-identity,The profile of whoever the credentials belong to.
+api,/api/v2/downtime/{downtime_id},5,operator-covered,The Datadog operator's DatadogGenericResource manages downtimes.
+api,/api/v2/experiments/protocols/{protocol_id},3,needs-runtime,"Some settings can only be sent by the update, and a published protocol is changed by a different call from a draft."
+api,/api/v2/governance/detections/{detection_id},5,runtime-record,A finding Datadog raises; the call only triages it.
+api,/api/v2/hamr,3,needs-decision,"Links two organizations for disaster recovery and switches between them, so drift repair could undo a failover."
+api,/api/v2/incidents/{incident_id},5,runtime-record,An incident is recorded as it happens.
+api,/api/v2/incidents/{incident_id}/relationships/integrations/{integration_metadata_id},5,runtime-record,A link recorded on one incident while it is worked.
+api,/api/v2/incidents/{incident_id}/relationships/todos/{todo_id},5,runtime-record,A task recorded on one incident while it is worked.
+api,/api/v2/incidents/{incident_id}/responders/{responder_id},5,runtime-record,A responder recorded on one incident while it is worked.
+api,/api/v2/integration/aws/accounts/{aws_account_config_id}/metric_name_filter_preview,5,read-only-report,A preview of what a metric filter would match.
+api,/api/v2/integration/gcp/sts_delegate,4,needs-runtime,"A create-if-missing call with no fields and no delete, which no kind shape expresses."
+api,/api/v2/llm-obs/v1/experiments/{experiment_id}/events,5,runtime-record,Events uploaded while an experiment runs.
+api,/api/v2/llm-obs/v1/prompts/{prompt_id},3,needs-runtime,"A change is a new version, and the read names the template differently from the write."
+api,/api/v2/llm-obs/v1/topic-discovery-runs,5,action,Starts one analysis run; LlmObsPatternsConfig holds the configuration.
+api,/api/v2/personal_access_tokens/{token_id},4,one-time-secret,"The token is shown once, and it belongs to whoever the credentials belong to."
+api,/api/v2/reference-tables/tables/{id}/rows,5,runtime-record,The rows of a table are data rather than configuration.
+api,/api/v2/scorecard/outcomes,5,runtime-record,Results reported against scorecard rules.
+api,/api/v2/seats/users,4,needs-runtime,"The list is read in pages by cursor, which the runtime does not follow. Assigning a seat can also cost money."
+api,/api/v2/security/vulnerabilities,5,read-only-report,A list of findings and is not configuration.
+api,/api/v2/siem-historical-detections/jobs/{job_id},5,action,Runs a detection rule once over past data.
+api,/api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions,5,same-object,StaticAnalysisCustomRule makes a revision for each change.
+api,/api/v2/statuspages/{page_id}/degradations/{degradation_id},5,runtime-record,A notice written about an event as it happens.
+api,/api/v2/usage/temporary-grant-requests/{request_id},5,action,A request for temporary access that a person approves.

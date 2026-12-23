@@ -1,0 +1,63 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml CreateAiCustomRule (a name only),
+# CreateAiCustomRuleRevision (everything else), GetAiCustomRule and
+# DeleteAiCustomRule. A rule is made empty and given its first revision; a
+# change adds a revision, as the API has no other update.
+kind: StaticAnalysisAiRule
+group: static
+shape: upsert
+envelope: data/attributes
+params:
+  ruleset_name: {type: string}
+  rule_name: {field: name}
+fields:
+  name: {type: string}
+  last_revision:
+    type: object
+    required: [category, content, description, directories, execution_mode, globs, is_published, is_testing, severity, short_description]
+    properties:
+      category: {type: string, enum: [SECURITY, BEST_PRACTICES, CODE_STYLE, ERROR_PRONE, PERFORMANCE]}
+      content: {type: string}
+      cwe: {type: string}
+      description: {type: string}
+      directories: {type: array, items: {type: string}}
+      execution_mode: {type: string, enum: [auto, manual, always]}
+      globs: {type: array, items: {type: string}}
+      is_published: {type: boolean}
+      is_testing: {type: boolean}
+      severity: {type: string, enum: [ERROR, WARNING, NOTICE, NONE]}
+      short_description: {type: string}
+required: [name, last_revision]
+sample:
+  ruleset_name: example-ruleset
+  name: example-rule
+  last_revision:
+    category: SECURITY
+    content: RmxhZyBTUUwgYnVpbHQgYnkgam9pbmluZyBzdHJpbmdzLg==
+    description: RmluZHMgU1FMIGJ1aWx0IGZyb20gdW5lc2NhcGVkIGlucHV0Lg==
+    directories: []
+    execution_mode: auto
+    globs: ["**/*.py"]
+    is_published: false
+    is_testing: true
+    severity: WARNING
+    short_description: U1FMIGJ1aWx0IGZyb20gc3RyaW5ncw==
+update:
+  method: POST
+  path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules
+  request: {data: {type: ai_rule, id: "{name}", attributes: {name: "{name}"}}}
+  then: &revise
+    method: POST
+    path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}/revisions
+    request: {data: {type: ai_rule_revision, attributes: "{last_revision}"}}
+actions:
+- fields: [last_revision]
+  calls:
+  - *revise
+read:
+  method: GET
+  path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}
+delete:
+  method: DELETE
+  path: /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}

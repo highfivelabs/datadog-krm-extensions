@@ -4,7 +4,11 @@ go 1.27.0
 
 toolchain go1.27.5
 
-require github.com/highfivelabs/krm-rest-runtime v0.32.0
+require (
+	github.com/highfivelabs/krm-rest-runtime v0.32.0
+	k8s.io/apiextensions-apiserver v0.37.3
+	k8s.io/apimachinery v0.37.3
+)
 
 require (
 	cel.dev/expr v0.25.2 // indirect
@@ -88,8 +92,6 @@ require (
 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	k8s.io/api v0.37.3 // indirect
-	k8s.io/apiextensions-apiserver v0.37.3 // indirect
-	k8s.io/apimachinery v0.37.3 // indirect
 	k8s.io/apiserver v0.37.3 // indirect
 	k8s.io/client-go v0.37.3 // indirect
 	k8s.io/component-base v0.37.3 // indirect

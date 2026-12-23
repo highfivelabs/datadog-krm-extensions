@@ -1,0 +1,31 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# Source: datadog-v2.yaml Get, Upsert and DeleteCostTagDescriptionByKey.
+# cloud is required here though the API can leave it out: without it the
+# delete removes the tag key's description for every cloud, more than the
+# object made. A read with no description for the cloud falls back to
+# another one, whose cloud then differs from the spec's, and is written.
+kind: CostTagDescription
+group: cost
+shape: upsert
+envelope: data/attributes
+params:
+  tag_key: {type: string}
+  cloud: {field: cloud}
+fields:
+  cloud: {type: string}
+  description: {type: string}
+required: [cloud, description]
+sample: {tag_key: example-tag, cloud: aws, description: The team that owns the cost.}
+update:
+  method: PUT
+  path: /api/v2/cost/tag_descriptions/{tag_key}
+  request: {data: {type: cost_tag_description, id: "{tag_key}", attributes: {cloud: "{cloud}", description: "{description}"}}}
+read:
+  method: GET
+  path: /api/v2/cost/tag_descriptions/{tag_key}
+  query: {"filter[cloud]": "{cloud}"}
+delete:
+  method: DELETE
+  path: /api/v2/cost/tag_descriptions/{tag_key}
+  query: {cloud: "{cloud}"}
