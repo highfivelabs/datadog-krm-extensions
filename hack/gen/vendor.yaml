@@ -44,6 +44,26 @@ envelope:
 handwritten:
   dir: kinds
 overrides:
+  apiKinds:
+    /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}: IntegrationTemporalCloudAccount
+    /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}: IntegrationGoogleChatHandle
+    /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}: IntegrationGoogleChatTargetAudience
+    /api/v2/integration/jira/issue-templates/{issue_template_id}: IntegrationJiraIssueTemplate
+    /api/v2/integration/oci/tenancies/{tenancy_ocid}: IntegrationOciTenancy
+    /api/v2/integration/servicenow/handles/{template_id}: IntegrationServicenowTemplate
+    /api/v2/integrations/okta/accounts/{account_id}: IntegrationOktaAccount
+    /api/v2/web-integrations/{integration_name}/accounts/{account_id}: IntegrationWebAccount
+  apiSamples:
+    /api/v2/integration/jira/issue-templates/{issue_template_id}:
+      type: jira-issue-template
+      attributes: {name: incident-ticket, project_id: "10001", issue_type_id: "10002", jira-account: {id: 80f16d40-1fba-486e-b1fc-983e6ca19bec}, fields: {}}
+    /api/v2/integration/oci/tenancies/{tenancy_ocid}:
+      id: ocid1.tenancy.oc1..example
+      type: oci_tenancy
+      attributes:
+        home_region: us-ashburn-1
+        user_ocid: ocid1.user.oc1..example
+        auth_credentials: {fingerprint: "00:11:22", private_key: example-private-key}
   map:
     datadog_ai_gateway_budget: /api/v2/budgets/{id}
     datadog_ai_gateway_rate_limit: /api/v2/rate-limits/{id}
@@ -218,6 +238,12 @@ overrides:
     /api/v2/on-call/escalation-policies/{policy_id}: [attributes.steps]
     # Written as attributes.ccm_config.data_export_configs, read back as attributes.data_export_configs.
     /api/v2/integration/aws/accounts/{aws_account_config_id}/ccm_config: [attributes.ccm_config]
+    /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}: [attributes.authentication.token]
+    # A template's read names its Jira account as a relationship.
+    /api/v2/integration/jira/issue-templates/{issue_template_id}: [attributes.jira-account]
+    /api/v2/integration/oci/tenancies/{tenancy_ocid}: [attributes.auth_credentials]
+    /api/v2/integrations/okta/accounts/{account_id}: [attributes.api_key, attributes.client_secret]
+    /api/v2/web-integrations/{integration_name}/accounts/{account_id}: [attributes.secrets]
   createOnly:
     # The budget update can change its limit and enforcement, but has no scope or window fields.
     /api/v2/budgets/{id}: [attributes.selector, attributes.tags, attributes.team_id, attributes.user_id, attributes.window_policy]
@@ -234,6 +260,10 @@ overrides:
     /api/v2/users/{service_account_id}: [relationships, attributes.service_account]
     /api/v2/integrations/fastly/accounts/{account_id}: [attributes.name, attributes.services]
     /api/v2/integrations/cloudflare/accounts/{account_id}: [attributes.name]
+    # UpdateJiraIssueTemplate takes the name and the fields only.
+    /api/v2/integration/jira/issue-templates/{issue_template_id}: [attributes.issue_type_id, attributes.jira-account, attributes.project_id]
+    /api/v2/integration/oci/tenancies/{tenancy_ocid}: [attributes.config_version, attributes.dd_compartment_id, attributes.dd_stack_id]
+    /api/v2/integrations/okta/accounts/{account_id}: [attributes.name]
   # The order of other objects: a settings kind whose spec lists their IDs,
   # read from their list and written whole by a reorder call (the provider's
   # *_order resources; deleting one leaves the order as it is, as the
@@ -346,6 +376,8 @@ overrides:
   outerBody:
     /api/v2/sensitive-data-scanner/config/groups/{group_id}: {meta: {}}
     /api/v2/sensitive-data-scanner/config/rules/{rule_id}: {meta: {}}
+    # The spec puts a handle's type beside data, not in it.
+    /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}: {type: google-chat-organization-handle}
   # The v1 Azure and GCP integrations: one per tenant (project), named by
   # that body field on the collection; POST adds one, PUT changes it, DELETE
   # with its body removes it, GET lists them all.

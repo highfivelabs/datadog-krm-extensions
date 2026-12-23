@@ -4747,6 +4747,303 @@ kinds:
   serverFields:
     relationships: {}
   readiness: live
+- kind: IntegrationGoogleChatHandle
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationgooglechathandles
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles
+    outer:
+      type: google-chat-organization-handle
+  read:
+    method: GET
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+    outer:
+      type: google-chat-organization-handle
+  delete:
+    method: DELETE
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}
+    outer:
+      type: google-chat-organization-handle
+  params:
+  - name: organization_binding_id
+    field: organizationBindingID
+  id:
+    param: handle_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    organizationBindingID: example-organization-binding-id
+    attributes:
+      name: fake-handle-name
+      space_resource_name: spaces/AAAAAAAAA
+  serverFields:
+    type: google-chat-organization-handle
+  readiness: fake
+- kind: IntegrationGoogleChatTargetAudience
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationgooglechattargetaudiences
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences
+  read:
+    method: GET
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}
+  params:
+  - name: organization_binding_id
+    field: organizationBindingID
+  id:
+    param: target_audience_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    organizationBindingID: example-organization-binding-id
+    type: google-chat-target-audience
+    attributes:
+      audience_name: fake audience name 1
+      audience_id: fake-audience-id-1
+  readiness: fake
+- kind: IntegrationJiraIssueTemplate
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationjiraissuetemplates
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/jira/issue-templates
+  read:
+    method: GET
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/jira/issue-templates/{issue_template_id}
+  id:
+    param: issue_template_id
+    from: id
+  writeOnly:
+  - attributes.jira-account
+  createOnly:
+  - attributes.issue_type_id
+  - attributes.jira-account
+  - attributes.project_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: jira-issue-template
+    attributes:
+      name: incident-ticket
+      project_id: '10001'
+      issue_type_id: '10002'
+      jira-account:
+        id: 80f16d40-1fba-486e-b1fc-983e6ca19bec
+      fields: {}
+  serverFields:
+    relationships:
+      jira-account:
+        data:
+          id: account-1
+          type: jira-account
+          attributes:
+            consumer_key: consumer-key-1
+            instance_url: https://example.atlassian.net
+  readiness: fake
+- kind: IntegrationOciTenancy
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationocitenancies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/oci/tenancies
+  read:
+    method: GET
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  update:
+    method: PATCH
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/oci/tenancies/{tenancy_ocid}
+  id:
+    param: tenancy_ocid
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.auth_credentials
+  createOnly:
+  - attributes.config_version
+  - attributes.dd_compartment_id
+  - attributes.dd_stack_id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: oci_tenancy
+    id: ocid1.tenancy.oc1..example
+    attributes:
+      home_region: us-ashburn-1
+      user_ocid: ocid1.user.oc1..example
+      auth_credentials:
+        fingerprint: 00:11:22
+        private_key: example-private-key
+  readiness: fake
+- kind: IntegrationOktaAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationoktaaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integrations/okta/accounts
+  read:
+    method: GET
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integrations/okta/accounts/{account_id}
+  id:
+    param: account_id
+    from: id
+  writeOnly:
+  - attributes.api_key
+  - attributes.client_secret
+  createOnly:
+  - attributes.name
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    attributes:
+      auth_method: oauth
+      domain: https://example.okta.com/
+      name: Okta-Prod
+    type: okta-accounts
+  readiness: fake
+- kind: IntegrationServicenowTemplate
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationservicenowtemplates
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration/servicenow/handles
+  read:
+    method: GET
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  update:
+    method: PUT
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration/servicenow/handles/{template_id}
+  id:
+    param: template_id
+    from: id
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: servicenow_templates
+    attributes:
+      instance_id: 65b3341b-0680-47f9-a6d4-134db45c603e
+      handle_name: incident-template
+      servicenow_tablename: incident
+  readiness: fake
+- kind: IntegrationTemporalCloudAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationtemporalcloudaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts
+  read:
+    method: GET
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}
+  id:
+    param: account_id
+    from: id
+  updateID: id
+  writeOnly:
+  - attributes.authentication.token
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    type: integration-account
+    attributes:
+      name: temporal-cloud-prod
+      authentication:
+        auth_type: bearer_token
+        token: your-token
+      settings: {}
+  readiness: fake
+- kind: IntegrationWebAccount
+  group: integration.datadog.hfl.dev
+  version: v1alpha1
+  plural: integrationwebaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/web-integrations/{integration_name}/accounts
+  read:
+    method: GET
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  update:
+    method: PATCH
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  delete:
+    method: DELETE
+    path: /api/v2/web-integrations/{integration_name}/accounts/{account_id}
+  params:
+  - name: integration_name
+    field: integrationName
+  id:
+    param: account_id
+    from: id
+  writeOnly:
+  - attributes.secrets
+  envelope: data
+  bodyEnvelope: data
+  terraform: []
+  sample:
+    integrationName: example-integration-name
+    attributes:
+      name: my-databricks-account
+      settings: {}
+      secrets: {}
+    type: Account
+  readiness: fake
 - kind: ApmRetentionFilterOrder
   group: apm.datadog.hfl.dev
   version: v1alpha1

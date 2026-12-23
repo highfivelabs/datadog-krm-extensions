@@ -30,9 +30,9 @@ governance,6,0,2,33.3
 hamr,1,0,0,0.0
 idp,1,0,0,0.0
 incidents,12,0,6,50.0
-integration,26,0,15,57.7
-integration-interfaces,5,0,4,80.0
-integrations,6,0,5,83.3
+integration,26,0,20,76.9
+integration-interfaces,5,0,5,100.0
+integrations,6,0,6,100.0
 ip_allowlist,1,0,1,100.0
 llm-obs,5,0,0,0.0
 logs,11,0,9,81.8
@@ -82,6 +82,6 @@ unstable,1,0,0,0.0
 usage,1,0,0,0.0
 user,1,0,0,0.0
 users,2,0,2,100.0
-web-integrations,1,0,0,0.0
+web-integrations,1,0,1,100.0
 wif,7,0,7,100.0
 workflows,1,0,1,100.0

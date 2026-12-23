@@ -1,0 +1,105 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "component": "rehearsal-component",
+    "dashboard": 280000002,
+    "itemStore": "rehearsal-itemStore",
+    "itype": "rehearsal-itype",
+    "member": "rehearsal-member",
+    "org": "rehearsal-org",
+    "orgsa": "rehearsal-orgsa",
+    "page": "rehearsal-page",
+    "role": "rehearsal-role",
+    "roleUser": "rehearsal-roleUser",
+    "routingPolicy": "rehearsal-routingPolicy",
+    "ruleA": "rehearsal-ruleA",
+    "ruleB": "rehearsal-ruleB",
+    "rum": "rehearsal-rum",
+    "sa": "rehearsal-sa",
+    "slo": "rehearsal-slo",
+    "subteam": "rehearsal-subteam",
+    "team": "rehearsal-team"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/integration/oci/tenancies",
+      "body": "{\"data\":{\"attributes\":{\"auth_credentials\":{\"fingerprint\":\"{{redacted}}\",\"private_key\":\"{{redacted}}\"},\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"ocid1.tenancy.oc1..example\",\"type\":\"oci_tenancy\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"ocid1.tenancy.oc1..example\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"ocid1.tenancy.oc1..example\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"ocid1.tenancy.oc1..example\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "body": "{\"data\":{\"attributes\":{\"auth_credentials\":{\"fingerprint\":\"{{redacted}}\",\"private_key\":\"{{redacted}}\"},\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "body": "{\"data\":{\"id\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"hfl-live-drift\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"hfl-live-drift\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "body": "{\"data\":{\"attributes\":{\"auth_credentials\":{\"fingerprint\":\"{{redacted}}\",\"private_key\":\"{{redacted}}\"},\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"attributes\":{\"home_region\":\"us-ashburn-1\",\"user_ocid\":\"ocid1.user.oc1..example\"},\"id\":\"changed-id\",\"type\":\"oci_tenancy\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integration/oci/tenancies/ocid1.tenancy.oc1..example",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

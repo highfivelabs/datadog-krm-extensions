@@ -5,13 +5,15 @@ Kubernetes kinds for the Datadog configuration that Terraform's
 
 By the numbers: `DataDog/datadog` is the #17 Terraform provider by downloads
 (630,210,450); version 4.30.0 has 178 resources. Operators
-cover 5. This repository adds **166 kinds** standing in for
-**171 more**. Each gap kind is listed below with its Terraform equivalent.
+cover 5. This repository adds **180 kinds**: 172 standing in for
+**177 more** (counting those added on the provider's main since), plus 8 for API
+resources without a Terraform type. Each is listed below.
 
-**Readiness: proven against a fake Datadog API only.** Every kind passes
+**Readiness: most kinds are proven against a fake Datadog API only.** Every kind passes
 create, update, drift repair and delete against a fake built from the same
-descriptors (`TestEveryKindOnFake`). None has run against the real API yet;
-treat each as untested there until it has.
+descriptors (`TestEveryKindOnFake`). Those marked `live` in
+`zz_generated.report.md` passed the same against the real API too; treat the
+others (`fake`) as untested there until they have.
 
 ## How it works
 
@@ -83,6 +85,21 @@ exact claim matchers for individual workloads. Datadog's API creates,
 reads and deletes these resources. A configuration change requires
 deliberate replacement of the affected object.
 
+## Integrations without a Terraform type
+
+- `IntegrationOktaAccount`, `IntegrationTemporalCloudAccount`,
+  `IntegrationWebAccount` and `IntegrationOciTenancy` carry credentials
+  Datadog never reads back. Set them from a Secret, for example
+  `secretRefs: {"attributes.client_secret": {name, key}}`. A credential is sent
+  when the spec changes and is not compared for drift.
+- `IntegrationWebAccount` is an account of the web integration
+  `spec.integrationName` names; `settings` and `secrets` are that
+  integration's own fields.
+- `IntegrationOciTenancy` is named by the tenancy's OCID, in `spec.id`.
+- `IntegrationJiraIssueTemplate` keeps its Jira account, project and issue
+  type for life: to change one, make a new object. Connect Jira, Google Chat
+  or ServiceNow to Datadog first; these kinds use that connection's IDs.
+
 ## Kinds
 
 | Kind | Terraform equivalent | Shape | Read |
@@ -150,14 +167,22 @@ deliberate replacement of the affected object.
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationFastlyService` | `datadog_integration_fastly_service` | crud | `GET /api/v2/integrations/fastly/accounts/{account_id}/services/{service_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationGcp` | `datadog_integration_gcp` | upsert | `GET /api/v1/integration/gcp` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationGcpSts` | `datadog_integration_gcp_sts` | crud | `GET /api/v2/integration/gcp/accounts` (finds `id`) |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationGoogleChatHandle` | — | crud | `GET /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationGoogleChatTargetAudience` | — | crud | `GET /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences/{target_audience_id}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationJiraIssueTemplate` | — | crud | `GET /api/v2/integration/jira/issue-templates/{issue_template_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationMsTeamsTenantBasedHandle` | `datadog_integration_ms_teams_tenant_based_handle` | crud | `GET /api/v2/integration/ms-teams/configuration/tenant-based-handles/{handle_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationMsTeamsWorkflowsWebhookHandle` | `datadog_integration_ms_teams_workflows_webhook_handle` | crud | `GET /api/v2/integration/ms-teams/configuration/workflows-webhook-handles/{handle_id}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationOciTenancy` | — | crud | `GET /api/v2/integration/oci/tenancies/{tenancy_ocid}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationOktaAccount` | — | crud | `GET /api/v2/integrations/okta/accounts/{account_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationOpsgenieServiceObject` | `datadog_integration_opsgenie_service_object` | crud | `GET /api/v2/integration/opsgenie/services/{integration_service_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationPagerduty` | `datadog_integration_pagerduty_service_object` | crud | `GET /api/v1/integration/pagerduty/configuration/services/{service_name}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationPagerdutySettings` | `datadog_integration_pagerduty` | settings | `GET /api/v1/integration/pagerduty` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationServicenowTemplate` | — | crud | `GET /api/v2/integration/servicenow/handles/{template_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationSlackChannel` | `datadog_integration_slack_channel` | crud | `GET /api/v1/integration/slack/configuration/accounts/{account_name}/channels/{channel_name}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationSnowflakeAccount` | `datadog_integration_snowflake_account` | crud | `GET /api/v2/integration-interfaces/snowflake/accounts/{account_id}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationTemporalCloudAccount` | — | crud | `GET /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts/{account_id}` |
 | `integration.datadog.hfl.dev/v1alpha1` `IntegrationTwilioAccount` | `datadog_integration_twilio_account` | crud | `GET /api/v2/integration-interfaces/twilio/accounts/{account_id}` |
+| `integration.datadog.hfl.dev/v1alpha1` `IntegrationWebAccount` | — | crud | `GET /api/v2/web-integrations/{integration_name}/accounts/{account_id}` |
 | `ip.datadog.hfl.dev/v1alpha1` `IpAllowlist` | `datadog_ip_allowlist` | settings | `GET /api/v2/ip_allowlist` |
 | `logs.datadog.hfl.dev/v1alpha1` `LogsArchive` | `datadog_logs_archive` | crud | `GET /api/v2/logs/config/archives/{archive_id}` |
 | `logs.datadog.hfl.dev/v1alpha1` `LogsArchiveOrder` | `datadog_logs_archive_order` | settings | `GET /api/v2/logs/config/archive-order` |
