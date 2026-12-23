@@ -52,33 +52,25 @@ spec:
                 type: string
                 description: Fills {page_id} in /api/v2/statuspages/{page_id}/maintenance_templates/{template_id}.
               attributes:
-                description: The attributes for creating a maintenance template.
                 type: object
                 properties:
                   completed_description:
-                    description: The description shown when a maintenance created from this template is completed.
                     type: string
                   component_ids:
-                    description: The IDs of the components affected by a maintenance created from this template.
                     type: array
                     items:
                       type: string
                   in_progress_description:
-                    description: The description shown while a maintenance created from this template is in progress.
                     type: string
                   maintenance_title:
-                    description: The title used for a maintenance created from this template.
                     type: string
                   name:
-                    description: The name of the maintenance template.
                     type: string
                   scheduled_description:
-                    description: The description shown when a maintenance created from this template is scheduled.
                     type: string
                 required:
                 - name
               type:
-                description: Maintenance templates resource type.
                 type: string
                 enum:
                 - maintenance_templates

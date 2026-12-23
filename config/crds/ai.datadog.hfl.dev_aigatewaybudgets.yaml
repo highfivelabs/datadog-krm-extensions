@@ -49,62 +49,47 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes used to create an AI Gateway budget.
                 type: object
                 properties:
                   capacity_microcents:
-                    description: Budget capacity in microcents.
                     type: integer
                   enforcement:
-                    description: Action taken when spend exceeds the budget.
                     type: string
                     enum:
                     - BLOCK
                     - NOTIFY
                   name:
-                    description: Human-readable resource name.
                     type: string
                   selector:
-                    description: Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
                     nullable: true
                     type: array
                     items:
-                      description: One dimension rule in a template budget selector.
                       type: object
                       properties:
                         dim:
-                          description: "Dimension to match: user_id, team_id, model, provider, or tag:<key>. Reserved metadata tag keys are rejected."
                           type: string
                         per_value:
-                          description: Separate counters by the matched value when true. Otherwise, pool spend within the other separated dimensions.
                           type: boolean
                           default: false
                         values:
-                          description: Allowed dimension values. Omit to match any value, including an absent dimension. An explicit list must contain at least one value.
                           type: array
                           items:
                             type: string
                       required:
                       - dim
                   tags:
-                    description: Request tags that must match for the budget to apply.
                     type: object
                     additionalProperties:
                       type: string
                   team_id:
-                    description: Optional Datadog Team scope.
                     type: string
                   track_existing:
-                    description: Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
                     type: boolean
                   user_id:
-                    description: Optional user scope.
                     type: string
                   warning_threshold:
-                    description: Fraction of capacity at which to issue a warning.
                     type: number
                   window_policy:
-                    description: UTC accounting period for a budget.
                     type: string
                     enum:
                     - DAILY
@@ -116,7 +101,6 @@ spec:
                 - name
                 - window_policy
               type:
-                description: AI Gateway budget resource type.
                 type: string
                 enum:
                 - budgets

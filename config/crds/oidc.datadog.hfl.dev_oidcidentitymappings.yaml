@@ -49,30 +49,23 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a Custom OIDC persona mapping.
                 type: object
                 properties:
                   account_uuid:
-                    description: UUID of the Datadog user or service account to authenticate as.
                     type: string
                   claim_matchers:
-                    description: Every claim condition must match. Supply claim_matchers or identity_pattern, but not both.
                     type: array
                     items:
-                      description: Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.
                       type: object
                       properties:
                         claim:
-                          description: Name of the token claim.
                           type: string
                         mode:
-                          description: "Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported."
                           type: string
                           enum:
                           - exact
                           - glob
                         values:
-                          description: Accepted values for this claim. Each value is limited to 500 UTF-8 bytes when creating the resource.
                           type: array
                           items:
                             type: string
@@ -80,16 +73,12 @@ spec:
                       - claim
                       - values
                   identity_pattern:
-                    description: Legacy glob pattern, limited to 500 UTF-8 bytes when creating a mapping, matched against the provider identity claim. Supply this or claim_matchers, but not both. Prefer claim_matchers with exact mode for a single Kubernetes service account.
                     type: string
                   provider_id:
-                    description: UUID of the registered Custom OIDC provider.
                     type: string
                 required:
                 - account_uuid
-                - provider_id
               type:
-                description: Resource type returned by the existing Custom OIDC persona mapping API.
                 type: string
                 enum:
                 - custom_oidc_identity_mapping
@@ -136,6 +125,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.attributes) || (has(self.fieldRefs) && 'attributes' in self.fieldRefs) || (has(self.secretRefs) && 'attributes' in self.secretRefs)
               message: spec.attributes is required (or set it from spec.fieldRefs.attributes or spec.secretRefs.attributes)
+            - rule: "!has(self.attributes) || has(self.attributes.provider_id) || (has(self.fieldRefs) && 'attributes.provider_id' in self.fieldRefs)"
+              message: spec.attributes.provider_id is required (or set it from spec.fieldRefs.attributes.provider_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

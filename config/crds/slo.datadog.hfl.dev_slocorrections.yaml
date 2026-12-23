@@ -49,14 +49,9 @@ spec:
             type: object
             properties:
               attributes:
-                description: 'The attribute object associated with the SLO correction to be created.
-
-
-                  Exactly one of `slo_id` or `slo_query` must be provided.'
                 type: object
                 properties:
                   category:
-                    description: Category the SLO correction belongs to.
                     type: string
                     enum:
                     - Scheduled Maintenance
@@ -64,40 +59,25 @@ spec:
                     - Deployment
                     - Other
                   description:
-                    description: Description of the correction being made.
                     type: string
                   duration:
-                    description: Length of time (in seconds) for a specified `rrule` recurring SLO correction.
                     type: integer
                   end:
-                    description: Ending time of the correction in epoch seconds.
                     type: integer
                   rrule:
-                    description: 'The recurrence rules as defined in the iCalendar RFC 5545. The supported rules for SLO corrections
-
-                      are `FREQ`, `INTERVAL`, `COUNT`, `UNTIL` and `BYDAY`.'
                     type: string
                   slo_id:
-                    description: ID of the single SLO that this correction applies to.
                     type: string
                   slo_query:
-                    description: 'Query that matches the SLOs this correction applies to.
-
-                      The query uses the [Events search syntax](https://docs.datadoghq.com/events/explorer/searching/)
-
-                      and can filter SLOs by SLO tags.'
                     type: string
                   start:
-                    description: Starting time of the correction in epoch seconds.
                     type: integer
                   timezone:
-                    description: The timezone to display in the UI for the correction times (defaults to "UTC").
                     type: string
                 required:
                 - category
                 - start
               type:
-                description: SLO correction resource type.
                 type: string
                 enum:
                 - correction

@@ -49,73 +49,53 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for creating a WAF exclusion filter.
                 type: object
                 properties:
                   description:
-                    description: A description for the exclusion filter.
                     type: string
                   enabled:
-                    description: Indicates whether the exclusion filter is enabled.
                     type: boolean
                   ip_list:
-                    description: The client IP addresses matched by the exclusion filter (CIDR notation is supported).
                     type: array
                     items:
-                      description: A single IP address to exclude.
                       type: string
                   on_match:
-                    description: The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
                     type: string
                     enum:
                     - monitor
                   parameters:
-                    description: A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
                     type: array
                     items:
-                      description: A request parameter name to exclude from the query string or request body.
                       type: string
                   path_glob:
-                    description: The HTTP path glob expression matched by the exclusion filter.
                     type: string
                   rules_target:
-                    description: The WAF rules targeted by the exclusion filter.
                     type: array
                     items:
-                      description: Target WAF rules based either on an identifier or tags.
                       type: object
                       properties:
                         rule_id:
-                          description: Target a single WAF rule based on its identifier.
                           type: string
                         tags:
-                          description: Target multiple WAF rules based on their tags.
                           type: object
                           properties:
                             category:
-                              description: The category of the targeted WAF rules.
                               type: string
                             type:
-                              description: The type of the targeted WAF rules.
                               type: string
                   scope:
-                    description: The services where the exclusion filter is deployed.
                     type: array
                     items:
-                      description: Deploy on services based on their environment and/or service name.
                       type: object
                       properties:
                         env:
-                          description: Deploy on this environment.
                           type: string
                         service:
-                          description: Deploy on this service.
                           type: string
                 required:
                 - description
                 - enabled
               type:
-                description: Type of the resource. The value should always be `exclusion_filter`.
                 type: string
                 enum:
                 - exclusion_filter

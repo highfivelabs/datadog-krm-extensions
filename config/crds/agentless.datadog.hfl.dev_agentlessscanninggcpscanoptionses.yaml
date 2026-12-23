@@ -49,26 +49,19 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes for GCP scan options configuration.
                 type: object
                 properties:
                   cloud_function:
-                    description: Indicates if scanning of Cloud Functions is enabled.
                     type: boolean
                   compliance_host:
-                    description: Indicates whether host compliance scanning is enabled.
                     type: boolean
                   vuln_containers_os:
-                    description: Indicates if scanning for vulnerabilities in containers is enabled.
                     type: boolean
                   vuln_host_os:
-                    description: Indicates if scanning for vulnerabilities in hosts is enabled.
                     type: boolean
               id:
-                description: The GCP project ID.
                 type: string
               type:
-                description: GCP scan options resource type.
                 type: string
                 enum:
                 - gcp_scan_options

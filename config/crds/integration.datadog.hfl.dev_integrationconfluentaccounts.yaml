@@ -49,50 +49,37 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes associated with the account creation request.
                 type: object
                 properties:
                   api_key:
-                    description: The API key associated with your Confluent account.
                     type: string
                   api_secret:
-                    description: The API secret associated with your Confluent account.
                     type: string
                   resources:
-                    description: A list of Confluent resources associated with the Confluent account.
                     type: array
                     items:
-                      description: Attributes object for updating a Confluent resource.
                       type: object
                       properties:
                         enable_custom_metrics:
-                          description: Enable the `custom.consumer_lag_offset` metric, which contains extra metric tags.
                           type: boolean
                         id:
-                          description: The ID associated with a Confluent resource.
                           type: string
                         resource_type:
-                          description: The resource type of the Resource. Can be `kafka`, `connector`, `ksql`, `schema_registry`, or `flink`.
                           type: string
                         tags:
-                          description: A list of strings representing tags. Can be a single key, or key-value pairs separated by a colon.
                           type: array
                           items:
-                            description: A tag for the Confluent resource. Can be a single key or a key-value pair separated by a colon.
                             type: string
                       required:
                       - resource_type
                   tags:
-                    description: A list of strings representing tags. Can be a single key, or key-value pairs separated by a colon.
                     type: array
                     items:
-                      description: A tag for the Confluent resource. Can be a single key or a key-value pair separated by a colon.
                       type: string
                 required:
                 - api_key
                 - api_secret
               type:
-                description: The JSON:API type for this API. Should always be `confluent-cloud-accounts`.
                 type: string
                 enum:
                 - confluent-cloud-accounts

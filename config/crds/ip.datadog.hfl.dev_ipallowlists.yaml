@@ -49,38 +49,28 @@ spec:
             type: object
             properties:
               attributes:
-                description: Attributes of the IP allowlist.
                 type: object
                 properties:
                   enabled:
-                    description: Whether the IP allowlist logic is enabled or not.
                     type: boolean
                   entries:
-                    description: Array of entries in the IP allowlist.
                     type: array
                     items:
-                      description: IP allowlist entry object.
                       type: object
                       properties:
                         data:
-                          description: Data of the IP allowlist entry object.
                           type: object
                           properties:
                             attributes:
-                              description: Attributes of the IP allowlist entry.
                               type: object
                               properties:
                                 cidr_block:
-                                  description: The CIDR block describing the IP range of the entry.
                                   type: string
                                 note:
-                                  description: A note describing the IP allowlist entry.
                                   type: string
                             id:
-                              description: The unique identifier of the IP allowlist entry.
                               type: string
                             type:
-                              description: IP allowlist Entry type.
                               type: string
                               enum:
                               - ip_allowlist_entry
@@ -88,10 +78,8 @@ spec:
                       required:
                       - data
               id:
-                description: The unique identifier of the org.
                 type: string
               type:
-                description: IP allowlist type.
                 type: string
                 enum:
                 - ip_allowlist

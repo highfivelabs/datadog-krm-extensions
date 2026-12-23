@@ -52,57 +52,42 @@ spec:
                 type: string
                 description: Fills {team_id} in /api/v2/team/{team_id}/notification-rules/{rule_id}.
               attributes:
-                description: Team notification rule attributes
                 type: object
                 properties:
                   email:
-                    description: Email notification settings for the team
                     type: object
                     properties:
                       enabled:
-                        description: Flag indicating email notification
                         type: boolean
                       recipient_email:
-                        description: Email address to notify. When omitted and email notifications are enabled, notifications are sent to all team members.
                         type: string
                   ms_teams:
-                    description: MS Teams notification settings for the team
                     type: object
                     properties:
                       connector_name:
-                        description: Handle for MS Teams
                         type: string
                   pagerduty:
-                    description: PagerDuty notification settings for the team
                     type: object
                     properties:
                       service_name:
-                        description: Service name for PagerDuty
                         type: string
                   servicenow:
-                    description: ServiceNow notification settings for the team.
                     type: object
                     properties:
                       templates:
-                        description: ServiceNow template handle names to use for notifications.
                         type: array
                         items:
                           type: string
                   slack:
-                    description: Slack notification settings for the team
                     type: object
                     properties:
                       channel:
-                        description: Channel for Slack notification
                         type: string
                       workspace:
-                        description: Workspace for Slack notification
                         type: string
               id:
-                description: The identifier of the team notification rule
                 type: string
               type:
-                description: Team notification rule type
                 type: string
                 enum:
                 - team_notification_rules

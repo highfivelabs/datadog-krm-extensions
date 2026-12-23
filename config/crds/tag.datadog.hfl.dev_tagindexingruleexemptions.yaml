@@ -52,16 +52,13 @@ spec:
                 type: string
                 description: Fills {metric_name} in /api/v2/metrics/{metric_name}/tag-indexing-rule-exemptions.
               attributes:
-                description: Attributes for creating a tag indexing rule exemption.
                 type: object
                 properties:
                   reason:
-                    description: The reason the metric is exempt from tag indexing rules.
                     type: string
                 required:
                 - reason
               type:
-                description: The tag indexing rule exemption resource type.
                 type: string
                 enum:
                 - tag_indexing_rule_exemptions

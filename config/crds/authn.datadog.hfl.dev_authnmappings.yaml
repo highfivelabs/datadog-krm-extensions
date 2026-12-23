@@ -49,53 +49,40 @@ spec:
             type: object
             properties:
               attributes:
-                description: Key/Value pair of attributes used for create request.
                 type: object
                 properties:
                   attribute_key:
-                    description: Key portion of a key/value pair of the attribute sent from the Identity Provider.
                     type: string
                   attribute_value:
-                    description: Value portion of a key/value pair of the attribute sent from the Identity Provider.
                     type: string
               relationships:
-                description: Relationship of AuthN Mapping create object to a Role or Team.
                 type: object
                 properties:
                   role:
-                    description: Relationship to role.
                     type: object
                     properties:
                       data:
-                        description: Relationship to role object.
                         type: object
                         properties:
                           id:
-                            description: The unique identifier of the role.
                             type: string
                           type:
-                            description: Roles type.
                             type: string
                             enum:
                             - roles
                   team:
-                    description: Relationship to team.
                     type: object
                     properties:
                       data:
-                        description: Relationship to Team object.
                         type: object
                         properties:
                           id:
-                            description: The unique identifier of the team.
                             type: string
                           type:
-                            description: Team type
                             type: string
                             enum:
                             - team
               type:
-                description: AuthN Mappings resource type.
                 type: string
                 enum:
                 - authn_mappings

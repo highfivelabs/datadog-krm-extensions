@@ -49,43 +49,31 @@ spec:
             type: object
             properties:
               attributes:
-                description: Create a new WAF custom rule.
                 type: object
                 properties:
                   action:
-                    description: The definition of `ApplicationSecurityWafCustomRuleAction` object.
                     type: object
                     properties:
                       action:
-                        description: Override the default action to take when the WAF custom rule would block.
                         type: string
                         enum:
                         - redirect_request
                         - block_request
                       parameters:
-                        description: The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
                         type: object
                         properties:
                           location:
-                            description: The location to redirect to when the WAF custom rule triggers.
                             type: string
                           status_code:
-                            description: The status code to return when the WAF custom rule triggers.
                             type: integer
                   blocking:
-                    description: Indicates whether the WAF custom rule will block the request.
                     type: boolean
                   conditions:
-                    description: 'Conditions for which the WAF Custom Rule will triggers, all conditions needs to match in order for the WAF
-
-                      rule to trigger'
                     type: array
                     items:
-                      description: One condition of the WAF Custom Rule.
                       type: object
                       properties:
                         operator:
-                          description: Operator to use for the WAF Condition.
                           type: string
                           enum:
                           - match_regex
@@ -104,17 +92,13 @@ spec:
                           - equals
                           - "!equals"
                         parameters:
-                          description: The scope of the WAF custom rule.
                           type: object
                           properties:
                             data:
-                              description: Identifier of a list of data from the denylist. Can only be used as substitution from the list parameter.
                               type: string
                             inputs:
-                              description: List of inputs on which at least one should match with the given operator.
                               type: array
                               items:
-                                description: Input from the request on which the condition should apply.
                                 type: object
                                 properties:
                                   address:
@@ -124,28 +108,19 @@ spec:
                                 required:
                                 - address
                             list:
-                              description: 'List of value to use with the condition. Only used with the phrase_match, !phrase_match, exact_match and
-
-                                !exact_match operator.'
                               type: array
                               items:
-                                description: A value to match against in the condition.
                                 type: string
                             options:
-                              description: Options for the operator of this condition.
                               type: object
                               properties:
                                 case_sensitive:
-                                  description: Evaluate the value as case sensitive.
                                   type: boolean
                                 min_length:
-                                  description: Only evaluate this condition if the value has a minimum amount of characters.
                                   type: integer
                             regex:
-                              description: Regex to use with the condition. Only used with match_regex and !match_regex operator.
                               type: string
                             type:
-                              description: The type of the value to compare against. Only used with the equals and !equals operator.
                               type: string
                               enum:
                               - boolean
@@ -154,7 +129,6 @@ spec:
                               - float
                               - string
                             value:
-                              description: Store the captured value in the specified tag name. Only used with the capture_data operator.
                               type: string
                           required:
                           - inputs
@@ -162,45 +136,33 @@ spec:
                       - operator
                       - parameters
                   enabled:
-                    description: Indicates whether the WAF custom rule is enabled.
                     type: boolean
                   name:
-                    description: The name of the WAF custom rule.
                     type: string
                   path_glob:
-                    description: The path glob for the WAF custom rule.
                     type: string
                   scope:
-                    description: The scope of the WAF custom rule.
                     type: array
                     items:
-                      description: The scope of the WAF custom rule.
                       type: object
                       properties:
                         env:
-                          description: The environment scope for the WAF custom rule.
                           type: string
                         service:
-                          description: The service scope for the WAF custom rule.
                           type: string
                       required:
                       - env
                       - service
                   tags:
-                    description: 'Tags associated with the WAF Custom Rule. The concatenation of category and type will form the security
-
-                      activity field associated with the traces.'
                     type: object
                     properties:
                       category:
-                        description: The category of the WAF Rule, can be either `business_logic`, `attack_attempt` or `security_response`.
                         type: string
                         enum:
                         - attack_attempt
                         - business_logic
                         - security_response
                       type:
-                        description: The type of the WAF rule, associated with the category will form the security activity.
                         type: string
                     required:
                     - category
@@ -212,7 +174,6 @@ spec:
                 - name
                 - tags
               type:
-                description: The type of the resource. The value should always be `custom_rule`.
                 type: string
                 enum:
                 - custom_rule

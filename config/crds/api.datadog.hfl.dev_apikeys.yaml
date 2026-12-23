@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: Name of your API key.
                 type: string
               connectionRef:
                 type: object

@@ -49,109 +49,84 @@ spec:
             type: object
             properties:
               attributes:
-                description: The definition of `CreateRulesetRequestDataAttributes` object.
                 type: object
                 properties:
                   enabled:
-                    description: The `attributes` `enabled`.
                     type: boolean
                   rules:
-                    description: The `attributes` `rules`.
                     type: array
                     items:
-                      description: The definition of `CreateRulesetRequestDataAttributesRulesItems` object.
                       type: object
                       properties:
                         enabled:
-                          description: The `items` `enabled`.
                           type: boolean
                         mapping:
-                          description: The definition of `DataAttributesRulesItemsMapping` object.
                           nullable: true
                           type: object
                           properties:
                             destination_key:
-                              description: The `mapping` `destination_key`.
                               type: string
                             if_not_exists:
-                              description: Deprecated. Use `if_tag_exists` instead. The `mapping` `if_not_exists`.
                               type: boolean
                             if_tag_exists:
-                              description: The behavior when the tag already exists.
                               type: string
                               enum:
                               - append
                               - do_not_apply
                               - replace
                             source_keys:
-                              description: The `mapping` `source_keys`.
                               type: array
                               items:
-                                description: A source key for the mapping rule.
                                 type: string
                           required:
                           - destination_key
                           - source_keys
                         metadata:
-                          description: The `items` `metadata`.
                           nullable: true
                           type: object
                           additionalProperties:
                             type: string
                         name:
-                          description: The `items` `name`.
                           type: string
                         query:
-                          description: The definition of `CreateRulesetRequestDataAttributesRulesItemsQuery` object.
                           nullable: true
                           type: object
                           properties:
                             addition:
-                              description: The definition of `CreateRulesetRequestDataAttributesRulesItemsQueryAddition` object.
                               nullable: true
                               type: object
                               properties:
                                 key:
-                                  description: The `addition` `key`.
                                   type: string
                                 value:
-                                  description: The `addition` `value`.
                                   type: string
                               required:
                               - key
                               - value
                             case_insensitivity:
-                              description: The `query` `case_insensitivity`.
                               type: boolean
                             if_not_exists:
-                              description: Deprecated. Use `if_tag_exists` instead. The `query` `if_not_exists`.
                               type: boolean
                             if_tag_exists:
-                              description: The behavior when the tag already exists.
                               type: string
                               enum:
                               - append
                               - do_not_apply
                               - replace
                             query:
-                              description: The `query` `query`.
                               type: string
                           required:
                           - addition
                           - query
                         reference_table:
-                          description: The definition of `CreateRulesetRequestDataAttributesRulesItemsReferenceTable` object.
                           nullable: true
                           type: object
                           properties:
                             case_insensitivity:
-                              description: The `reference_table` `case_insensitivity`.
                               type: boolean
                             field_pairs:
-                              description: The `reference_table` `field_pairs`.
                               type: array
                               items:
-                                description: The definition of `CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems` object.
                                 type: object
                                 properties:
                                   input_column:
@@ -162,23 +137,18 @@ spec:
                                 - input_column
                                 - output_key
                             if_not_exists:
-                              description: Deprecated. Use `if_tag_exists` instead. The `reference_table` `if_not_exists`.
                               type: boolean
                             if_tag_exists:
-                              description: The behavior when the tag already exists.
                               type: string
                               enum:
                               - append
                               - do_not_apply
                               - replace
                             source_keys:
-                              description: The `reference_table` `source_keys`.
                               type: array
                               items:
-                                description: A source key for the reference table lookup.
                                 type: string
                             table_name:
-                              description: The `reference_table` `table_name`.
                               type: string
                           required:
                           - field_pairs
@@ -190,10 +160,8 @@ spec:
                 required:
                 - rules
               id:
-                description: The `CreateRulesetRequestData` `id`.
                 type: string
               type:
-                description: Create ruleset resource type.
                 type: string
                 enum:
                 - create_ruleset

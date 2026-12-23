@@ -49,58 +49,42 @@ spec:
             type: object
             properties:
               attributes:
-                description: The attributes associated with the archive.
                 type: object
                 properties:
                   compression_method:
-                    description: The type of compression for the archive.
                     type: string
                     enum:
                     - GZIP
                     - ZSTD
                   destination:
-                    description: An archive's destination.
                     type: object
                     properties:
                       container:
-                        description: The container where the archive will be stored.
                         type: string
                       integration:
-                        description: The Azure archive's integration destination.
                         type: object
                         properties:
                           client_id:
-                            description: A client ID.
                             type: string
                           tenant_id:
-                            description: A tenant ID.
                             type: string
                           client_email:
-                            description: A client email.
                             type: string
                           project_id:
-                            description: A project ID.
                             type: string
                           access_key_id:
-                            description: The access key ID for the integration.
                             type: string
                           account_id:
-                            description: The account ID for the integration.
                             type: string
                           role_name:
-                            description: The name of the role to assume for the integration.
                             type: string
                       path:
-                        description: The archive path.
                         type: string
                       region:
-                        description: The region where the archive will be stored.
                         type: string
                       storage_account:
-                        description: The associated storage account.
                         type: string
                       type:
-                        description: Type of the Azure archive destination.
                         type: string
                         enum:
                         - azure
@@ -108,17 +92,13 @@ spec:
                         - s3
                         default: azure
                       bucket:
-                        description: The bucket where the archive will be stored.
                         type: string
                       encryption:
-                        description: The S3 encryption settings.
                         type: object
                         properties:
                           key:
-                            description: An Amazon Resource Name (ARN) used to identify an AWS KMS key.
                             type: string
                           type:
-                            description: Type of S3 encryption for a destination.
                             type: string
                             enum:
                             - NO_OVERRIDE
@@ -127,7 +107,6 @@ spec:
                         required:
                         - type
                       storage_class:
-                        description: The storage class where the archive will be stored.
                         type: string
                         enum:
                         - STANDARD
@@ -138,44 +117,31 @@ spec:
                     required:
                     - integration
                   include_tags:
-                    description: 'To store the tags in the archive, set the value "true".
-
-                      If it is set to "false", the tags will be deleted when the logs are sent to the archive.'
                     type: boolean
                   lookup_attributes:
-                    description: An array of attributes to use as lookup keys for the archive.
                     type: array
                     items:
-                      description: A lookup attribute name.
                       type: string
                   name:
-                    description: The archive name.
                     type: string
                   partitioning_attributes:
-                    description: An array of attributes to use as partition keys for the archive. The attribute used most frequently for querying should be first.
                     type: array
                     items:
-                      description: A partition attribute name.
                       type: string
                   query:
-                    description: The archive query/filter. Logs matching this query are included in the archive.
                     type: string
                   rehydration_max_scan_size_in_gb:
-                    description: Maximum scan size for rehydration from this archive.
                     nullable: true
                     type: integer
                   rehydration_tags:
-                    description: An array of tags to add to rehydrated logs from an archive.
                     type: array
                     items:
-                      description: A given tag in the `<KEY>:<VALUE>` format.
                       type: string
                 required:
                 - destination
                 - name
                 - query
               type:
-                description: The type of the resource. The value should always be archives.
                 type: string
                 default: archives
               connectionRef:

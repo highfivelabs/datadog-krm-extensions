@@ -52,26 +52,19 @@ spec:
                 type: string
                 description: Fills {account_name} in /api/v1/integration/slack/configuration/accounts/{account_name}/channels/{channel_name}.
               display:
-                description: Configuration options for what is shown in an alert event message.
                 type: object
                 properties:
                   message:
-                    description: Show the main body of the alert event.
                     type: boolean
                   mute_buttons:
-                    description: Show interactive buttons to mute the alerting monitor.
                     type: boolean
                   notified:
-                    description: Show the list of @-handles in the alert event.
                     type: boolean
                   snapshot:
-                    description: Show the alert event's snapshot image.
                     type: boolean
                   tags:
-                    description: Show the scopes on which the monitor alerted.
                     type: boolean
               name:
-                description: Your channel name.
                 type: string
               connectionRef:
                 type: object
