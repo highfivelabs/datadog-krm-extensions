@@ -17,7 +17,7 @@ Terraform's documentation, only the field paths are kept.
 
 | File | Provider | Release | Commit | Licence |
 | --- | --- | --- | --- | --- |
-| [`provider-datadog.json`](provider-datadog.json) | [upbound/provider-datadog](https://github.com/upbound/provider-datadog) | v1.1.0 | `5b149783e948` | Apache-2.0 |
+| [`provider-datadog.json`](provider-datadog.json) | [upbound/provider-datadog](https://github.com/upbound/provider-datadog) | v1.1.1 | `61db963701ba` | Apache-2.0 |
 
 Each provider is its authors' work, licensed under the licence named
 above; the facts here are derived from its source at the commit named.

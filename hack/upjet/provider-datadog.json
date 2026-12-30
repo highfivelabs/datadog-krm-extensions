@@ -3,14 +3,14 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "upbound/provider-datadog",
-  "tag": "v1.1.0",
-  "commit": "5b149783e94805583ae1846402efb063b5470b96",
-  "commitDate": "2026-11-17T08:48:42Z",
+  "tag": "v1.1.1",
+  "commit": "61db963701ba16625a93f83d08ab2a93ce8c4820",
+  "commitDate": "2026-12-24T07:30:47Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 166,
+  "ours": 172,
   "matched": 153,
   "references": 52,
   "referencesOur": 37,
@@ -11150,8 +11150,14 @@
  ],
  "noUpjet": [
   "action.datadog.hfl.dev/ActionExecutionPolicy",
+  "ai.datadog.hfl.dev/AiGatewayBudget",
+  "ai.datadog.hfl.dev/AiGatewayRateLimit",
   "deployment.datadog.hfl.dev/DeploymentGate",
   "incident.datadog.hfl.dev/IncidentPostmortemTemplate",
+  "metric.datadog.hfl.dev/MetricHistoricalConfiguration",
+  "oidc.datadog.hfl.dev/OidcIdentityMapping",
+  "oidc.datadog.hfl.dev/OidcIntakeMapping",
+  "oidc.datadog.hfl.dev/OidcProvider",
   "openapi.datadog.hfl.dev/OpenapiApi",
   "rum.datadog.hfl.dev/RumRetentionFiltersOrder",
   "security.datadog.hfl.dev/SecurityFindingsDueDateRulesOrder",
